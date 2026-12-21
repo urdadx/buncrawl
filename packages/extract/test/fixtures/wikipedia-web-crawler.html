@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-menu-disabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-1 vector-feature-appearance-pinned-clientpref-1 skin-theme-clientpref-day vector-sticky-header-enabled vector-toc-available skin-thumbsize-clientpref-standard skin-underline-clientpref-browser" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Web crawler - Wikipedia</title>
+</head>
+<body class="mediawiki ltr sitedir-ltr mw-hide-empty-elt action-view skin-vector-2022 ns-0 ns-subject mw-editable page-Web_crawler rootpage-Web_crawler skin--responsive skin-vector skin-vector-search-vue">
+<div id="mw-aria-live-region" class="mw-aria-live-region" aria-live="polite"></div><a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  title="Main menu" >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"   >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu cdx-button__icon"></span>
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+				<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin" aria-label="Move Main menu to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin" aria-label="Hide Main menu">hide</button>
+</div>
+<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation"  >
+	<div class="vector-menu-heading">
+		Navigation
+	</div>
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="n-mainpage-description" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Main_Page" title="Visit the main page [z]" accesskey="z"><span>Main page</span></a></li><li id="n-contents" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Wikipedia:Contents" title="Guides to browsing Wikipedia"><span>Contents</span></a></li><li id="n-currentevents" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Portal:Current_events" title="Articles related to current events"><span>Current events</span></a></li><li id="n-randompage" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Special:Random" title="Visit a randomly selected article [x]" accesskey="x"><span>Random article</span></a></li><li id="n-aboutsite" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Wikipedia:About" title="Learn about Wikipedia and how it works"><span>About Wikipedia</span></a></li><li id="n-contactpage" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Wikipedia:Contact_us" title="How to contact Wikipedia"><span>Contact us</span></a></li>
+		</ul>
+	</div>
+</div>
+<div id="p-interaction" class="vector-menu mw-portlet mw-portlet-interaction"  >
+	<div class="vector-menu-heading">
+		Contribute
+	</div>
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="n-help" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Help:Contents" title="Guidance on how to use and edit Wikipedia"><span>Help</span></a></li><li id="n-introduction" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Help:Introduction" title="Learn how to edit Wikipedia"><span>Learn to edit</span></a></li><li id="n-portal" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Wikipedia:Community_portal" title="The hub for editors"><span>Community portal</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Special:RecentChanges" title="A list of recent changes to Wikipedia [r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-upload" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Wikipedia:File_upload_wizard" title="Add images or other media for use on Wikipedia"><span>Upload file</span></a></li><li id="n-specialpages" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Special:SpecialPages" title="A list of all special pages [q]" accesskey="q"><span>Special pages</span></a></li>
+		</ul>
+	</div>
+</div>
+</div>
+				</div>
+	</div>
+</div>
+		</nav>
+<a href="https://en.wikipedia.org/wiki/Main_Page" class="mw-logo">
+	<img class="mw-logo-icon" src="https://en.wikipedia.org/static/images/icons/enwiki-25.svg" alt="" aria-hidden="true" height="50" width="50">
+	<span class="mw-logo-container skin-invert">
+		<img class="mw-logo-wordmark" alt="Wikipedia" src="https://en.wikipedia.org/static/images/mobile/copyright/wikipedia-wordmark-en-25.svg">
+		<img class="mw-logo-tagline" alt="The Free Encyclopedia" src="https://en.wikipedia.org/static/images/mobile/copyright/wikipedia-tagline-en-25.svg" width="140" height="11">
+	</span>
+</a>
+		</div>
+		<div class="vector-header-end">
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="https://en.wikipedia.org/wiki/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search Wikipedia [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="https://en.wikipedia.org/w/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input mw-searchInput" autocomplete="off"
+							 type="search" name="search" placeholder="Search Wikipedia" aria-label="Search Wikipedia" autocapitalize="none" spellcheck="false" title="Search Wikipedia [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+		</ul>
+	</div>
+</div>
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+		</ul>
+	</div>
+</div>
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"   >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance cdx-button__icon"></span>
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+			</div>
+	</div>
+</div>
+	</nav>
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+		</ul>
+	</div>
+</div>
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=en.wikipedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span>Donate</span></a>
+</li>
+<li id="pt-createaccount-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Special:CreateAccount&amp;returnto=Web+crawler" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span>Create account</span></a>
+</li>
+<li id="pt-login-2" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Special:UserLogin&amp;returnto=Web+crawler" title="You&#039;re encouraged to log in; however, it&#039;s not mandatory. [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+		</ul>
+	</div>
+</div>
+	</div>
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out vector-user-links-dropdown--collapsible"  title="Log in and more options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"   >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal"  title="User menu" >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="pt-sitesupport" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://donate.wikimedia.org/?wmf_source=donate&amp;wmf_medium=sidebar&amp;wmf_campaign=en.wikipedia.org&amp;uselang=en" data-mw-donate-attempt="top_link" class=""><span class="vector-icon mw-ui-icon-heart mw-ui-icon-wikimedia-heart cdx-button__icon"></span>
+<span>Donate</span></a>
+</li>
+<li id="pt-createaccount" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Special:CreateAccount&amp;returnto=Web+crawler" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span class="vector-icon mw-ui-icon-userAvatar mw-ui-icon-wikimedia-userAvatar cdx-button__icon"></span>
+<span>Create account</span></a>
+</li>
+<li id="pt-login" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Special:UserLogin&amp;returnto=Web+crawler" title="You&#039;re encouraged to log in; however, it&#039;s not mandatory. [o]" accesskey="o" class=""><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn cdx-button__icon"></span>
+<span>Log in</span></a>
+</li>
+		</ul>
+	</div>
+</div>
+	</div>
+</div>
+</nav>
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	data-pinned-container-id="vector-toc-pinned-container"
+	data-unpinned-container-id="vector-page-titlebar-toc-unpinned-container"
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin" aria-label="Move Contents to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin" aria-label="Hide Contents">hide</button>
+</div>
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">(Top)</div>
+			</a>
+		</li>
+		<li id="toc-Nomenclature"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Nomenclature">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Nomenclature</span>
+			</div>
+		</a>
+		<ul id="toc-Nomenclature-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Overview"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Overview">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Overview</span>
+			</div>
+		</a>
+		<ul id="toc-Overview-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Crawling_policy"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Crawling_policy">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>Crawling policy</span>
+			</div>
+		</a>
+			<button aria-controls="toc-Crawling_policy-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Crawling policy subsection</span>
+			</button>
+		<ul id="toc-Crawling_policy-sublist" class="vector-toc-list">
+			<li id="toc-Selection_policy"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Selection_policy">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1</span>
+					<span>Selection policy</span>
+				</div>
+			</a>
+			<ul id="toc-Selection_policy-sublist" class="vector-toc-list">
+				<li id="toc-Restricting_followed_links"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Restricting_followed_links">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1.1</span>
+					<span>Restricting followed links</span>
+				</div>
+			</a>
+			<ul id="toc-Restricting_followed_links-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-URL_normalization"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#URL_normalization">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1.2</span>
+					<span>URL normalization</span>
+				</div>
+			</a>
+			<ul id="toc-URL_normalization-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Path-ascending_crawling"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Path-ascending_crawling">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1.3</span>
+					<span>Path-ascending crawling</span>
+				</div>
+			</a>
+			<ul id="toc-Path-ascending_crawling-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Focused_crawling"
+			class="vector-toc-list-item vector-toc-level-3">
+			<a class="vector-toc-link" href="#Focused_crawling">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1.4</span>
+					<span>Focused crawling</span>
+				</div>
+			</a>
+			<ul id="toc-Focused_crawling-sublist" class="vector-toc-list">
+				<li id="toc-Academic_focused_crawler"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#Academic_focused_crawler">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1.4.1</span>
+					<span>Academic focused crawler</span>
+				</div>
+			</a>
+			<ul id="toc-Academic_focused_crawler-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Semantic_focused_crawler"
+			class="vector-toc-list-item vector-toc-level-4">
+			<a class="vector-toc-link" href="#Semantic_focused_crawler">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.1.4.2</span>
+					<span>Semantic focused crawler</span>
+				</div>
+			</a>
+			<ul id="toc-Semantic_focused_crawler-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+		</li>
+	</ul>
+		</li>
+		<li id="toc-Re-visit_policy"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Re-visit_policy">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.2</span>
+					<span>Re-visit policy</span>
+				</div>
+			</a>
+			<ul id="toc-Re-visit_policy-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Politeness_policy"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Politeness_policy">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.3</span>
+					<span>Politeness policy</span>
+				</div>
+			</a>
+			<ul id="toc-Politeness_policy-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Parallelization_policy"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Parallelization_policy">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">3.4</span>
+					<span>Parallelization policy</span>
+				</div>
+			</a>
+			<ul id="toc-Parallelization_policy-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Architectures"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Architectures">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">4</span>
+				<span>Architectures</span>
+			</div>
+		</a>
+		<ul id="toc-Architectures-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Security"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Security">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">5</span>
+				<span>Security</span>
+			</div>
+		</a>
+		<ul id="toc-Security-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Crawler_identification"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Crawler_identification">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">6</span>
+				<span>Crawler identification</span>
+			</div>
+		</a>
+		<ul id="toc-Crawler_identification-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Crawling_the_deep_web"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Crawling_the_deep_web">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">7</span>
+				<span>Crawling the deep web</span>
+			</div>
+		</a>
+		<ul id="toc-Crawling_the_deep_web-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Visual_vs._programmatic_crawlers"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Visual_vs._programmatic_crawlers">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">8</span>
+				<span>Visual vs. programmatic crawlers</span>
+			</div>
+		</a>
+		<ul id="toc-Visual_vs._programmatic_crawlers-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-List_of_web_crawlers"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#List_of_web_crawlers">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">9</span>
+				<span>List of web crawlers</span>
+			</div>
+		</a>
+			<button aria-controls="toc-List_of_web_crawlers-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle List of web crawlers subsection</span>
+			</button>
+		<ul id="toc-List_of_web_crawlers-sublist" class="vector-toc-list">
+			<li id="toc-Historical_web_crawlers"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Historical_web_crawlers">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">9.1</span>
+					<span>Historical web crawlers</span>
+				</div>
+			</a>
+			<ul id="toc-Historical_web_crawlers-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-In-house_web_crawlers"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#In-house_web_crawlers">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">9.2</span>
+					<span>In-house web crawlers</span>
+				</div>
+			</a>
+			<ul id="toc-In-house_web_crawlers-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Commercial_web_crawlers"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Commercial_web_crawlers">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">9.3</span>
+					<span>Commercial web crawlers</span>
+				</div>
+			</a>
+			<ul id="toc-Commercial_web_crawlers-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Open-source_crawlers"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Open-source_crawlers">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">9.4</span>
+					<span>Open-source crawlers</span>
+				</div>
+			</a>
+			<ul id="toc-Open-source_crawlers-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-See_also"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#See_also">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">10</span>
+				<span>See also</span>
+			</div>
+		</a>
+		<ul id="toc-See_also-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-References"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#References">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">11</span>
+				<span>References</span>
+			</div>
+		</a>
+		<ul id="toc-References-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Further_reading"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Further_reading">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">12</span>
+				<span>Further reading</span>
+			</div>
+		</a>
+		<ul id="toc-Further_reading-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+</ul>
+</div>
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  title="Table of Contents" >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+	</div>
+</div>
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span lang="en" dir="ltr"><span class="mw-page-title-main">Web crawler</span></span></h1>
+<div id="p-lang-btn" class="vector-dropdown mw-portlet mw-portlet-lang"  >
+	<input type="checkbox" id="p-lang-btn-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-p-lang-btn" class="vector-dropdown-checkbox mw-interlanguage-selector"  aria-label="49 languages" aria-description="Go to an article in another language. Available in 49 languages"  >
+	<label id="p-lang-btn-label" for="p-lang-btn-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive mw-portlet-lang-heading-49" aria-hidden="true"  ><span class="vector-icon mw-ui-icon-language-progressive mw-ui-icon-wikimedia-language-progressive cdx-button__icon"></span>
+<span class="vector-dropdown-label-text">49 languages</span>
+	</label>
+	<div class="vector-dropdown-content">
+		<div class="vector-menu-content">
+			<ul class="vector-menu-content-list">
+				<li class="interlanguage-link interwiki-af mw-list-item"><a href="https://af.wikipedia.org/wiki/Webkruiper" title="Webkruiper – Afrikaans" lang="af" hreflang="af" data-title="Webkruiper" data-language-autonym="Afrikaans" data-language-local-name="Afrikaans" class="interlanguage-link-target"><span>Afrikaans</span></a></li><li class="interlanguage-link interwiki-ar mw-list-item"><a href="https://ar.wikipedia.org/wiki/%D8%B2%D8%A7%D8%AD%D9%81_%D9%88%D9%8A%D8%A8" title="زاحف ويب – Arabic" lang="ar" hreflang="ar" data-title="زاحف ويب" data-language-autonym="العربية" data-language-local-name="Arabic" class="interlanguage-link-target"><span>العربية</span></a></li><li class="interlanguage-link interwiki-ary mw-list-item"><a href="https://ary.wikipedia.org/wiki/%D8%B1%D8%AA%D9%8A%D9%84%D8%A9_(%D8%A8%D9%88%D8%AA)" title="رتيلة (بوت) – Moroccan Arabic" lang="ary" hreflang="ary" data-title="رتيلة (بوت)" data-language-autonym="الدارجة" data-language-local-name="Moroccan Arabic" class="interlanguage-link-target"><span>الدارجة</span></a></li><li class="interlanguage-link interwiki-az mw-list-item"><a href="https://az.wikipedia.org/wiki/Axtar%C4%B1%C5%9F_botu" title="Axtarış botu – Azerbaijani" lang="az" hreflang="az" data-title="Axtarış botu" data-language-autonym="Azərbaycanca" data-language-local-name="Azerbaijani" class="interlanguage-link-target"><span>Azərbaycanca</span></a></li><li class="interlanguage-link interwiki-bar mw-list-item"><a href="https://bar.wikipedia.org/wiki/Webcrawler" title="Webcrawler – Bavarian" lang="bar" hreflang="bar" data-title="Webcrawler" data-language-autonym="Boarisch" data-language-local-name="Bavarian" class="interlanguage-link-target"><span>Boarisch</span></a></li><li class="interlanguage-link interwiki-ca mw-list-item"><a href="https://ca.wikipedia.org/wiki/Aranya_web" title="Aranya web – Catalan" lang="ca" hreflang="ca" data-title="Aranya web" data-language-autonym="Català" data-language-local-name="Catalan" class="interlanguage-link-target"><span>Català</span></a></li><li class="interlanguage-link interwiki-ckb mw-list-item"><a href="https://ckb.wikipedia.org/wiki/%D9%88%DB%8E%D8%A8_%DA%A9%D8%B1%D8%A7%D9%88%D9%84%DB%95%D8%B1" title="وێب کراولەر – Central Kurdish" lang="ckb" hreflang="ckb" data-title="وێب کراولەر" data-language-autonym="کوردی" data-language-local-name="Central Kurdish" class="interlanguage-link-target"><span>کوردی</span></a></li><li class="interlanguage-link interwiki-cs mw-list-item"><a href="https://cs.wikipedia.org/wiki/Web_crawler" title="Web crawler – Czech" lang="cs" hreflang="cs" data-title="Web crawler" data-language-autonym="Čeština" data-language-local-name="Czech" class="interlanguage-link-target"><span>Čeština</span></a></li><li class="interlanguage-link interwiki-cy mw-list-item"><a href="https://cy.wikipedia.org/wiki/Ymgripiwr_gwe" title="Ymgripiwr gwe – Welsh" lang="cy" hreflang="cy" data-title="Ymgripiwr gwe" data-language-autonym="Cymraeg" data-language-local-name="Welsh" class="interlanguage-link-target"><span>Cymraeg</span></a></li><li class="interlanguage-link interwiki-de mw-list-item"><a href="https://de.wikipedia.org/wiki/Webcrawler" title="Webcrawler – German" lang="de" hreflang="de" data-title="Webcrawler" data-language-autonym="Deutsch" data-language-local-name="German" class="interlanguage-link-target"><span>Deutsch</span></a></li><li class="interlanguage-link interwiki-el mw-list-item"><a href="https://el.wikipedia.org/wiki/%CE%91%CE%BD%CE%B9%CF%87%CE%BD%CE%B5%CF%85%CF%84%CE%AE%CF%82_%CE%B9%CF%83%CF%84%CE%BF%CF%8D" title="Ανιχνευτής ιστού – Greek" lang="el" hreflang="el" data-title="Ανιχνευτής ιστού" data-language-autonym="Ελληνικά" data-language-local-name="Greek" class="interlanguage-link-target"><span>Ελληνικά</span></a></li><li class="interlanguage-link interwiki-es mw-list-item"><a href="https://es.wikipedia.org/wiki/Ara%C3%B1a_web" title="Araña web – Spanish" lang="es" hreflang="es" data-title="Araña web" data-language-autonym="Español" data-language-local-name="Spanish" class="interlanguage-link-target"><span>Español</span></a></li><li class="interlanguage-link interwiki-et mw-list-item"><a href="https://et.wikipedia.org/wiki/Veebi%C3%A4mblik" title="Veebiämblik – Estonian" lang="et" hreflang="et" data-title="Veebiämblik" data-language-autonym="Eesti" data-language-local-name="Estonian" class="interlanguage-link-target"><span>Eesti</span></a></li><li class="interlanguage-link interwiki-eu mw-list-item"><a href="https://eu.wikipedia.org/wiki/Web_crawler" title="Web crawler – Basque" lang="eu" hreflang="eu" data-title="Web crawler" data-language-autonym="Euskara" data-language-local-name="Basque" class="interlanguage-link-target"><span>Euskara</span></a></li><li class="interlanguage-link interwiki-fa mw-list-item"><a href="https://fa.wikipedia.org/wiki/%D8%AE%D8%B2%D9%86%D8%AF%D9%87_%D9%88%D8%A8" title="خزنده وب – Persian" lang="fa" hreflang="fa" data-title="خزنده وب" data-language-autonym="فارسی" data-language-local-name="Persian" class="interlanguage-link-target"><span>فارسی</span></a></li><li class="interlanguage-link interwiki-fi mw-list-item"><a href="https://fi.wikipedia.org/wiki/Hakurobotti" title="Hakurobotti – Finnish" lang="fi" hreflang="fi" data-title="Hakurobotti" data-language-autonym="Suomi" data-language-local-name="Finnish" class="interlanguage-link-target"><span>Suomi</span></a></li><li class="interlanguage-link interwiki-fr mw-list-item"><a href="https://fr.wikipedia.org/wiki/Robot_d%27indexation" title="Robot d&#039;indexation – French" lang="fr" hreflang="fr" data-title="Robot d&#039;indexation" data-language-autonym="Français" data-language-local-name="French" class="interlanguage-link-target"><span>Français</span></a></li><li class="interlanguage-link interwiki-he mw-list-item"><a href="https://he.wikipedia.org/wiki/%D7%96%D7%97%D7%9C%D7%9F_%D7%A8%D7%A9%D7%AA" title="זחלן רשת – Hebrew" lang="he" hreflang="he" data-title="זחלן רשת" data-language-autonym="עברית" data-language-local-name="Hebrew" class="interlanguage-link-target"><span>עברית</span></a></li><li class="interlanguage-link interwiki-hr mw-list-item"><a href="https://hr.wikipedia.org/wiki/Web_pauk" title="Web pauk – Croatian" lang="hr" hreflang="hr" data-title="Web pauk" data-language-autonym="Hrvatski" data-language-local-name="Croatian" class="interlanguage-link-target"><span>Hrvatski</span></a></li><li class="interlanguage-link interwiki-hu mw-list-item"><a href="https://hu.wikipedia.org/wiki/Keres%C5%91robot" title="Keresőrobot – Hungarian" lang="hu" hreflang="hu" data-title="Keresőrobot" data-language-autonym="Magyar" data-language-local-name="Hungarian" class="interlanguage-link-target"><span>Magyar</span></a></li><li class="interlanguage-link interwiki-hy mw-list-item"><a href="https://hy.wikipedia.org/wiki/%D5%88%D6%80%D5%B8%D5%B6%D5%B8%D5%B2%D5%A1%D5%AF%D5%A1%D5%B6_%D5%BC%D5%B8%D5%A2%D5%B8%D5%BF" title="Որոնողական ռոբոտ – Armenian" lang="hy" hreflang="hy" data-title="Որոնողական ռոբոտ" data-language-autonym="Հայերեն" data-language-local-name="Armenian" class="interlanguage-link-target"><span>Հայերեն</span></a></li><li class="interlanguage-link interwiki-ia mw-list-item"><a href="https://ia.wikipedia.org/wiki/Rastreator_de_rete" title="Rastreator de rete – Interlingua" lang="ia" hreflang="ia" data-title="Rastreator de rete" data-language-autonym="Interlingua" data-language-local-name="Interlingua" class="interlanguage-link-target"><span>Interlingua</span></a></li><li class="interlanguage-link interwiki-id mw-list-item"><a href="https://id.wikipedia.org/wiki/Perangkak_web" title="Perangkak web – Indonesian" lang="id" hreflang="id" data-title="Perangkak web" data-language-autonym="Bahasa Indonesia" data-language-local-name="Indonesian" class="interlanguage-link-target"><span>Bahasa Indonesia</span></a></li><li class="interlanguage-link interwiki-io mw-list-item"><a href="https://io.wikipedia.org/wiki/Webala_roboto" title="Webala roboto – Ido" lang="io" hreflang="io" data-title="Webala roboto" data-language-autonym="Ido" data-language-local-name="Ido" class="interlanguage-link-target"><span>Ido</span></a></li><li class="interlanguage-link interwiki-it mw-list-item"><a href="https://it.wikipedia.org/wiki/Crawler" title="Crawler – Italian" lang="it" hreflang="it" data-title="Crawler" data-language-autonym="Italiano" data-language-local-name="Italian" class="interlanguage-link-target"><span>Italiano</span></a></li><li class="interlanguage-link interwiki-ja mw-list-item"><a href="https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%A9" title="クローラ – Japanese" lang="ja" hreflang="ja" data-title="クローラ" data-language-autonym="日本語" data-language-local-name="Japanese" class="interlanguage-link-target"><span>日本語</span></a></li><li class="interlanguage-link interwiki-ko mw-list-item"><a href="https://ko.wikipedia.org/wiki/%EC%9B%B9_%ED%81%AC%EB%A1%A4%EB%9F%AC" title="웹 크롤러 – Korean" lang="ko" hreflang="ko" data-title="웹 크롤러" data-language-autonym="한국어" data-language-local-name="Korean" class="interlanguage-link-target"><span>한국어</span></a></li><li class="interlanguage-link interwiki-lt mw-list-item"><a href="https://lt.wikipedia.org/wiki/Interneto_robotas" title="Interneto robotas – Lithuanian" lang="lt" hreflang="lt" data-title="Interneto robotas" data-language-autonym="Lietuvių" data-language-local-name="Lithuanian" class="interlanguage-link-target"><span>Lietuvių</span></a></li><li class="interlanguage-link interwiki-lv mw-list-item"><a href="https://lv.wikipedia.org/wiki/T%C4%ABmek%C4%BCa_r%C4%81pu%C4%BCprogramma" title="Tīmekļa rāpuļprogramma – Latvian" lang="lv" hreflang="lv" data-title="Tīmekļa rāpuļprogramma" data-language-autonym="Latviešu" data-language-local-name="Latvian" class="interlanguage-link-target"><span>Latviešu</span></a></li><li class="interlanguage-link interwiki-mhr mw-list-item"><a href="https://mhr.wikipedia.org/wiki/%D0%9A%D1%8B%D1%87%D0%B0%D0%BB%D1%88%D0%B5_%D1%80%D0%BE%D0%B1%D0%BE%D1%82" title="Кычалше робот – Eastern Mari" lang="mhr" hreflang="mhr" data-title="Кычалше робот" data-language-autonym="Олык марий" data-language-local-name="Eastern Mari" class="interlanguage-link-target"><span>Олык марий</span></a></li><li class="interlanguage-link interwiki-ms mw-list-item"><a href="https://ms.wikipedia.org/wiki/Perangkak_web" title="Perangkak web – Malay" lang="ms" hreflang="ms" data-title="Perangkak web" data-language-autonym="Bahasa Melayu" data-language-local-name="Malay" class="interlanguage-link-target"><span>Bahasa Melayu</span></a></li><li class="interlanguage-link interwiki-nds-nl mw-list-item"><a href="https://nds-nl.wikipedia.org/wiki/Webkroeper" title="Webkroeper – Low Saxon" lang="nds-NL" hreflang="nds-NL" data-title="Webkroeper" data-language-autonym="Nedersaksies" data-language-local-name="Low Saxon" class="interlanguage-link-target"><span>Nedersaksies</span></a></li><li class="interlanguage-link interwiki-nl mw-list-item"><a href="https://nl.wikipedia.org/wiki/Spider" title="Spider – Dutch" lang="nl" hreflang="nl" data-title="Spider" data-language-autonym="Nederlands" data-language-local-name="Dutch" class="interlanguage-link-target"><span>Nederlands</span></a></li><li class="interlanguage-link interwiki-nn mw-list-item"><a href="https://nn.wikipedia.org/wiki/S%C3%B8kerobot" title="Søkerobot – Norwegian Nynorsk" lang="nn" hreflang="nn" data-title="Søkerobot" data-language-autonym="Norsk nynorsk" data-language-local-name="Norwegian Nynorsk" class="interlanguage-link-target"><span>Norsk nynorsk</span></a></li><li class="interlanguage-link interwiki-no mw-list-item"><a href="https://no.wikipedia.org/wiki/S%C3%B8kerobot" title="Søkerobot – Norwegian Bokmål" lang="nb" hreflang="nb" data-title="Søkerobot" data-language-autonym="Norsk bokmål" data-language-local-name="Norwegian Bokmål" class="interlanguage-link-target"><span>Norsk bokmål</span></a></li><li class="interlanguage-link interwiki-pl mw-list-item"><a href="https://pl.wikipedia.org/wiki/Robot_internetowy" title="Robot internetowy – Polish" lang="pl" hreflang="pl" data-title="Robot internetowy" data-language-autonym="Polski" data-language-local-name="Polish" class="interlanguage-link-target"><span>Polski</span></a></li><li class="interlanguage-link interwiki-pt mw-list-item"><a href="https://pt.wikipedia.org/wiki/Rastreador_web" title="Rastreador web – Portuguese" lang="pt" hreflang="pt" data-title="Rastreador web" data-language-autonym="Português" data-language-local-name="Portuguese" class="interlanguage-link-target"><span>Português</span></a></li><li class="interlanguage-link interwiki-qu mw-list-item"><a href="https://qu.wikipedia.org/wiki/Web_aysakuq" title="Web aysakuq – Quechua" lang="qu" hreflang="qu" data-title="Web aysakuq" data-language-autonym="Runa Simi" data-language-local-name="Quechua" class="interlanguage-link-target"><span>Runa Simi</span></a></li><li class="interlanguage-link interwiki-ro mw-list-item"><a href="https://ro.wikipedia.org/wiki/Robot_de_c%C4%83utare" title="Robot de căutare – Romanian" lang="ro" hreflang="ro" data-title="Robot de căutare" data-language-autonym="Română" data-language-local-name="Romanian" class="interlanguage-link-target"><span>Română</span></a></li><li class="interlanguage-link interwiki-ru mw-list-item"><a href="https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B8%D1%81%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%80%D0%BE%D0%B1%D0%BE%D1%82" title="Поисковый робот – Russian" lang="ru" hreflang="ru" data-title="Поисковый робот" data-language-autonym="Русский" data-language-local-name="Russian" class="interlanguage-link-target"><span>Русский</span></a></li><li class="interlanguage-link interwiki-simple mw-list-item"><a href="https://simple.wikipedia.org/wiki/Web_crawler" title="Web crawler – Simple English" lang="en-simple" hreflang="en-simple" data-title="Web crawler" data-language-autonym="Simple English" data-language-local-name="Simple English" class="interlanguage-link-target"><span>Simple English</span></a></li><li class="interlanguage-link interwiki-sr mw-list-item"><a href="https://sr.wikipedia.org/wiki/Veb-popisiva%C4%8D" title="Veb-popisivač – Serbian" lang="sr" hreflang="sr" data-title="Veb-popisivač" data-language-autonym="Српски / srpski" data-language-local-name="Serbian" class="interlanguage-link-target"><span>Српски / srpski</span></a></li><li class="interlanguage-link interwiki-sv mw-list-item"><a href="https://sv.wikipedia.org/wiki/Spindel_(internet)" title="Spindel (internet) – Swedish" lang="sv" hreflang="sv" data-title="Spindel (internet)" data-language-autonym="Svenska" data-language-local-name="Swedish" class="interlanguage-link-target"><span>Svenska</span></a></li><li class="interlanguage-link interwiki-ta mw-list-item"><a href="https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%B2%E0%AF%88_%E0%AE%8A%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AE%BF" title="வலை ஊர்தி – Tamil" lang="ta" hreflang="ta" data-title="வலை ஊர்தி" data-language-autonym="தமிழ்" data-language-local-name="Tamil" class="interlanguage-link-target"><span>தமிழ்</span></a></li><li class="interlanguage-link interwiki-th mw-list-item"><a href="https://th.wikipedia.org/wiki/%E0%B9%80%E0%B8%A7%E0%B9%87%E0%B8%9A%E0%B8%84%E0%B8%A3%E0%B8%AD%E0%B8%A7%E0%B9%8C%E0%B9%80%E0%B8%A5%E0%B8%AD%E0%B8%A3%E0%B9%8C" title="เว็บครอว์เลอร์ – Thai" lang="th" hreflang="th" data-title="เว็บครอว์เลอร์" data-language-autonym="ไทย" data-language-local-name="Thai" class="interlanguage-link-target"><span>ไทย</span></a></li><li class="interlanguage-link interwiki-tr mw-list-item"><a href="https://tr.wikipedia.org/wiki/Arama_robotu" title="Arama robotu – Turkish" lang="tr" hreflang="tr" data-title="Arama robotu" data-language-autonym="Türkçe" data-language-local-name="Turkish" class="interlanguage-link-target"><span>Türkçe</span></a></li><li class="interlanguage-link interwiki-uk mw-list-item"><a href="https://uk.wikipedia.org/wiki/%D0%9F%D0%BE%D1%88%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D0%B9_%D1%80%D0%BE%D0%B1%D0%BE%D1%82" title="Пошуковий робот – Ukrainian" lang="uk" hreflang="uk" data-title="Пошуковий робот" data-language-autonym="Українська" data-language-local-name="Ukrainian" class="interlanguage-link-target"><span>Українська</span></a></li><li class="interlanguage-link interwiki-zh-classical mw-list-item"><a href="https://zh-classical.wikipedia.org/wiki/%E7%88%AC%E7%B6%B2%E8%9F%B2%E6%A2%B0" title="爬網蟲械 – Literary Chinese" lang="lzh" hreflang="lzh" data-title="爬網蟲械" data-language-autonym="文言" data-language-local-name="Literary Chinese" class="interlanguage-link-target"><span>文言</span></a></li><li class="interlanguage-link interwiki-zh mw-list-item"><a href="https://zh.wikipedia.org/wiki/%E7%B6%B2%E8%B7%AF%E7%88%AC%E8%9F%B2" title="網路爬蟲 – Chinese" lang="zh" hreflang="zh" data-title="網路爬蟲" data-language-autonym="中文" data-language-local-name="Chinese" class="interlanguage-link-target"><span>中文</span></a></li>
+			</ul>
+			<div class="after-portlet after-portlet-lang"><span class="wb-langlinks-edit wb-langlinks-link"><a href="https://www.wikidata.org/wiki/Special:EntityPage/Q45842#sitelinks-wikipedia" title="Edit interlanguage links" class="wbc-editpage">Edit links</a></span></div>
+		</div>
+	</div>
+</div>
+</header>
+				<div class="vector-page-toolbar">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-nstab-main" class="selected mw-list-item vector-tab-noicon"><a data-mw-interface href="https://en.wikipedia.org/wiki/Web_crawler" title="View the content page [c]" accesskey="c" class=""><span>Article</span></a>
+</li>
+<li id="ca-talk" class="mw-list-item vector-tab-noicon"><a data-mw-interface href="https://en.wikipedia.org/wiki/Talk:Web_crawler" rel="discussion" title="Discuss improvements to the content page [t]" accesskey="t" class=""><span>Talk</span></a>
+</li>
+		</ul>
+	</div>
+</div>
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"    >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+		</ul>
+	</div>
+</div>
+	</div>
+</div>
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-view" class="selected mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface href="https://en.wikipedia.org/wiki/Web_crawler" class=""><span>Read</span></a>
+</li>
+<li id="ca-edit" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit" title="Edit the source code of this page [e]" accesskey="e" class=""><span>Edit</span></a>
+</li>
+<li id="ca-history" class="mw-list-item vector-menu-item--collapsible vector-tab-noicon"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=history" title="Past revisions of this page [h]" accesskey="h" class=""><span>View history</span></a>
+</li>
+<li id="ca-bookmark" class="mw-list-item vector-menu-item--collapsible"><a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only reading-lists-bookmark" id="" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+<span>Save</span>
+</a>
+</li>
+		</ul>
+	</div>
+</div>
+			</nav>
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"   >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-verticalEllipsis mw-ui-icon-wikimedia-verticalEllipsis cdx-button__icon"></span>
+<span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin" aria-label="Move Tools to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin" aria-label="Hide Tools">hide</button>
+</div>
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="ca-view-more" class="selected mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://en.wikipedia.org/wiki/Web_crawler" class=""><span class="vector-icon mw-ui-icon-eye mw-ui-icon-wikimedia-eye cdx-button__icon"></span>
+<span>Read</span></a>
+</li>
+<li id="ca-edit-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit" title="Edit the source code of this page [e]" class=""><span class="vector-icon mw-ui-icon-edit mw-ui-icon-wikimedia-edit cdx-button__icon"></span>
+<span>Edit</span></a>
+</li>
+<li id="ca-history-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=history" title="Past revisions of this page [h]" class=""><span class="vector-icon mw-ui-icon-history mw-ui-icon-wikimedia-history cdx-button__icon"></span>
+<span>View history</span></a>
+</li>
+<li id="ca-bookmark-more" class="mw-list-item vector-menu-item--collapsible"><a data-mw-interface  href="#" class="reading-lists-bookmark" title="Add this page to your saved items"><span class="vector-icon mw-ui-icon-bookmarkOutline mw-ui-icon-wikimedia-bookmarkOutline cdx-button__icon"></span>
+<span>Save</span></a>
+</li>
+		</ul>
+	</div>
+</div>
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Special:WhatLinksHere/Web_crawler" title="List of all English Wikipedia pages containing links to this page [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Special:RecentChangesLinked/Web_crawler" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-upload" class="mw-list-item"><a href="https://en.wikipedia.org/wiki/Wikipedia:File_Upload_Wizard" title="Upload files [u]" accesskey="u"><span>Upload file</span></a></li><li id="t-permalink" class="mw-list-item"><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;oldid=1392487781" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=info" title="More information about this page"><span>Page information</span></a></li><li id="t-cite" class="mw-list-item"><a href="https://en.wikipedia.org/w/index.php?title=Special:CiteThisPage&amp;page=Web_crawler&amp;id=1392487781&amp;wpFormIdentifier=titleform" title="Information on how to cite this page"><span>Cite this page</span></a></li><li id="t-urlshortener" class="mw-list-item"><a href="https://en.wikipedia.org/w/index.php?title=Special:UrlShortener&amp;url=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FWeb_crawler"><span>Get shortened URL</span></a></li><li id="parsermigration-switch-to-legacy" class="mw-list-item"><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;useparsoid=0"><span>Switch to legacy parser</span></a></li>
+		</ul>
+	</div>
+</div>
+<div id="p-coll-print_export" class="vector-menu mw-portlet mw-portlet-coll-print_export"  >
+	<div class="vector-menu-heading">
+		Print/export
+	</div>
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="coll-download-as-rl" class="mw-list-item"><a href="https://en.wikipedia.org/w/index.php?title=Special:DownloadAsPdf&amp;page=Web_crawler&amp;action=show-download-screen" title="Download this page as a PDF file"><span>Download as PDF</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li>
+		</ul>
+	</div>
+</div>
+<div id="p-wikibase-otherprojects" class="vector-menu mw-portlet mw-portlet-wikibase-otherprojects"  >
+	<div class="vector-menu-heading">
+		In other projects
+	</div>
+	<div class="vector-menu-content">
+		<ul class="vector-menu-content-list">
+			<li id="t-wikibase" class="wb-otherproject-link wb-otherproject-wikibase-dataitem mw-list-item"><a href="https://www.wikidata.org/wiki/Special:EntityPage/Q45842" title="Structured data on this page hosted by Wikidata [g]" accesskey="g"><span>Wikidata item</span></a></li>
+		</ul>
+	</div>
+</div>
+</div>
+									</div>
+	</div>
+</div>
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin" aria-label="Move Appearance to sidebar">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin" aria-label="Hide Appearance">hide</button>
+</div>
+</div>
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+							<div class="mw-indicators">
+		</div>
+						<div id="siteSub" class="noprint">From Wikipedia, the free encyclopedia</div>
+						<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+					</div>
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><section data-mw-section-id="0"><div class="shortdescription nomobile noexcerpt noprint searchaux">Software that systematically browses the World Wide Web</div><span class="mw-empty-elt"></span>
+<span class="mw-empty-elt"></span><div role="note" class="hatnote navigation-not-searchable "><span>This article is about the Internet bot. For the search engine, see <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/WebCrawler" title="WebCrawler">WebCrawler</a>.</span> <span>"Web spider" redirects here; not to be confused with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spider_web" title="Spider web">Spider web</a>.</span> <span>"Spiderbot" redirects here; not to be confused with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spiderbot_(video_game)" title="Spiderbot (video game)" class="mw-redirect">Spiderbot (video game)</a>.</span></div>
+<p class="mw-empty-elt"><span></span></p>
+<figure class="mw-default-size"><a href="https://en.wikipedia.org/wiki/File:WebCrawlerArchitecture.svg" class="mw-file-description"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/WebCrawlerArchitecture.svg/250px-WebCrawlerArchitecture.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" loading="lazy" data-file-type="drawing" height="191" width="250" class="mw-file-element" /></a><figcaption>Architecture of a web crawler</figcaption></figure>
+<p>A <b>web crawler</b>, sometimes called a <b>spider</b> or <b>spiderbot</b> and often shortened to <b>crawler</b>, is an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Internet_bot" title="Internet bot">Internet bot</a> that systematically browses the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/World_Wide_Web" title="World Wide Web">World Wide Web</a> and that is typically operated by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Search_engines" title="Search engines" class="mw-redirect">search engines</a> for the purpose of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_indexing" title="Web indexing">Web indexing</a> (<i>web spidering</i>).<sup class="mw-ref reference" id="cite_ref-1" rel="dc:references"><a href="#cite_note-1" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>1<span class="cite-bracket">]</span></span></a></sup></p>
+<p>Web search engines and some other <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Website" title="Website">websites</a> use web crawling or spidering <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Software" title="Software">software</a> to update their <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_content" title="Web content">web content</a> or indices of other sites' web content. Web crawlers copy pages for processing by a search engine, which <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Index_(search_engine)" title="Index (search engine)" class="mw-redirect">indexes</a> the downloaded pages so that users can search more efficiently.</p>
+<p>The number of web pages is extremely large, and search engines do not index all web content. Studies of late-1990s search engines found that individual engines indexed only a fraction of the then-indexable web.<sup class="mw-ref reference" id="cite_ref-2" rel="dc:references"><a href="#cite_note-2" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>2<span class="cite-bracket">]</span></span></a></sup><sup class="mw-ref reference" id="cite_ref-3" rel="dc:references"><a href="#cite_note-3" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>3<span class="cite-bracket">]</span></span></a></sup> Modern search engines use crawling, indexing, and ranking systems to return relevant results quickly, although not all pages are crawled, indexed, or served.<sup class="mw-ref reference" id="cite_ref-4" rel="dc:references"><a href="#cite_note-4" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>4<span class="cite-bracket">]</span></span></a></sup></p>
+<p>Crawlers can validate <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hyperlink" title="Hyperlink">hyperlinks</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/HTML" title="HTML">HTML</a> code. They can also be used for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_scraping" title="Web scraping">web scraping</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Data-driven_programming" title="Data-driven programming">data-driven programming</a>.</p>
+</section><section data-mw-section-id="1" aria-labelledby="Nomenclature"><div class="mw-heading mw-heading2"><h2 id="Nomenclature">Nomenclature</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=1" title="Edit section: Nomenclature"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>A web crawler is also known as a <i>spider</i>,<sup class="mw-ref reference" id="cite_ref-spekta_5-0" rel="dc:references"><a href="#cite_note-spekta-5" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>5<span class="cite-bracket">]</span></span></a></sup> an <i>ant</i>, an <i>automatic indexer</i>,<sup class="mw-ref reference" id="cite_ref-6" rel="dc:references"><a href="#cite_note-6" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>6<span class="cite-bracket">]</span></span></a></sup> or (in the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/FOAF_(software)" title="FOAF (software)" class="mw-redirect">FOAF</a> software context) a <i>Web scutter</i>.<sup class="mw-ref reference" id="cite_ref-7" rel="dc:references"><a href="#cite_note-7" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>7<span class="cite-bracket">]</span></span></a></sup></p>
+</section><section data-mw-section-id="2" aria-labelledby="Overview"><div class="mw-heading mw-heading2"><h2 id="Overview">Overview</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=2" title="Edit section: Overview"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>A web crawler starts with a list of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/URL" title="URL">URLs</a> to visit. Those first URLs are called the <i>seeds</i>. As the crawler visits these URLs, by communicating with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_server" title="Web server">web servers</a> that respond to those URLs, it identifies all the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Hyperlink" title="Hyperlink">hyperlinks</a> in the retrieved web pages and adds them to the list of URLs to visit, called the <i><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Crawl_frontier" title="Crawl frontier">crawl frontier</a></i>. URLs from the frontier are <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Recursion" title="Recursion">recursively</a> visited according to a set of policies. If the crawler is performing archiving of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Website" title="Website">websites</a> (or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_archiving" title="Web archiving">web archiving</a>), it copies and saves the information as it goes. The archives are usually stored in such a way they can be viewed, read and navigated as if they were on the live web, but are preserved as 'snapshots'.<sup class="mw-ref reference" id="cite_ref-GoogleBooks-9237380_8-0" rel="dc:references"><a href="#cite_note-GoogleBooks-9237380-8" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>8<span class="cite-bracket">]</span></span></a></sup></p>
+<p>The large volume implies the crawler can only download a limited number of the Web pages within a given time, so it needs to prioritize its downloads. The high rate of change can imply the pages might have already been updated or even deleted.</p>
+<p>The number of possible URLs crawled being generated by server-side software has also made it difficult for web crawlers to avoid retrieving <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Duplicate_content" title="Duplicate content">duplicate content</a>. Endless combinations of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/HTTP" title="HTTP">HTTP</a> GET (URL-based) parameters exist, of which only a small selection will actually return unique content. For example, a simple online photo gallery may offer three options to users, as specified through HTTP GET parameters in the URL. If there exist four ways to sort images, three choices of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Thumbnail" title="Thumbnail">thumbnail</a> size, two file formats, and an option to disable user-provided content, then the same set of content can be accessed with 48 different URLs, all of which may be linked on the site. This <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mathematical_combination" title="Mathematical combination" class="mw-redirect">mathematical combination</a> creates a problem for crawlers, as they must sort through endless combinations of relatively minor scripted changes in order to retrieve unique content.</p>
+<p>As Edwards <i>et al.</i> noted, "Given that the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bandwidth_(computing)" title="Bandwidth (computing)">bandwidth</a> for conducting crawls is neither infinite nor free, it is becoming essential to crawl the Web in not only a scalable, but efficient way, if some reasonable measure of quality or freshness is to be maintained."<sup class="mw-ref reference" id="cite_ref-edwards2001_9-0" rel="dc:references"><a href="#cite_note-edwards2001-9" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>9<span class="cite-bracket">]</span></span></a></sup> A crawler must carefully choose at each step which pages to visit next.</p>
+</section><section data-mw-section-id="3" aria-labelledby="Crawling_policy"><div class="mw-heading mw-heading2"><h2 id="Crawling_policy">Crawling policy</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=3" title="Edit section: Crawling policy"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>The behavior of a web crawler is the outcome of a combination of policies:<sup class="mw-ref reference" id="cite_ref-10" rel="dc:references"><a href="#cite_note-10" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>10<span class="cite-bracket">]</span></span></a></sup></p>
+<ul><li>a <i>selection policy</i> which states the pages to download</li>
+<li>a <i>re-visit policy</i> which states when to check for changes to the pages</li>
+<li>a <i>politeness policy</i> that states how to avoid overloading <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Websites" title="Websites" class="mw-redirect">websites</a></li>
+<li>a <i>parallelization policy</i> that states how to coordinate distributed web crawlers</li></ul>
+<section data-mw-section-id="4" aria-labelledby="Selection_policy"><div class="mw-heading mw-heading3"><h3 id="Selection_policy">Selection policy</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=4" title="Edit section: Selection policy"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>Given the current size of the Web, even large search engines cover only a portion of the publicly available part. A 2009 study showed even large-scale <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Search_engines" title="Search engines" class="mw-redirect">search engines</a> index no more than 40–70% of the indexable Web;<sup class="mw-ref reference" id="cite_ref-11" rel="dc:references"><a href="#cite_note-11" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>11<span class="cite-bracket">]</span></span></a></sup> a previous study by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Steve_Lawrence_(computer_scientist)" title="Steve Lawrence (computer scientist)">Steve Lawrence</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Lee_Giles" title="Lee Giles">Lee Giles</a> showed that no <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Search_engine_indexing" title="Search engine indexing">search engine indexed</a> more than 16% of the Web in 1999.<sup class="mw-ref reference" id="cite_ref-12" rel="dc:references"><a href="#cite_note-12" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>12<span class="cite-bracket">]</span></span></a></sup> As a crawler always downloads just a fraction of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_pages" title="Web pages" class="mw-redirect">Web pages</a>, it is highly desirable for the downloaded fraction to contain the most relevant pages and not just a random sample of the Web.</p>
+<p>This requires a metric of importance for prioritizing Web pages. The importance of a page is a function of its <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Intrinsic_and_extrinsic_properties_(philosophy)" title="Intrinsic and extrinsic properties (philosophy)">intrinsic</a> quality, its popularity in terms of links or visits, and even of its URL (the latter is the case of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Vertical_search" title="Vertical search">vertical search engines</a> restricted to a single <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Top-level_domain" title="Top-level domain">top-level domain</a>, or search engines restricted to a fixed Web site). Designing a good selection policy has an added difficulty: it must work with partial information, as the complete set of Web pages is not known during crawling.</p>
+<p>Junghoo Cho <i>et al.</i> made the first study on policies for crawling scheduling. Their data set was a 180,000-pages crawl from the <kbd>stanford.edu</kbd> domain, in which a crawling simulation was done with different strategies.<sup class="mw-ref reference" id="cite_ref-13" rel="dc:references"><a href="#cite_note-13" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>13<span class="cite-bracket">]</span></span></a></sup> The ordering metrics tested were <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Breadth-first_search" title="Breadth-first search">breadth-first</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Backlink" title="Backlink">backlink</a> count and partial <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/PageRank" title="PageRank">PageRank</a> calculations. One of the conclusions was that if the crawler wants to download pages with high Pagerank early during the crawling process, then the partial Pagerank strategy is the better, followed by breadth-first and backlink-count. However, these results are for just a single domain. Cho also wrote his PhD dissertation at Stanford on web crawling.<sup class="mw-ref reference" id="cite_ref-14" rel="dc:references"><a href="#cite_note-14" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>14<span class="cite-bracket">]</span></span></a></sup></p>
+<p><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Marc_Najork" title="Marc Najork">Marc Najork</a> and Janet Wiener performed an actual crawl on 328 million pages, using breadth-first ordering.<sup class="mw-ref reference" id="cite_ref-15" rel="dc:references"><a href="#cite_note-15" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>15<span class="cite-bracket">]</span></span></a></sup> They found that a breadth-first crawl captures pages with high Pagerank early in the crawl (but they did not compare this strategy against other strategies). The explanation given by the authors for this result is that "the most important pages have many links to them from numerous hosts, and those links will be found early, regardless of on which host or page the crawl originates."</p>
+<p>Abiteboul designed a crawling strategy based on an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Algorithm" title="Algorithm">algorithm</a> called OPIC (On-line Page Importance Computation).<sup class="mw-ref reference" id="cite_ref-16" rel="dc:references"><a href="#cite_note-16" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>16<span class="cite-bracket">]</span></span></a></sup> In OPIC, each page is given an initial sum of "cash" that is distributed equally among the pages it points to. It is similar to a PageRank computation, but it is faster and is only done in one step. An OPIC-driven crawler downloads first the pages in the crawling frontier with higher amounts of "cash". Experiments were carried in a 100,000-pages synthetic graph with a power-law distribution of in-links. However, there was no comparison with other strategies nor experiments in the real Web.</p>
+<p>Boldi <i>et al.</i> used simulation on subsets of the Web of 40 million pages from the <kbd>.it</kbd> domain and 100 million pages from the WebBase crawl, testing breadth-first against depth-first, random ordering and an omniscient strategy. The comparison was based on how well PageRank computed on a partial crawl approximates the true PageRank value. Some visits that accumulate PageRank very quickly (most notably, breadth-first and the omniscient visit) provide very poor progressive approximations.<sup class="mw-ref reference" id="cite_ref-17" rel="dc:references"><a href="#cite_note-17" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>17<span class="cite-bracket">]</span></span></a></sup><sup class="mw-ref reference" id="cite_ref-18" rel="dc:references"><a href="#cite_note-18" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>18<span class="cite-bracket">]</span></span></a></sup></p>
+<p>Baeza-Yates <i>et al.</i> used simulation on two subsets of the Web of 3 million pages from the <kbd>.gr</kbd> and <kbd>.cl</kbd> domain, testing several crawling strategies.<sup class="mw-ref reference" id="cite_ref-baeza2005_19-0" rel="dc:references"><a href="#cite_note-baeza2005-19" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>19<span class="cite-bracket">]</span></span></a></sup> They showed that both the OPIC strategy and a strategy that uses the length of the per-site queues are better than <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Breadth-first_search" title="Breadth-first search">breadth-first</a> crawling, and that it is also very effective to use a previous crawl, when it is available, to guide the current one.</p>
+<p>Daneshpajouh <i>et al.</i> designed a community based algorithm for discovering good seeds.<sup class="mw-ref reference" id="cite_ref-20" rel="dc:references"><a href="#cite_note-20" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>20<span class="cite-bracket">]</span></span></a></sup> Their method crawls web pages with high PageRank from different communities in less iteration in comparison with crawl starting from random seeds. One can extract good seed from a previously crawled-Web graph using this new method. Using these seeds, a new crawl can be very effective.</p>
+<section data-mw-section-id="5" aria-labelledby="Restricting_followed_links"><div class="mw-heading mw-heading4"><h4 id="Restricting_followed_links">Restricting followed links</h4><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=5" title="Edit section: Restricting followed links"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>A crawler may only want to seek out HTML pages and avoid all other <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Internet_media_type" title="Internet media type" class="mw-redirect">MIME types</a>. In order to request only HTML resources, a crawler may make an HTTP HEAD request to determine a Web resource's MIME type before requesting the entire resource with a GET request. To avoid making numerous HEAD requests, a crawler may examine the URL and only request a resource if the URL ends with certain characters such as .html, .htm, .asp, .aspx, .php, .jsp, .jspx or a slash. This strategy may cause numerous HTML Web resources to be unintentionally skipped.</p>
+<p>Some crawlers may also avoid requesting any resources that have a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Query_string" title="Query string">"?"</a> in them (are dynamically produced) in order to avoid <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spider_trap" title="Spider trap">spider traps</a> that may cause the crawler to download an infinite number of URLs from a Web site. This strategy is unreliable if the site uses <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/URL_rewriting" title="URL rewriting" class="mw-redirect">URL rewriting</a> to simplify its URLs.</p>
+<p>Website owners may instruct crawlers on what resources they are allowed and forbidden to request with the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Robots_exclusion_protocol" title="Robots exclusion protocol" class="mw-redirect">robots.txt</a> file. A crawler can then use that information to choose what links to follow and which to avoid.</p>
+</section><section data-mw-section-id="6" aria-labelledby="URL_normalization"><div class="mw-heading mw-heading4"><h4 id="URL_normalization">URL normalization</h4><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=6" title="Edit section: URL normalization"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt"></span><div role="note" class="hatnote navigation-not-searchable">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/URL_normalization" title="URL normalization" class="mw-redirect">URL normalization</a></div>
+<p>Crawlers usually perform some type of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/URL_normalization" title="URL normalization" class="mw-redirect">URL normalization</a> in order to avoid crawling the same resource more than once. The term <i>URL normalization</i>, also called <i>URL canonicalization</i>, refers to the process of modifying and standardizing a URL in a consistent manner. There are several types of normalization that may be performed including conversion of URLs to lowercase, removal of "." and ".." segments, and adding trailing slashes to the non-empty path component.<sup class="mw-ref reference" id="cite_ref-21" rel="dc:references"><a href="#cite_note-21" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>21<span class="cite-bracket">]</span></span></a></sup></p>
+</section><section data-mw-section-id="7" aria-labelledby="Path-ascending_crawling"><div class="mw-heading mw-heading4"><h4 id="Path-ascending_crawling">Path-ascending crawling</h4><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=7" title="Edit section: Path-ascending crawling"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>Some crawlers intend to download/upload as many resources as possible from a particular web site. So <i>path-ascending crawler</i> was introduced that would ascend to every path in each URL that it intends to crawl.<sup class="mw-ref reference" id="cite_ref-22" rel="dc:references"><a href="#cite_note-22" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>22<span class="cite-bracket">]</span></span></a></sup> For example, when given a seed URL of <span>http://llama.org/hamster/monkey/page.html</span>, it will attempt to crawl /hamster/monkey/, /hamster/, and /. Cothey found that a path-ascending crawler was very effective in finding isolated resources, or resources for which no inbound link would have been found in regular crawling.</p>
+</section><section data-mw-section-id="8" aria-labelledby="Focused_crawling"><div class="mw-heading mw-heading4"><h4 id="Focused_crawling">Focused crawling</h4><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=8" title="Edit section: Focused crawling"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt"></span><div role="note" class="hatnote navigation-not-searchable">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Focused_crawler" title="Focused crawler">Focused crawler</a></div>
+<p>The importance of a page for a crawler can also be expressed as a function of the similarity of a page to a given query. web crawlers that attempt to download pages that are similar to each other are called <b>focused crawler</b> or <b>topical crawlers</b>. The concepts of topical and focused crawling were first introduced by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Filippo_Menczer" title="Filippo Menczer">Filippo Menczer</a><sup class="mw-ref reference" id="cite_ref-23" rel="dc:references"><a href="#cite_note-23" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>23<span class="cite-bracket">]</span></span></a></sup><sup class="mw-ref reference" id="cite_ref-24" rel="dc:references"><a href="#cite_note-24" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>24<span class="cite-bracket">]</span></span></a></sup> and by Soumen Chakrabarti <i>et al.</i><sup class="mw-ref reference" id="cite_ref-25" rel="dc:references"><a href="#cite_note-25" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>25<span class="cite-bracket">]</span></span></a></sup></p>
+<p>The main problem in focused crawling is that in the context of a web crawler, we would like to be able to predict the similarity of the text of a given page to the query before actually downloading the page. A possible predictor is the anchor text of links; this was the approach taken by Pinkerton<sup class="mw-ref reference" id="cite_ref-pinkerton1994_26-0" rel="dc:references"><a href="#cite_note-pinkerton1994-26" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>26<span class="cite-bracket">]</span></span></a></sup> in the first web crawler of the early days of the Web. Diligenti <i>et al.</i><sup class="mw-ref reference" id="cite_ref-27" rel="dc:references"><a href="#cite_note-27" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>27<span class="cite-bracket">]</span></span></a></sup> propose using the complete content of the pages already visited to infer the similarity between the driving query and the pages that have not been visited yet. The performance of a focused crawling depends mostly on the richness of links in the specific topic being searched, and a focused crawling usually relies on a general Web search engine for providing starting points.</p>
+<section data-mw-section-id="9" aria-labelledby="Academic_focused_crawler"><div class="mw-heading mw-heading5"><h5 id="Academic_focused_crawler">Academic focused crawler</h5><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=9" title="Edit section: Academic focused crawler"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>An example of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Focused_crawlers" title="Focused crawlers" class="mw-redirect">focused crawlers</a> are academic crawlers, which crawls free-access academic related documents, such as the <i>citeseerxbot</i>, which is the crawler of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/CiteSeer" title="CiteSeer" class="mw-redirect">CiteSeer</a><sup>X</sup> search engine. Other academic search engines are <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Google_Scholar" title="Google Scholar">Google Scholar</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Microsoft_Academic_Search" title="Microsoft Academic Search">Microsoft Academic Search</a> etc. Because most academic papers are published in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/PDF" title="PDF">PDF</a> formats, such kind of crawler is particularly interested in crawling PDF, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/PostScript" title="PostScript">PostScript</a> files, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Microsoft_Word" title="Microsoft Word">Microsoft Word</a> including their <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Zipped_file" title="Zipped file" class="mw-redirect">zipped</a> formats. Because of this, general open-source crawlers, such as <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Heritrix" title="Heritrix">Heritrix</a>, must be customized to filter out other <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/MIME_types" title="MIME types" class="mw-redirect">MIME types</a>, or a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Middleware" title="Middleware">middleware</a> is used to extract these documents out and import them to the focused crawl database and repository.<sup class="mw-ref reference" id="cite_ref-28" rel="dc:references"><a href="#cite_note-28" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>28<span class="cite-bracket">]</span></span></a></sup> Identifying whether these documents are academic or not is challenging and can add a significant overhead to the crawling process, so this is performed as a post crawling process using <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Machine_learning" title="Machine learning">machine learning</a> or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Regular_expression" title="Regular expression">regular expression</a> algorithms. These academic documents are usually obtained from home pages of faculties and students or from publication page of research institutes. Because academic documents make up only a small fraction of all web pages, a good seed selection is important in boosting the efficiencies of these web crawlers.<sup class="mw-ref reference" id="cite_ref-29" rel="dc:references"><a href="#cite_note-29" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>29<span class="cite-bracket">]</span></span></a></sup> Other academic crawlers may download plain text and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/HTML" title="HTML">HTML</a> files, that contains <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Metadata" title="Metadata">metadata</a> of academic papers, such as titles, papers, and abstracts. This increases the overall number of papers, but a significant fraction may not provide free PDF downloads.</p>
+</section><section data-mw-section-id="10" aria-labelledby="Semantic_focused_crawler"><div class="mw-heading mw-heading5"><h5 id="Semantic_focused_crawler">Semantic focused crawler</h5><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=10" title="Edit section: Semantic focused crawler"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>Another type of focused crawlers is semantic focused crawler, which makes use of <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Domain_ontology" title="Domain ontology" class="mw-redirect">domain ontologies</a> to represent topical maps and link Web pages with relevant ontological concepts for the selection and categorization purposes.<sup class="mw-ref reference" id="cite_ref-30" rel="dc:references"><a href="#cite_note-30" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>30<span class="cite-bracket">]</span></span></a></sup> In addition, ontologies can be automatically updated in the crawling process. Dong et al.<sup class="mw-ref reference" id="cite_ref-31" rel="dc:references"><a href="#cite_note-31" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>31<span class="cite-bracket">]</span></span></a></sup> introduced such an ontology-learning-based crawler using a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Support-vector_machine" title="Support-vector machine" class="mw-redirect">support-vector machine</a> to update the content of ontological concepts when crawling Web pages.</p>
+</section></section></section><section data-mw-section-id="11" aria-labelledby="Re-visit_policy"><div class="mw-heading mw-heading3"><h3 id="Re-visit_policy">Re-visit policy</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=11" title="Edit section: Re-visit policy"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>The Web has a very dynamic nature, and crawling a fraction of the Web can take weeks or months. By the time a web crawler has finished its crawl, many events could have happened, including creations, updates, and deletions.</p>
+<p>From the search engine's point of view, there is a cost associated with not detecting an event, and thus having an outdated copy of a resource. The most-used cost functions are freshness and age.<sup class="mw-ref reference" id="cite_ref-32" rel="dc:references"><a href="#cite_note-32" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>32<span class="cite-bracket">]</span></span></a></sup></p>
+<p><b>Freshness</b>: This is a binary measure that indicates whether the local copy is accurate or not. The freshness of a page <i>p</i> in the repository at time <i>t</i> is defined as:</p>
+<dl><dd><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><msub><mi>F</mi><mrow data-mjx-texclass="ORD"><mi>p</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mrow data-mjx-texclass="ORD"><mo data-mjx-texclass="OPEN">{</mo><mtable><mtr><mtd class="mwe-math-columnalign-l"><mn>1</mn></mtd><mtd class="mwe-math-columnalign-l"><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi></mrow><mtext> </mtext><mi>p</mi><mtext> </mtext><mrow data-mjx-texclass="ORD"><mtext> </mtext><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mtext> </mtext><mi mathvariant="normal">e</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mtext> </mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mtext> </mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mtext> </mtext><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mtext> </mtext><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">y</mi><mtext> </mtext><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mtext> </mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow><mtext> </mtext><mi>t</mi></mtd></mtr><mtr><mtd class="mwe-math-columnalign-l"><mn>0</mn></mtd><mtd class="mwe-math-columnalign-l"><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mtd></mtr></mtable><mo data-mwe-fence="true" stretchy="true" symmetric="true" data-mjx-texclass="CLOSE"></mo></mrow></mstyle></mrow></math></dd></dl>
+<p><b>Age</b>: This is a measure that indicates how outdated the local copy is. The age of a page <i>p</i> in the repository, at time <i>t</i> is defined as:</p>
+<dl><dd><math class="mwe-math-element mwe-math-element-inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow data-mjx-texclass="ORD"><mstyle displaystyle="true" scriptlevel="0"><msub><mi>A</mi><mrow data-mjx-texclass="ORD"><mi>p</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">=</mo><mrow data-mjx-texclass="ORD"><mo data-mjx-texclass="OPEN">{</mo><mtable><mtr><mtd class="mwe-math-columnalign-l"><mn>0</mn></mtd><mtd class="mwe-math-columnalign-l"><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi></mrow><mtext> </mtext><mi>p</mi><mtext> </mtext><mrow data-mjx-texclass="ORD"><mtext> </mtext><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mtext> </mtext><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mtext> </mtext><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi><mtext> </mtext><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mtext> </mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi></mrow><mtext> </mtext><mi>t</mi></mtd></mtr><mtr><mtd class="mwe-math-columnalign-l"><mi>t</mi><mo stretchy="false">−</mo><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mtext> </mtext><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mtext> </mtext><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi></mrow><mtext> </mtext><mi>p</mi></mtd><mtd class="mwe-math-columnalign-l"><mrow data-mjx-texclass="ORD"><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">e</mi></mrow></mtd></mtr></mtable><mo data-mwe-fence="true" stretchy="true" symmetric="true" data-mjx-texclass="CLOSE"></mo></mrow></mstyle></mrow></math></dd></dl>
+<p><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Edward_G._Coffman,_Jr." title="Edward G. Coffman, Jr." class="mw-redirect">Coffman</a> <i>et al.</i> worked with a definition of the objective of a web crawler that is equivalent to freshness, but use a different wording: they propose that a crawler must minimize the fraction of time pages remain outdated. They also noted that the problem of web crawling can be modeled as a multiple-queue, single-server polling system, on which the web crawler is the server and the Web sites are the queues. Page modifications are the arrival of the customers, and switch-over times are the interval between page accesses to a single Web site. Under this model, mean waiting time for a customer in the polling system is equivalent to the average age for the web crawler.<sup class="mw-ref reference" id="cite_ref-coffman_33-0" rel="dc:references"><a href="#cite_note-coffman-33" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>33<span class="cite-bracket">]</span></span></a></sup></p>
+<p>The objective of the crawler is to keep the average freshness of pages in its collection as high as possible, or to keep the average age of pages as low as possible. These objectives are not equivalent: in the first case, the crawler is just concerned with how many pages are outdated, while in the second case, the crawler is concerned with how old the local copies of pages are.</p>
+<figure class="mw-default-size"><a href="https://en.wikipedia.org/wiki/File:Web_Crawling_Freshness_Age.png" class="mw-file-description"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Web_Crawling_Freshness_Age.png/250px-Web_Crawling_Freshness_Age.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" loading="lazy" data-file-type="bitmap" height="177" width="250" class="mw-file-element" /></a><figcaption>Evolution of Freshness and Age in a web crawler</figcaption></figure>
+<p>Two simple re-visiting policies were studied by Cho and Garcia-Molina:<sup class="mw-ref reference" id="cite_ref-cho2003_34-0" rel="dc:references"><a href="#cite_note-cho2003-34" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>34<span class="cite-bracket">]</span></span></a></sup></p>
+<ul><li>Uniform policy: This involves re-visiting all pages in the collection with the same frequency, regardless of their rates of change.</li>
+<li>Proportional policy: This involves re-visiting more often the pages that change more frequently. The visiting frequency is directly proportional to the (estimated) change frequency.</li></ul>
+<p>In both cases, the repeated crawling order of pages can be done either in a random or a fixed order.</p>
+<p>Cho and Garcia-Molina proved the surprising result that, in terms of average freshness, the uniform policy outperforms the proportional policy in both a simulated Web and a real web crawl. Intuitively, the reasoning is that, as web crawlers have a limit to how many pages they can crawl in a given time frame, (1) they will allocate too many new crawls to rapidly changing pages at the expense of less frequently updating pages, and (2) the freshness of rapidly changing pages lasts for shorter period than that of less frequently changing pages. In other words, a proportional policy allocates more resources to crawling frequently updating pages, but experiences less overall freshness time from them.</p>
+<p>To improve freshness, the crawler should penalize the elements that change too often.<sup class="mw-ref reference" id="cite_ref-cho2003a_35-0" rel="dc:references"><a href="#cite_note-cho2003a-35" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>35<span class="cite-bracket">]</span></span></a></sup> The optimal re-visiting policy is neither the uniform policy nor the proportional policy. The optimal method for keeping average freshness high includes ignoring the pages that change too often, and the optimal for keeping average age low is to use access frequencies that monotonically (and sub-linearly) increase with the rate of change of each page. In both cases, the optimal is closer to the uniform policy than to the proportional policy: as <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Edward_G._Coffman,_Jr." title="Edward G. Coffman, Jr." class="mw-redirect">Coffman</a> <i>et al.</i> note, "in order to minimize the expected obsolescence time, the accesses to any particular page should be kept as evenly spaced as possible".<sup class="mw-ref reference" id="cite_ref-coffman_33-1" rel="dc:references"><a href="#cite_note-coffman-33" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>33<span class="cite-bracket">]</span></span></a></sup> Explicit formulas for the re-visit policy are not attainable in general, but they are obtained numerically, as they depend on the distribution of page changes. Cho and Garcia-Molina show that the exponential distribution is a good fit for describing page changes,<sup class="mw-ref reference" id="cite_ref-cho2003a_35-1" rel="dc:references"><a href="#cite_note-cho2003a-35" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>35<span class="cite-bracket">]</span></span></a></sup> while <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Panos_Ipeirotis" title="Panos Ipeirotis">Ipeirotis</a> <i>et al.</i> show how to use statistical tools to discover parameters that affect this distribution.<sup class="mw-ref reference" id="cite_ref-36" rel="dc:references"><a href="#cite_note-36" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>36<span class="cite-bracket">]</span></span></a></sup> The re-visiting policies considered here regard all pages as homogeneous in terms of quality ("all pages on the Web are worth the same"), something that is not a realistic scenario, so further information about the Web page quality should be included to achieve a better crawling policy.</p>
+</section><section data-mw-section-id="12" aria-labelledby="Politeness_policy"><div class="mw-heading mw-heading3"><h3 id="Politeness_policy">Politeness policy</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=12" title="Edit section: Politeness policy"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>Crawlers can retrieve data much quicker and in greater depth than human searchers, so they can have a crippling impact on the performance of a site. If a single crawler is performing multiple requests per second and/or downloading large files, a server can have a hard time keeping up with requests from multiple crawlers.</p>
+<p>As noted by Koster, the use of web crawlers is useful for a number of tasks, but comes with a price for the general community.<sup class="mw-ref reference" id="cite_ref-37" rel="dc:references"><a href="#cite_note-37" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>37<span class="cite-bracket">]</span></span></a></sup> The costs of using web crawlers include:</p>
+<ul><li>network resources, as crawlers require considerable bandwidth and operate with a high degree of parallelism during a long period of time;</li>
+<li>server overload, especially if the frequency of accesses to a given server is too high;</li>
+<li>poorly written crawlers, which can crash servers or routers, or which download pages they cannot handle; and</li>
+<li>personal crawlers that, if deployed by too many users, can disrupt networks and Web servers.</li></ul>
+<p>A partial solution to these problems is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Robots_Exclusion_Standard" title="Robots Exclusion Standard" class="mw-redirect">robots exclusion protocol</a>, also known as the robots.txt protocol that is a standard for administrators to indicate which parts of their Web servers should not be accessed by crawlers.<sup class="mw-ref reference" id="cite_ref-38" rel="dc:references"><a href="#cite_note-38" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>38<span class="cite-bracket">]</span></span></a></sup> This standard does not include a suggestion for the interval of visits to the same server, even though this interval is the most effective way of avoiding server overload. Recently commercial search engines like <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Google.com" title="Google.com" class="mw-redirect">Google</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Ask.com" title="Ask.com">Ask Jeeves</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bing_(search_engine)" title="Bing (search engine)" class="mw-redirect">MSN</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Yahoo!_Search" title="Yahoo! Search" class="mw-redirect">Yahoo! Search</a> are able to use an extra "Crawl-delay:" parameter in the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Robots.txt" title="Robots.txt">robots.txt</a> file to indicate the number of seconds to <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Rate_limit" title="Rate limit" class="mw-redirect">delay between requests</a>.</p>
+<p>The first proposed interval between successive page loads was 60 seconds.<sup class="mw-ref reference" id="cite_ref-39" rel="dc:references"><a href="#cite_note-39" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>39<span class="cite-bracket">]</span></span></a></sup> However, if pages were downloaded at this rate from a website with more than 100,000 pages over a perfect connection with zero latency and infinite bandwidth, it would take more than 2 months to download only that entire Web site; also, only a fraction of the resources from that Web server would be used.</p>
+<p>Cho uses 10 seconds as an interval for accesses,<sup class="mw-ref reference" id="cite_ref-cho2003_34-1" rel="dc:references"><a href="#cite_note-cho2003-34" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>34<span class="cite-bracket">]</span></span></a></sup> and the WIRE crawler uses 15 seconds as the default.<sup class="mw-ref reference" id="cite_ref-baeza2002_40-0" rel="dc:references"><a href="#cite_note-baeza2002-40" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>40<span class="cite-bracket">]</span></span></a></sup> The MercatorWeb crawler follows an adaptive politeness policy: if it took <i>t</i> seconds to download a document from a given server, the crawler waits for 10<i>t</i> seconds before downloading the next page.<sup class="mw-ref reference" id="cite_ref-41" rel="dc:references"><a href="#cite_note-41" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>41<span class="cite-bracket">]</span></span></a></sup> Dill <i>et al.</i> use 1 second.<sup class="mw-ref reference" id="cite_ref-42" rel="dc:references"><a href="#cite_note-42" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>42<span class="cite-bracket">]</span></span></a></sup></p>
+<p>For those using web crawlers for research purposes, a more detailed cost-benefit analysis is needed and ethical considerations should be taken into account when deciding where to crawl and how fast to crawl.<sup class="mw-ref reference" id="cite_ref-43" rel="dc:references"><a href="#cite_note-43" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>43<span class="cite-bracket">]</span></span></a></sup></p>
+<p>Anecdotal evidence from access logs shows that access intervals from known crawlers vary between 20 seconds and 3–4 minutes. It is worth noticing that even when being very polite, and taking all the safeguards to avoid overloading Web servers, some complaints from Web server administrators are received. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Sergey_Brin" title="Sergey Brin">Sergey Brin</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Larry_Page" title="Larry Page">Larry Page</a> noted in 1998, "... running a crawler which connects to more than half a million servers ... generates a fair amount of e-mail and phone calls. Because of the vast number of people coming on line, there are always those who do not know what a crawler is, because this is the first one they have seen."<sup class="mw-ref reference" id="cite_ref-brin1998_44-0" rel="dc:references"><a href="#cite_note-brin1998-44" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>44<span class="cite-bracket">]</span></span></a></sup></p>
+</section><section data-mw-section-id="13" aria-labelledby="Parallelization_policy"><div class="mw-heading mw-heading3"><h3 id="Parallelization_policy">Parallelization policy</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=13" title="Edit section: Parallelization policy"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt"></span><div role="note" class="hatnote navigation-not-searchable">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Distributed_web_crawling" title="Distributed web crawling">Distributed web crawling</a></div>
+<p>A <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Parallel_computing" title="Parallel computing">parallel</a> crawler is a crawler that runs multiple processes in parallel. The goal is to maximize the download rate while minimizing the overhead from parallelization and to avoid repeated downloads of the same page. To avoid downloading the same page more than once, the crawling system requires a policy for assigning the new URLs discovered during the crawling process, as the same URL can be found by two different crawling processes.</p>
+</section></section><section data-mw-section-id="14" aria-labelledby="Architectures"><div class="mw-heading mw-heading2"><h2 id="Architectures">Architectures</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=14" title="Edit section: Architectures"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<figure><a href="https://en.wikipedia.org/wiki/File:WebCrawlerArchitecture.svg" class="mw-file-description"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/WebCrawlerArchitecture.svg/330px-WebCrawlerArchitecture.svg.png?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" loading="lazy" data-file-type="drawing" height="229" width="300" class="mw-file-element" /></a><figcaption>High-level architecture of a standard web crawler</figcaption></figure>
+<p>A crawler must not only have a good crawling strategy, as noted in the previous sections, but it should also have a highly optimized architecture.</p>
+<p>Shkapenyuk and Suel noted that:<sup class="mw-ref reference" id="cite_ref-shkapenyuk2002_45-0" rel="dc:references"><a href="#cite_note-shkapenyuk2002-45" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>45<span class="cite-bracket">]</span></span></a></sup></p>
+<blockquote class="templatequote "><p>While it is fairly easy to build a slow crawler that downloads a few pages per second for a short period of time, building a high-performance system that can download hundreds of millions of pages over several weeks presents a number of challenges in system design, I/O and network efficiency, and robustness and manageability.</p></blockquote>
+<p>Web crawlers are a central part of search engines, and details on their algorithms and architecture are kept as business secrets. When crawler designs are published, there is often an important lack of detail that prevents others from reproducing the work. There are also emerging concerns about "<a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spamdexing" title="Spamdexing">search engine spamming</a>", which prevent major search engines from publishing their ranking algorithms.</p>
+</section><section data-mw-section-id="15" aria-labelledby="Security"><div class="mw-heading mw-heading2"><h2 id="Security">Security</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=15" title="Edit section: Security"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>While most of the website owners are keen to have their pages indexed as broadly as possible to have strong presence in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_search_engine" title="Web search engine" class="mw-redirect">search engines</a>, web crawling can also have <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Unintended_consequences" title="Unintended consequences">unintended consequences</a> and lead to a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_application_security" title="Web application security" class="mw-redirect">compromise</a> or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Data_breach" title="Data breach">data breach</a> if a search engine indexes resources that should not be publicly available, or pages revealing potentially vulnerable versions of software.</p>
+<span class="mw-empty-elt"></span><div role="note" class="hatnote navigation-not-searchable">Main article: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Google_hacking" title="Google hacking">Google hacking</a></div>
+<p>Apart from standard <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_application_security" title="Web application security" class="mw-redirect">web application security</a> recommendations website owners can reduce their exposure to opportunistic hacking by only allowing search engines to index the public parts of their websites (with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Robots_exclusion_standard" title="Robots exclusion standard" class="mw-redirect">robots.txt</a>) and explicitly blocking them from indexing transactional parts (login pages, private pages, etc.).</p>
+</section><section data-mw-section-id="16" aria-labelledby="Crawler_identification"><div class="mw-heading mw-heading2"><h2 id="Crawler_identification">Crawler identification</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=16" title="Edit section: Crawler identification"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>Web crawlers typically identify themselves to a Web server by using the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/User_agent" title="User agent">User-agent</a> field of an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/HTTP" title="HTTP">HTTP</a> request. Web site administrators typically examine their <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_server" title="Web server">Web servers</a>' log and use the user agent field to determine which crawlers have visited the web server and how often. The user agent field may include a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Uniform_Resource_Locator" title="Uniform Resource Locator" class="mw-redirect">URL</a> where the Web site administrator may find out more information about the crawler. Examining Web server log is tedious task, and therefore some administrators use tools to identify, track and verify web crawlers. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spambots" title="Spambots" class="mw-redirect">Spambots</a> and other malicious web crawlers are unlikely to place identifying information in the user agent field, or they may mask their identity as a browser or other well-known crawler.</p>
+<p>Web site administrators prefer web crawlers to identify themselves so that they can contact the owner if needed. In some cases, crawlers may be accidentally trapped in a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Spider_trap" title="Spider trap">crawler trap</a> or they may be overloading a Web server with requests, and the owner needs to stop the crawler. Identification is also useful for administrators that are interested in knowing when they may expect their Web pages to be indexed by a particular <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_search_engine" title="Web search engine" class="mw-redirect">search engine</a>.</p>
+<p>In August 2023, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/OpenAI" title="OpenAI">OpenAI</a> published details of its web crawler, GPTBot, identified by its user agent, allowing site owners to block it with a robots.txt rule. OpenAI stated that crawled pages may be used to improve future models, and that it filters out paywalled sources and sites known to gather personal data.<sup class="mw-ref reference" id="cite_ref-46" rel="dc:references"><a href="#cite_note-46" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>46<span class="cite-bracket">]</span></span></a></sup></p>
+</section><section data-mw-section-id="17" aria-labelledby="Crawling_the_deep_web"><div class="mw-heading mw-heading2"><h2 id="Crawling_the_deep_web">Crawling the deep web</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=17" title="Edit section: Crawling the deep web"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>A vast amount of web pages lie in the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Deep_Web_(search_indexing)" title="Deep Web (search indexing)" class="mw-redirect">deep or invisible web</a>.<sup class="mw-ref reference" id="cite_ref-47" rel="dc:references"><a href="#cite_note-47" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>47<span class="cite-bracket">]</span></span></a></sup> These pages are typically only accessible by submitting queries to a database, and regular crawlers are unable to find these pages if there are no links that point to them. Google's <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Sitemaps" title="Sitemaps">Sitemaps</a> protocol and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Mod_oai" title="Mod oai">mod oai</a><sup class="mw-ref reference" id="cite_ref-48" rel="dc:references"><a href="#cite_note-48" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>48<span class="cite-bracket">]</span></span></a></sup> are intended to allow discovery of these <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Deep_web" title="Deep web">deep-Web</a> resources.</p>
+<p>Deep web crawling also multiplies the number of web links to be crawled. Some crawlers only take some of the URLs in <code><span>&lt;</span>a<span> </span>href="URL"<span>></span></code> form. In some cases, such as the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Googlebot" title="Googlebot">Googlebot</a>, web crawling is done on all text contained inside the hypertext content, tags, or text.</p>
+<p>Strategic approaches may be taken to target deep Web content. With a technique called <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Screen_scraping" title="Screen scraping" class="mw-redirect">screen scraping</a>, specialized software may be customized to automatically and repeatedly query a given Web form with the intention of aggregating the resulting data. Such software can be used to span multiple Web forms across multiple Websites. Data extracted from the results of one Web form submission can be taken and applied as input to another Web form thus establishing continuity across the Deep Web in a way not possible with traditional web crawlers.<sup class="mw-ref reference" id="cite_ref-49" rel="dc:references"><a href="#cite_note-49" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>49<span class="cite-bracket">]</span></span></a></sup></p>
+<p>Pages built on <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/AJAX" title="AJAX" class="mw-redirect">AJAX</a> are among those causing problems to web crawlers. <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Google_search_engine" title="Google search engine" class="mw-redirect">Google</a> has proposed a format of AJAX calls that their bot can recognize and index.<sup class="mw-ref reference" id="cite_ref-50" rel="dc:references"><a href="#cite_note-50" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>50<span class="cite-bracket">]</span></span></a></sup></p>
+</section><section data-mw-section-id="18" aria-labelledby="Visual_vs._programmatic_crawlers"><div class="mw-heading mw-heading2"><h2 id="Visual_vs._programmatic_crawlers">Visual vs. programmatic crawlers</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=18" title="Edit section: Visual vs. programmatic crawlers"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>There are a number of "visual web scraper/crawler" products available on the web which will crawl pages and structure data into columns and rows based on the users requirements. One of the main difference between a classic and a visual crawler is the level of programming ability required to set up a crawler. The latest generation of "visual scrapers" remove the majority of the programming skill needed to be able to program and start a crawl to scrape web data.</p>
+<p>The visual scraping/crawling method relies on the user "teaching" a piece of crawler technology, which then follows patterns in semi-structured data sources. The dominant method for teaching a visual crawler is by highlighting data in a browser and training columns and rows. While the technology is not new, for example it was the basis of Needlebase which has been bought by Google (as part of a larger acquisition of ITA Labs<sup class="mw-ref reference" id="cite_ref-51" rel="dc:references"><a href="#cite_note-51" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>51<span class="cite-bracket">]</span></span></a></sup>), there is continued growth and investment in this area by investors and end-users.<sup class="noprint Inline-Template Template-Fact"><span>[</span><i><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikipedia:Citation_needed" title="Wikipedia:Citation needed"><span title="This claim needs references to reliable sources. (June 2021)">citation needed<span> </span></span></a></i><span>]</span></sup></p>
+</section><section data-mw-section-id="19" aria-labelledby="List_of_web_crawlers"><div class="mw-heading mw-heading2"><h2 id="List_of_web_crawlers">List of web crawlers</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=19" title="Edit section: List of web crawlers"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt"></span><div role="note" class="hatnote navigation-not-searchable">Further information: <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/List_of_search_engine_software" title="List of search engine software">List of search engine software</a></div>
+<p>The following is a list of published crawler architectures for general-purpose crawlers (excluding focused web crawlers), with a brief description that includes the names given to the different components and outstanding features:</p>
+<section data-mw-section-id="20" aria-labelledby="Historical_web_crawlers"><div class="mw-heading mw-heading3"><h3 id="Historical_web_crawlers">Historical web crawlers</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=20" title="Edit section: Historical web crawlers"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul><li><a rel="mw:ExtLink nofollow" href="https://web.archive.org/web/20020106130042/http://www.wolfbot.com/" class="external text">WolfBot</a> was a massively multi threaded crawler built in 2001 by Mani Singh a Civil Engineering graduate from the University of California at Davis.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/World_Wide_Web_Worm" title="World Wide Web Worm">World Wide Web Worm</a> was a crawler used to build a simple index of document titles and URLs. The index could be searched by using the <kbd><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Grep" title="Grep">grep</a></kbd> <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Unix" title="Unix">Unix</a> command.</li>
+<li>Yahoo! Slurp was the name of the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Yahoo!" title="Yahoo!" class="mw-redirect">Yahoo!</a> web crawler until Yahoo! contracted with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Microsoft" title="Microsoft">Microsoft</a> to use <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bingbot" title="Bingbot">Bingbot</a> instead.</li></ul>
+</section><section data-mw-section-id="21" aria-labelledby="In-house_web_crawlers"><div class="mw-heading mw-heading3"><h3 id="In-house_web_crawlers">In-house web crawlers</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=21" title="Edit section: In-house web crawlers"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul><li>Applebot is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Apple_(company)" title="Apple (company)" class="mw-redirect">Apple</a>'s web crawler. It supports <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Siri" title="Siri">Siri</a> and other products.<sup class="mw-ref reference" id="cite_ref-52" rel="dc:references"><a href="#cite_note-52" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>52<span class="cite-bracket">]</span></span></a></sup></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bingbot" title="Bingbot">Bingbot</a> is the name of Microsoft's <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Bing_(search_engine)" title="Bing (search engine)" class="mw-redirect">Bing</a> web crawler. It replaced <i><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Msnbot" title="Msnbot">Msnbot</a></i>.</li>
+<li>Baiduspider is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Baidu" title="Baidu">Baidu</a>'s web crawler.</li>
+<li>DuckDuckBot is <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/DuckDuckGo" title="DuckDuckGo">DuckDuckGo</a>'s web crawler.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Googlebot" title="Googlebot">Googlebot</a> is described in some detail, but the reference is only about an early version of its architecture, which was written in C++ and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Python_(programming_language)" title="Python (programming language)">Python</a>. The crawler was integrated with the indexing process, because text parsing was done for full-text indexing and also for URL extraction. There is a URL server that sends lists of URLs to be fetched by several crawling processes. During parsing, the URLs found were passed to a URL server that checked if the URL have been previously seen. If not, the URL was added to the queue of the URL server.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/WebCrawler" title="WebCrawler">WebCrawler</a> was used to build the first publicly available full-text index of a subset of the Web. It was based on <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Libwww" title="Libwww">lib-WWW</a> to download pages, and another program to parse and order URLs for breadth-first exploration of the Web graph. It also included a real-time crawler that followed links based on the similarity of the anchor text with the provided query.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/WebFountain" title="WebFountain" class="mw-redirect">WebFountain</a> is a distributed, modular crawler similar to Mercator but written in C++.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Xenon_(program)" title="Xenon (program)">Xenon</a> is a web crawler used by government tax authorities to detect fraud.<sup class="mw-ref reference" id="cite_ref-Norton-2007-01-25_53-0" rel="dc:references"><a href="#cite_note-Norton-2007-01-25-53" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>53<span class="cite-bracket">]</span></span></a></sup><sup class="mw-ref reference" id="cite_ref-Canada-2017-04-11_54-0" rel="dc:references"><a href="#cite_note-Canada-2017-04-11-54" class="mw-selflink-fragment"><span class="mw-reflink-text"><span class="cite-bracket">[</span>54<span class="cite-bracket">]</span></span></a></sup></li></ul>
+</section><section data-mw-section-id="22" aria-labelledby="Commercial_web_crawlers"><div class="mw-heading mw-heading3"><h3 id="Commercial_web_crawlers">Commercial web crawlers</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=22" title="Edit section: Commercial web crawlers"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<p>The following web crawlers are available, for a price:</p>
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Diffbot" title="Diffbot">Diffbot</a> – programmatic general web crawler, available as an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/API" title="API">API</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/SortSite" title="SortSite">SortSite</a> – crawler for analyzing websites, available for <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Microsoft_Windows" title="Microsoft Windows">Windows</a> and <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Macintosh_operating_systems" title="Macintosh operating systems" class="mw-redirect">Mac OS</a></li>
+<li>Swiftbot – <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Swiftype" title="Swiftype">Swiftype</a>'s web crawler, available as <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Software_as_a_service" title="Software as a service">software as a service</a></li>
+<li>Aleph Search – web crawler allowing massive collection with high scalability</li></ul>
+</section><section data-mw-section-id="23" aria-labelledby="Open-source_crawlers"><div class="mw-heading mw-heading3"><h3 id="Open-source_crawlers">Open-source crawlers</h3><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=23" title="Edit section: Open-source crawlers"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Apache_Nutch" title="Apache Nutch">Apache Nutch</a> is a highly extensible and scalable web crawler written in Java and released under an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Apache_License" title="Apache License">Apache License</a>. It is based on <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Apache_Hadoop" title="Apache Hadoop">Apache Hadoop</a> and can be used with <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Apache_Solr" title="Apache Solr">Apache Solr</a> or <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Elasticsearch" title="Elasticsearch">Elasticsearch</a>.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Grub_(search_engine)" title="Grub (search engine)">Grub</a> was an open source distributed web crawler that <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wikia_Search" title="Wikia Search">Wikia Search</a> used.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Heritrix" title="Heritrix">Heritrix</a> is the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Internet_Archive" title="Internet Archive">Internet Archive</a>'s archival-quality crawler, designed for archiving periodic snapshots of a large portion of the Web. It was written in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Java_(programming_language)" title="Java (programming language)">Java</a>.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Ht-//dig" title="Ht-//dig" class="mw-redirect">ht://Dig</a> includes a web crawler in its indexing engine.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/HTTrack" title="HTTrack">HTTrack</a> uses a web crawler to create a mirror of a web site for off-line viewing. It is written in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/C_(programming_language)" title="C (programming language)">C</a> and released under the GPL.</li>
+<li>Norconex Web Crawler is a highly extensible Web Crawler written in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Java_(programming_language)" title="Java (programming language)">Java</a> and released under an <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Apache_License" title="Apache License">Apache License</a>. It can be used with many repositories such as <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Apache_Solr" title="Apache Solr">Apache Solr</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Elasticsearch" title="Elasticsearch">Elasticsearch</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Azure_Cognitive_Search" title="Azure Cognitive Search">Microsoft Azure Cognitive Search</a>, <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Amazon_CloudSearch" title="Amazon CloudSearch" class="mw-redirect">Amazon CloudSearch</a> and more.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/MnoGoSearch" title="MnoGoSearch">mnoGoSearch</a> was a crawler, indexer and a search engine written in C and licensed under the GPL which was in operation from 2000 to 2022.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Open_Search_Server" title="Open Search Server" class="mw-redirect">Open Search Server</a> is a search engine and web crawler software release under the GPL.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Scrapy" title="Scrapy">Scrapy</a>, an open source web crawler framework, written in python (licensed under <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/BSD_License" title="BSD License" class="mw-redirect">BSD</a>).</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Seeks" title="Seeks">Seeks</a>, a free distributed search engine (licensed under <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/GNU_Affero_General_Public_License" title="GNU Affero General Public License">AGPL</a>).</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/StormCrawler" title="StormCrawler">StormCrawler</a>, a collection of resources for building low-latency, scalable web crawlers on <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Storm_(event_processor)" title="Storm (event processor)" class="mw-redirect">Apache Storm</a> (Apache License).</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/TkWWW_Robot" title="TkWWW Robot" class="mw-redirect">tkWWW Robot</a>, a crawler based on the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/TkWWW" title="TkWWW">tkWWW</a> web browser (licensed under GPL).</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wget" title="Wget">GNU Wget</a> is a <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Command_line_interface" title="Command line interface" class="mw-redirect">command-line</a>-operated crawler written in <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/C_(programming_language)" title="C (programming language)">C</a> and released under the <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/GNU_General_Public_License" title="GNU General Public License">GPL</a>. It is typically used to mirror Web and FTP sites.</li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/YaCy" title="YaCy">YaCy</a>, a free distributed search engine, built on principles of peer-to-peer networks (licensed under GPL).</li></ul>
+</section></section><section data-mw-section-id="24" aria-labelledby="See_also"><div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=24" title="Edit section: See also"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul><li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Automatic_indexing" title="Automatic indexing">Automatic indexing</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Common_Crawl" title="Common Crawl">Common Crawl</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Googlebot" title="Googlebot">Googlebot</a> (Google spider), <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Gnutella_crawler" title="Gnutella crawler" class="mw-redirect">Gnutella crawler</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_archiving" title="Web archiving">Web archiving</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Webgraph" title="Webgraph">Webgraph</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Website_mirroring_software" title="Website mirroring software" class="mw-redirect">Website mirroring software</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Search_Engine_Scraping" title="Search Engine Scraping" class="mw-redirect">Search Engine Scraping</a></li>
+<li><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Web_scraping" title="Web scraping">Web scraping</a></li></ul>
+</section><section data-mw-section-id="25" aria-labelledby="References"><div class="mw-heading mw-heading2"><h2 id="References">References</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=25" title="Edit section: References"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<span class="mw-empty-elt"></span><div class="mw-references-wrap mw-references-columns"></div>
+</section><section data-mw-section-id="26" aria-labelledby="Further_reading"><div class="mw-heading mw-heading2"><h2 id="Further_reading">Further reading</h2><span class="mw-editsection"><span class="mw-editsection-bracket">[</span><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;action=edit&amp;section=26" title="Edit section: Further reading"><span>edit</span></a><span class="mw-editsection-bracket">]</span></span></div>
+<ul><li>Cho, Junghoo, <a rel="mw:ExtLink nofollow" href="http://oak.cs.ucla.edu/~cho/research/crawl.html" class="external text">"Web Crawling Project"</a> <a rel="mw:ExtLink nofollow" href="https://web.archive.org/web/20130707020128/http://oak.cs.ucla.edu/~cho/research/crawl.html" class="external text">Archived</a><span> 7 July 2013 at the </span><a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/Wayback_Machine" title="Wayback Machine">Wayback Machine</a>, UCLA Computer Science Department.</li>
+<li><a rel="mw:ExtLink nofollow" href="http://www.wiley.com/legacy/compbooks/sonnenreich/history.html" class="external text">A History of Search Engines</a>, from <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/John_Wiley_&amp;_Sons" title="John Wiley &amp; Sons" class="mw-redirect">Wiley</a></li>
+<li><a rel="mw:ExtLink nofollow" href="https://github.com/bedirhan/wivet" class="external text">WIVET</a> is a benchmarking project by <a rel="mw:WikiLink" href="https://en.wikipedia.org/wiki/OWASP" title="OWASP">OWASP</a>, which aims to measure if a web crawler can identify all the hyperlinks in a target website.</li>
+<li>Shestakov, Denis, <a rel="mw:ExtLink nofollow" href="https://www.slideshare.net/denshe/icwe13-tutorial-webcrawling" class="external text" data-mw-original-href="http://www.slideshare.net/denshe/icwe13-tutorial-webcrawling">"Current Challenges in Web Crawling"</a> and <a rel="mw:ExtLink nofollow" href="https://www.slideshare.net/denshe/intelligent-crawling-shestakovwiiat13" class="external text" data-mw-original-href="http://www.slideshare.net/denshe/intelligent-crawling-shestakovwiiat13">"Intelligent Web Crawling"</a>, slides for tutorials given at ICWE'13 and WI-IAT'13.</li></ul>
+<div class="navbox-styles"></div>
+<div class="navbox-styles"></div>
+<div class="navbox-styles"></div>
+<span></span>
+</section>
+</div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;oldid=1392487781">https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;oldid=1392487781</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw-interface=""><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="https://en.wikipedia.org/wiki/Help:Category" title="Help:Category">Categories</a>: <ul><li><a href="https://en.wikipedia.org/wiki/Category:Search_engine_software" title="Category:Search engine software">Search engine software</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Web_crawlers" title="Category:Web crawlers">Web crawlers</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Internet_search_algorithms" title="Category:Internet search algorithms">Internet search algorithms</a></li></ul></div><div id="mw-hidden-catlinks" class="mw-hidden-catlinks mw-hidden-cats-hidden">Hidden categories: <ul><li><a href="https://en.wikipedia.org/wiki/Category:Articles_with_short_description" title="Category:Articles with short description">Articles with short description</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Short_description_is_different_from_Wikidata" title="Category:Short description is different from Wikidata">Short description is different from Wikidata</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Use_dmy_dates_from_September_2020" title="Category:Use dmy dates from September 2020">Use dmy dates from September 2020</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Webarchive_template_wayback_links" title="Category:Webarchive template wayback links">Webarchive template wayback links</a></li><li><a href="https://en.wikipedia.org/wiki/Category:CS1_maint:_multiple_names:_authors_list" title="Category:CS1 maint: multiple names: authors list">CS1 maint: multiple names: authors list</a></li><li><a href="https://en.wikipedia.org/wiki/Category:CS1_maint:_periodical_has_ISBN" title="Category:CS1 maint: periodical has ISBN">CS1 maint: periodical has ISBN</a></li><li><a href="https://en.wikipedia.org/wiki/Category:CS1_errors:_missing_periodical" title="Category:CS1 errors: missing periodical">CS1 errors: missing periodical</a></li><li><a href="https://en.wikipedia.org/wiki/Category:All_articles_with_dead_external_links" title="Category:All articles with dead external links">All articles with dead external links</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Articles_with_dead_external_links_from_August_2025" title="Category:Articles with dead external links from August 2025">Articles with dead external links from August 2025</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Articles_with_permanently_dead_external_links" title="Category:Articles with permanently dead external links">Articles with permanently dead external links</a></li><li><a href="https://en.wikipedia.org/wiki/Category:All_articles_with_unsourced_statements" title="Category:All articles with unsourced statements">All articles with unsourced statements</a></li><li><a href="https://en.wikipedia.org/wiki/Category:Articles_with_unsourced_statements_from_June_2021" title="Category:Articles with unsourced statements from June 2021">Articles with unsourced statements from June 2021</a></li></ul></div></div>
+				</div>
+			</main>
+		</div>
+		<div class="mw-footer-container">
+			<footer id="footer" class="mw-footer" >
+				<ul id="footer-info" class="mw-portlet mw-portlet-footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 20 December 2026, at 05:36<span class="anonymous-show">&#160;(UTC)</span>.</li>
+	<li id="footer-info-renderedwith">Page was rendered with <a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid" class="extiw" title="mw:Special:MyLanguage/Parsoid">Parsoid</a>.</li>
+	<li id="footer-info-copyright">Text is available under the <a class="external text" href="https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License">Creative Commons Attribution-ShareAlike 4.0 License</a>;
+additional terms may apply. By using this site, you agree to the <a class="external text" href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use">Terms of Use</a> and <a class="external text" href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy">Privacy Policy</a>. Wikipedia® is a registered trademark of the <a rel="nofollow" class="external text" href="https://wikimediafoundation.org/">Wikimedia Foundation, Inc.</a>, a non-profit organization.</li>
+</ul>
+				<ul id="footer-places" class="mw-portlet mw-portlet-footer-places">
+	<li id="footer-places-privacy"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="https://en.wikipedia.org/wiki/Wikipedia:About">About Wikipedia</a></li>
+	<li id="footer-places-disclaimers"><a href="https://en.wikipedia.org/wiki/Wikipedia:General_disclaimer">Disclaimers</a></li>
+	<li id="footer-places-contact"><a href="https://en.wikipedia.org/wiki/Wikipedia:Contact_us">Contact Wikipedia</a></li>
+	<li id="footer-places-legal-safety-contacts"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information">Legal &amp; safety contacts</a></li>
+	<li id="footer-places-wm-codeofconduct"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Universal_Code_of_Conduct">Code of Conduct</a></li>
+	<li id="footer-places-developers"><a href="https://developer.wikimedia.org/">Developers</a></li>
+	<li id="footer-places-statslink"><a href="https://stats.wikimedia.org/#/en.wikipedia.org">Statistics</a></li>
+	<li id="footer-places-cookiestatement"><a href="https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Cookie_statement">Cookie statement</a></li>
+	<li id="footer-places-mobileview"><a href="https://en.wikipedia.org/w/index.php?title=Web_crawler&amp;mobileaction=toggle_view_mobile" class="noprint stopMobileRedirectToggle">Mobile view</a></li>
+</ul>
+				<ul id="footer-icons" class="mw-portlet mw-portlet-footer-icons noprint">
+	<li id="footer-copyrightico"><a href="https://www.wikimedia.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" width="84" height="29"><img src="https://en.wikipedia.org/static/images/footer/wikimedia.svg" width="25" height="25" alt="Wikimedia Foundation" lang="en" loading="lazy"></picture></a></li>
+	<li id="footer-poweredbyico"><a href="https://www.mediawiki.org/" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><picture><source media="(min-width: 500px)" width="88" height="31"><img src="https://en.wikipedia.org/w/resources/assets/mediawiki_compact.svg" alt="Powered by MediaWiki" lang="en" width="25" height="25" loading="lazy"></picture></a></li>
+</ul>
+			</footer>
+		</div>
+	</div> 
+</div> 
+<div class="vector-header-container vector-sticky-header-container no-font-mode-scale">
+	<div id="vector-sticky-header" class="vector-sticky-header">
+		<div class="vector-sticky-header-start">
+			<div class="vector-sticky-header-icon-start vector-button-flush-left" aria-hidden="true">
+				<button class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-sticky-header-search-toggle" tabindex="-1" data-event-name="ui.vector-sticky-search-form.icon"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search cdx-button__icon"></span>
+<span>Search</span>
+			</button>
+		</div>
+		<div role="search" class="vector-search-box-vue  vector-search-box-show-thumbnail vector-search-box">
+			<div class="vector-typeahead-search-container">
+				<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail">
+					<form action="https://en.wikipedia.org/w/index.php" id="vector-sticky-search-form" class="cdx-search-input cdx-search-input--has-end-button">
+						<div  class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+							<div class="cdx-text-input cdx-text-input--has-start-icon">
+								<input
+									class="cdx-text-input__input mw-searchInput" autocomplete="off"
+									type="search" name="search" placeholder="Search Wikipedia">
+								<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+							</div>
+							<input type="hidden" name="title" value="Special:Search">
+						</div>
+						<button class="cdx-button cdx-search-input__end-button">Search</button>
+					</form>
+				</div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-context-bar">
+				<nav aria-label="Contents" class="vector-toc-landmark">
+					<div id="vector-sticky-header-toc" class="vector-dropdown mw-portlet mw-portlet-sticky-header-toc vector-sticky-header-toc vector-button-flush-left"  >
+						<input type="checkbox" id="vector-sticky-header-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-sticky-header-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"   >
+						<label id="vector-sticky-header-toc-label" for="vector-sticky-header-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet cdx-button__icon"></span>
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+						</label>
+						<div class="vector-dropdown-content">
+						<div id="vector-sticky-header-toc-unpinned-container" class="vector-unpinned-container">
+						</div>
+						</div>
+					</div>
+			</nav>
+				<div class="vector-sticky-header-context-bar-primary" aria-hidden="true" ><span lang="en" dir="ltr"><span class="mw-page-title-main">Web crawler</span></span></div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-end" aria-hidden="true">
+			<div class="vector-sticky-header-icons">
+				<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-talk-sticky-header" tabindex="-1" data-event-name="talk-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbles mw-ui-icon-wikimedia-speechBubbles cdx-button__icon"></span>
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-subject-sticky-header" tabindex="-1" data-event-name="subject-sticky-header"><span class="vector-icon mw-ui-icon-article mw-ui-icon-wikimedia-article cdx-button__icon"></span>
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-history-sticky-header" tabindex="-1" data-event-name="history-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-history mw-ui-icon-wikimedia-wikimedia-history cdx-button__icon"></span>
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only mw-watchlink" id="ca-watchstar-sticky-header" tabindex="-1" data-event-name="watch-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-star mw-ui-icon-wikimedia-wikimedia-star cdx-button__icon"></span>
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-edit-sticky-header" tabindex="-1" data-event-name="wikitext-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-wikiText mw-ui-icon-wikimedia-wikimedia-wikiText cdx-button__icon"></span>
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-ve-edit-sticky-header" tabindex="-1" data-event-name="ve-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-edit mw-ui-icon-wikimedia-wikimedia-edit cdx-button__icon"></span>
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-viewsource-sticky-header" tabindex="-1" data-event-name="ve-edit-protected-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-editLock mw-ui-icon-wikimedia-wikimedia-editLock cdx-button__icon"></span>
+<span></span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-buttons">
+				<button class="cdx-button cdx-button--weight-quiet mw-interlanguage-selector" id="p-lang-btn-sticky-header" tabindex="-1" data-event-name="ui.dropdown-p-lang-btn-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-language mw-ui-icon-wikimedia-wikimedia-language cdx-button__icon"></span>
+<span>49 languages</span>
+			</button>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive" id="ca-addsection-sticky-header" tabindex="-1" data-event-name="addsection-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbleAdd-progressive mw-ui-icon-wikimedia-speechBubbleAdd-progressive cdx-button__icon"></span>
+<span>Add topic</span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-icon-end">
+				<div class="vector-user-links">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="mw-portlet mw-portlet-dock-bottom emptyPortlet" id="p-dock-bottom">
+	<ul>
+	</ul>
+</div>
+</body>
+</html>

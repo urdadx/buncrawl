@@ -20,10 +20,36 @@ const MAIN_CONTENT_REMOVE = [
   ".recommendations",
   ".related-content",
   '[aria-label="related"]',
+  // Hidden until a script shows it: GitHub's "signed in with another tab" banner, closed menus.
+  "[hidden]",
+  "dialog",
+  '[role="search"]',
+  "search",
+  // Skip links ("Skip to content", "Jump to content") only make sense in a browser.
+  'a[class*="skip"][href^="#"]',
+  ".mw-jump-link",
+  // MediaWiki's "[edit]" links; Readability also drops a heading whose only link is one.
+  ".mw-editsection",
+  // Icon-only heading permalinks (GitHub, Sphinx, VitePress, Docusaurus). Readability drops the
+  // heading too when its wrapper holds only the heading and an empty link. Not MDN's
+  // a.heading-anchor: that link wraps the heading text itself.
+  'a.anchor[href^="#"]',
+  "a.headerlink",
+  "a.header-anchor",
+  "a.hash-link",
+  'a[aria-label^="Permalink"]',
+  // Links to the same page in other languages, such as Wikipedia's language list.
+  "a[hreflang]",
 ];
 const MIN_READABLE_TEXT = 200;
 const MIN_READABLE_RETENTION = 0.65;
 const MIN_READABLE_IMPROVEMENT = 1.05;
+/** A Readability extract that keeps most of the text may score a little lower and still win. */
+const MIN_RETAINED_SCORE = 0.9;
+/** An article Readability finds on a link-heavy page must be at least this long to replace it. */
+const MIN_ARTICLE_ON_LINK_HEAVY_PAGE = 500;
+const LINK_HEAVY_PAGE = 0.4;
+const MIN_PROSE_RETENTION = 0.5;
 
 export interface CleanHtmlOptions {
   baseUrl: string;
@@ -76,6 +102,15 @@ export function cleanHtml(html: string, options: CleanHtmlOptions): string {
   const rewriter = new HTMLRewriter().on(ALWAYS_REMOVE, {
     element(element) {
       element.remove();
+    },
+  });
+  // A doctype after leading whitespace is otherwise converted to Markdown as text.
+  rewriter.onDocument({
+    doctype(doctype) {
+      doctype.remove();
+    },
+    comments(comment) {
+      comment.remove();
     },
   });
 
@@ -211,6 +246,30 @@ function selectMainContent(cleaned: string): string {
   const canDiscardLinkedNavigation =
     cleanedQuality.linkDensity >= 0.5 && readableQuality.linkDensity < 0.3;
 
+  // Readability kept most of the text and dropped links: what it removed was page chrome. Scores
+  // saturate on long pages, so it need not score higher than the whole page to win.
+  if (
+    retention >= MIN_READABLE_RETENTION &&
+    readableQuality.linkDensity <= cleanedQuality.linkDensity &&
+    readableQuality.score >= cleanedQuality.score * MIN_RETAINED_SCORE
+  ) {
+    return readable;
+  }
+  // A link-heavy page (a repository, a docs page with a long sidebar) whose prose Readability
+  // mostly kept: the links it dropped were navigation. A listing keeps its prose in the cards
+  // Readability leaves out, so it fails the prose retention check and stays whole.
+  const proseRetention =
+    unlinkedTextLength(readableQuality) / Math.max(1, unlinkedTextLength(cleanedQuality));
+  if (
+    cleanedQuality.linkDensity >= LINK_HEAVY_PAGE &&
+    readableQuality.linkDensity < 0.3 &&
+    readableQuality.textLength >= MIN_ARTICLE_ON_LINK_HEAVY_PAGE &&
+    readableQuality.semanticCoverage >= 0.8 &&
+    proseRetention >= MIN_PROSE_RETENTION
+  ) {
+    return readable;
+  }
+
   if (retention < MIN_READABLE_RETENTION && !canDiscardLinkedNavigation) return cleaned;
   const improvesSemanticCoverage =
     readableQuality.semanticCoverage >= cleanedQuality.semanticCoverage + 0.05;
@@ -222,14 +281,18 @@ function selectMainContent(cleaned: string): string {
 
 function extractReadableContent(document: ParsedDocument): string | undefined {
   try {
-    const article = new Readability(document).parse();
+    // Read before Readability mutates the document.
+    const pageHeading = normalizedText(document.querySelector("h1")?.textContent);
+    // Highlighters mark each code line with "line"; Markdown conversion needs it to break lines.
+    const article = new Readability(document, { classesToPreserve: ["line"] }).parse();
     if (!article?.content || (article.textContent?.trim().length ?? 0) < MIN_READABLE_TEXT) {
       return undefined;
     }
+    // The <title> often carries the site name ("Web crawler - Wikipedia"); the page's own heading
+    // is the better title when the <title> contains it.
+    const title = pageHeading && article.title?.includes(pageHeading) ? pageHeading : article.title;
     const heading =
-      article.title && !/<h1(?:\s|>)/i.test(article.content)
-        ? `<h1>${escapeHtml(article.title)}</h1>`
-        : "";
+      title && !/<h1(?:\s|>)/i.test(article.content) ? `<h1>${escapeHtml(title)}</h1>` : "";
     return `<article>${heading}${article.content}</article>`;
   } catch {
     return undefined;
@@ -283,8 +346,17 @@ function measureDocumentQuality(document: ParsedDocument): ContentQuality {
   }
 }
 
+/** Characters of text outside links. */
+function unlinkedTextLength(quality: ContentQuality): number {
+  return quality.textLength * (1 - quality.linkDensity);
+}
+
+function normalizedText(value: string | null | undefined): string {
+  return value?.replace(/\s+/g, " ").trim() ?? "";
+}
+
 function normalizedTextLength(value: string | null | undefined): number {
-  return value?.replace(/\s+/g, " ").trim().length ?? 0;
+  return normalizedText(value).length;
 }
 
 function escapeHtml(value: string): string {

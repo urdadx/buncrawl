@@ -105,6 +105,7 @@ function statusForError(code: string): number {
     case "INVALID_REDIRECT":
     case "TOO_MANY_REDIRECTS":
     case "RESPONSE_TOO_LARGE":
+    case "PAGE_BLOCKED":
       return 502;
     default:
       return 500;

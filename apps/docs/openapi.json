@@ -97,7 +97,7 @@
             "$ref": "#/components/responses/Unauthorized"
           },
           "502": {
-            "description": "The page could not be fetched (`DNS_RESOLUTION_FAILED`, `FETCH_FAILED`, `INVALID_REDIRECT`, `TOO_MANY_REDIRECTS`, `RESPONSE_TOO_LARGE`).",
+            "description": "The page could not be fetched (`DNS_RESOLUTION_FAILED`, `FETCH_FAILED`, `INVALID_REDIRECT`, `TOO_MANY_REDIRECTS`, `RESPONSE_TOO_LARGE`), or the site returned a block or bot-challenge page instead of the content (`PAGE_BLOCKED`).",
             "content": {
               "application/json": {
                 "schema": {

@@ -97,4 +97,22 @@ describe("POST /v1/scrape", () => {
     expect(response.status).toBe(405);
     expect(response.headers.get("allow")).toBe("POST, OPTIONS");
   });
+
+  test("reports a blocked page as 502 PAGE_BLOCKED", async () => {
+    const handler = createScrapeHandler(async () => ({
+      success: false,
+      code: "PAGE_BLOCKED",
+      error:
+        "Blocked by cloudflare bot protection: the site returned a challenge or block page instead of the content (HTTP 403)",
+    }));
+    const response = await handler(
+      new Request("http://localhost/v1/scrape", {
+        method: "POST",
+        body: JSON.stringify({ url: "https://example.com" }),
+      }),
+    );
+
+    expect(response.status).toBe(502);
+    expect(await response.json()).toMatchObject({ success: false, code: "PAGE_BLOCKED" });
+  });
 });

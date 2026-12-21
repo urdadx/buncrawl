@@ -474,7 +474,7 @@ export function buildOpenApiDocument(): Json {
             ...commonErrors,
             "502": json(
               ref("ScrapeError"),
-              "The page could not be fetched (`DNS_RESOLUTION_FAILED`, `FETCH_FAILED`, `INVALID_REDIRECT`, `TOO_MANY_REDIRECTS`, `RESPONSE_TOO_LARGE`).",
+              "The page could not be fetched (`DNS_RESOLUTION_FAILED`, `FETCH_FAILED`, `INVALID_REDIRECT`, `TOO_MANY_REDIRECTS`, `RESPONSE_TOO_LARGE`), or the site returned a block or bot-challenge page instead of the content (`PAGE_BLOCKED`).",
             ),
             "503": json(
               ref("ScrapeError"),

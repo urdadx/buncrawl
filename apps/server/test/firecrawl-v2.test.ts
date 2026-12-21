@@ -116,6 +116,21 @@ test("POST /v2/scrape rejects unsupported options before scraping", async () => 
   expect((await v2.scrape(new Request(`${base}/scrape`))).status).toBe(405);
 });
 
+test("POST /v2/scrape reports a blocked page as a failure", async () => {
+  const blocked = await setup(async () => ({
+    success: false,
+    code: "PAGE_BLOCKED",
+    error: "The site refused access (HTTP 403); the response is an error page, not the content",
+  }));
+  const response = await blocked.v2.scrape(post("/scrape", { url: origin }));
+  expect(response.status).toBe(502);
+  expect(await response.json()).toEqual({
+    success: false,
+    code: "PAGE_BLOCKED",
+    error: "The site refused access (HTTP 403); the response is an error page, not the content",
+  });
+});
+
 test("POST /v2/scrape translates canonical failures and warnings", async () => {
   const timedOut = await setup(async () => ({
     success: false,

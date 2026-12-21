@@ -100,6 +100,15 @@ If rendering was needed but no browser is available, the scrape fails with `503
 RENDERER_UNAVAILABLE`. When `"auto"` couldn't render, the response still succeeds with the fetched
 page and a `warning`, such as `Browser rendering was unavailable; returned fetched content`.
 
+## Blocked pages and error statuses
+
+When the site answers with a block page or a bot challenge (Cloudflare, DataDome, AWS WAF and
+similar), or refuses the request with `401`, `403`, `407` or `429`, the scrape fails with `502
+PAGE_BLOCKED` instead of returning that page as content. If a browser render gets the real page
+anyway, the scrape succeeds with a `warning` naming the first status. Buncrawl does not try to get past bot
+protection. A page with another error status, such as a `404`, still succeeds:
+`metadata.statusCode` gives the status and a `warning` says `The page responded with HTTP 404`.
+
 ## Caching
 
 Set `maxAge` to accept a recent result instead of scraping again:

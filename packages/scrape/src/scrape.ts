@@ -210,6 +210,9 @@ async function scrapeWithTimings(
     if (!selectedHtml) {
       return failure("EMPTY_CONTENT", "Scrape returned no HTML content");
     }
+    // A block page or challenge would otherwise come back as the page's content.
+    const blocked = blockedPageReason(fetched, fetchedDecision, rendered);
+    if (blocked) return failure("PAGE_BLOCKED", blocked);
 
     deadline.throwIfExpired();
     const {
@@ -241,6 +244,7 @@ async function scrapeWithTimings(
 
     const warnings = [
       warning,
+      statusWarning(fetched, rendered),
       brandingRequested && !document.branding ? "Branding could not be measured" : undefined,
     ].filter(Boolean);
     return {
@@ -312,6 +316,42 @@ async function renderPage(input: {
       warning: `Browser rendering failed; returned fetched content: ${errorMessage(error)}`,
     };
   }
+}
+
+/** Statuses that refuse the request itself, so the body is an error page, never the content. */
+const ACCESS_DENIED_STATUSES = new Set([401, 403, 407, 429]);
+
+/** Why the content about to be returned is a block or challenge page, or undefined if it is not. */
+function blockedPageReason(
+  fetched: FetchPageResult | undefined,
+  fetchedDecision: ReturnType<typeof detectRenderNeed> | undefined,
+  rendered: RenderResult | undefined,
+): string | undefined {
+  const decision = rendered
+    ? detectRenderNeed(rendered.html, { contentType: "text/html" })
+    : fetchedDecision;
+  // Content from a browser render has no status code of its own.
+  const status = rendered ? undefined : fetched?.statusCode;
+  const statusNote = status === undefined ? "" : ` (HTTP ${status})`;
+  if (decision?.render && decision.reason === "bot-challenge") {
+    const by = decision.vendor ? `${decision.vendor} bot protection` : "bot protection";
+    return `Blocked by ${by}: the site returned a challenge or block page instead of the content${statusNote}`;
+  }
+  if (status !== undefined && ACCESS_DENIED_STATUSES.has(status)) {
+    return `The site refused access (HTTP ${status}); the response is an error page, not the content`;
+  }
+  return undefined;
+}
+
+/** Flags error statuses on a result that is still returned, such as a 404 page. */
+function statusWarning(
+  fetched: FetchPageResult | undefined,
+  rendered: RenderResult | undefined,
+): string | undefined {
+  if (!fetched || fetched.statusCode < 400) return undefined;
+  return rendered
+    ? `The site answered HTTP ${fetched.statusCode}; the content comes from a browser render`
+    : `The page responded with HTTP ${fetched.statusCode}`;
 }
 
 function buildRenderRequest(
