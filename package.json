@@ -13,6 +13,7 @@
     "check-types": "pnpm -r check-types",
     "dev:web": "pnpm --filter web dev",
     "dev:server": "pnpm --filter server dev",
+    "dev:landing": "pnpm --filter landing dev",
     "db:push": "pnpm --filter @buncrawl/db db:push",
     "db:studio": "pnpm --filter @buncrawl/db db:studio",
     "db:generate": "pnpm --filter @buncrawl/db db:generate",

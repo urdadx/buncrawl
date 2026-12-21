@@ -1,0 +1,65 @@
+---
+// autosend's hairline cells: white cells in one 1px frame, no gaps, each with a docs row.
+// Cells without an href aren't shipped yet: they show "Soon" and don't link.
+const docs = "https://buncrawl.urdadx.com";
+const cells: { title: string; body: string; href?: string }[] = [
+  { title: "CLI", body: "Scrape, map and crawl from your terminal. No server to run.", href: `${docs}/cli` },
+  { title: "SDK", body: "SDKs for Node.js and Python, so your app calls buncrawl in a few lines.", href: `${docs}/api/migrate-from-firecrawl` },
+  { title: "REST API", body: "Self-host it with Docker and call it from any language.", href: `${docs}/api` },
+  { title: "Webhooks", body: "Get crawl and batch job events pushed straight to your server.", href: `${docs}/api/webhooks` },
+];
+
+const cellClass =
+  "group flex h-full flex-col transition-colors duration-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+const arrow = "M3 9l6-6M4 3h5v5";
+---
+
+<section id="product" class="mx-auto max-w-[1344px] scroll-mt-24 px-3 pb-24 sm:px-6 lg:px-12" aria-label="What buncrawl offers">
+  <ul class="grid grid-cols-1 border border-border bg-card sm:grid-cols-2 lg:grid-cols-4">
+    {cells.map((c, i) => {
+      const body = (
+        <>
+          <div class="flex-1 px-6 pt-6 pb-7">
+            <h3 class="font-mono text-base leading-none font-medium tracking-normal text-foreground">{c.title}</h3>
+            <p class="mt-4 min-h-[44px] text-[15px] leading-[22px] text-muted-foreground">{c.body}</p>
+          </div>
+          <div class="flex items-center justify-between border-t border-border px-6 py-2.5 font-mono text-xs leading-4 font-semibold tracking-normal uppercase">
+            {c.href ? (
+              <>
+                <span class="text-foreground">Docs</span>
+                <svg
+                  class="size-3 text-foreground transition-transform duration-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d={arrow}></path>
+                </svg>
+              </>
+            ) : (
+              <span class="text-label">Soon</span>
+            )}
+          </div>
+        </>
+      );
+      return (
+        <li
+          class:list={[
+            "border-border",
+            i > 0 && "border-t",
+            "sm:[&:nth-child(-n+2)]:border-t-0 sm:[&:nth-child(even)]:border-l sm:[&:last-child:nth-child(odd)]:col-span-2",
+            "lg:border-t-0 lg:border-l lg:first:border-l-0 lg:[&:last-child:nth-child(odd)]:col-span-1",
+          ]}
+        >
+          {c.href ? (
+            <a href={c.href} class:list={[cellClass, "hover:bg-background"]}>{body}</a>
+          ) : (
+            <div class={cellClass}>{body}</div>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</section>

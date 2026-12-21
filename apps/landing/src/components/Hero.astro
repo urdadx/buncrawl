@@ -1,0 +1,129 @@
+---
+import { buttonVariants } from "@buncrawl/ui/components/button";
+import { cn } from "@buncrawl/ui/lib/utils";
+import { Image } from "astro:assets";
+import humanHand from "@/assets/human-hand.webp";
+import robotHand from "@/assets/robot-hand.webp";
+import sky1 from "@/assets/sky-1.avif";
+import sky2 from "@/assets/sky-2.avif";
+import sky3 from "@/assets/sky-3.avif";
+import { ConnectAgent } from "@/components/ConnectAgent";
+import { QueryConsole } from "@/components/QueryConsole";
+import SiteNav from "@/components/SiteNav.astro";
+import { exaButton } from "@/lib/exa";
+
+// the three sky files are one painting at three sizes: one responsive background
+const skySet = `${sky1.src} 640w, ${sky2.src} 750w, ${sky3.src} 1200w`;
+---
+
+<!-- outside the hero: its overflow clip would stop the nav sticking -->
+<SiteNav />
+
+<!-- boxy frame: two vertical rules run down the page, full-width rules box the hero in between them,
+     and a small square marks each crossing -->
+<div class="border-b border-border">
+<div class="relative mx-auto max-w-[1344px] px-3 sm:px-6 lg:px-12">
+<span class="tick bottom-0 left-3 -translate-x-1/2 translate-y-full sm:left-6 lg:left-12"></span>
+<span class="tick bottom-0 right-3 translate-x-1/2 translate-y-full sm:right-6 lg:right-12"></span>
+<div class="hero relative isolate overflow-hidden border-x border-border">
+  <img
+    class="absolute inset-0 -z-10 size-full object-cover object-top"
+    src={sky3.src}
+    srcset={skySet}
+    sizes="(min-width: 1344px) 1248px, 100vw"
+    width={sky3.width}
+    height={sky3.height}
+    alt=""
+    fetchpriority="high"
+  />
+
+  <!-- fills the screen under the nav; the content block sits in the middle -->
+  <section class="flex min-h-[min(calc(100svh-4.5rem),760px)] flex-col justify-center py-16" aria-labelledby="hero-title">
+    <div class="lockup relative">
+      <!-- the two hands meet level with the headline; every position is a share of the hand width -->
+      <div class="hands pointer-events-none absolute inset-x-0" aria-hidden="true">
+        <Image class="hand robot" src={robotHand} widths={[480, 800, 1200, 1600]} sizes="(min-width: 768px) 40vw, 280px" alt="" loading="eager" />
+        <Image class="hand human" src={humanHand} widths={[480, 800, 1200, 1600]} sizes="(min-width: 768px) 40vw, 280px" alt="" loading="eager" />
+      </div>
+
+      <div class="copy relative mx-auto flex max-w-[1100px] flex-col items-center px-4 text-center sm:px-6">
+        <h1 id="hero-title" class="font-display mx-auto max-w-[10.5em] text-[length:var(--fs)] leading-[0.95] text-balance text-foreground">
+          Structured internet data for AI agents.
+        </h1>
+        <p class="mt-6 max-w-[620px] text-[clamp(17px,1.6vw,20px)] leading-[1.25] font-medium tracking-[-0.03em] text-muted-foreground">
+          Scrape, crawl and map any site into clean Markdown, HTML or JSON. One open-source binary, or a self-hosted API.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="#playground" class={cn(buttonVariants(), exaButton.base, exaButton.primary)}>Try in playground</a>
+          <ConnectAgent client:idle />
+        </div>
+      </div>
+    </div>
+
+    <div id="playground" class="relative mx-auto mt-14 w-full max-w-[720px] scroll-mt-24 px-3 sm:px-6">
+      <QueryConsole client:visible />
+    </div>
+  </section>
+</div>
+</div>
+</div>
+<div class="mx-auto max-w-[1344px] px-3 sm:px-6 lg:px-12" aria-hidden="true"><div class="h-16 border-x border-border"></div></div>
+
+<style>
+  /* corgi's layout: one figure at each edge of the screen, the headline between them */
+  /* a 7px square where a vertical rule crosses a horizontal one */
+  .tick {
+    position: absolute;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    pointer-events: none;
+  }
+  .tick.bottom-0 {
+    margin-top: 0;
+    margin-bottom: 4px;
+  }
+  /* sizes follow the panel, not the screen */
+  .hero {
+    container-type: inline-size;
+  }
+  .hero > section {
+    --hw: clamp(260px, 44cqw, 560px); /* rendered width of each hand image */
+    --fs: clamp(44px, 5.3vw, 76px); /* headline size; its first line ends about one size down */
+  }
+  /* the fingertips sit level with the headline's line break, wherever the block is centred */
+  .hands {
+    top: var(--fs);
+  }
+  .hand {
+    position: absolute;
+    width: var(--hw);
+    max-width: none;
+    height: auto;
+  }
+  /* robot: the arm is cut by the image's left edge, so it pins to the panel's left edge.
+     Its index tip sits 22.2% of the width down the image. */
+  .robot {
+    left: 0;
+    top: calc(-0.222 * var(--hw));
+  }
+  /* human: the arm leaves through the image's right edge. Index tip 29% of the width down;
+     it sits 3% of the width lower than the robot's tip. */
+  .human {
+    right: 0;
+    top: calc(-0.26 * var(--hw));
+    mask-image: linear-gradient(to top, transparent 0%, #000 6%); /* soften the cut wrist only */
+  }
+  /* narrow screens: no room beside the headline, so the hands sit above it at the edges */
+  @media (max-width: 767px) {
+    .hands {
+      top: 40px;
+    }
+    .lockup {
+      padding-top: calc(40px + 0.2 * var(--hw));
+    }
+  }
+</style>
