@@ -3,7 +3,7 @@ import { Input } from "@buncrawl/ui/components/input";
 import { cn } from "@buncrawl/ui/lib/utils";
 import { Popover } from "@base-ui/react/popover";
 import { Switch } from "@base-ui/react/switch";
-import { Settings } from "@/components/icons";
+import { Settings } from "@buncrawl/ui/components/icons";
 import { type ReactNode, useId } from "react";
 
 // The gear beside Run: a popover with the options of the selected mode.

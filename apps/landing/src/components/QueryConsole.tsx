@@ -6,7 +6,7 @@ import {
   TooltipTrigger,
 } from "@buncrawl/ui/components/tooltip";
 import { cn } from "@buncrawl/ui/lib/utils";
-import { ArrowUp, DocumentText, Global, Structure } from "@/components/icons";
+import { ArrowUp, DocumentText, Global, Structure } from "@buncrawl/ui/components/icons";
 import { defaultOptions, type QueryOptions, QuerySettings } from "@/components/QuerySettings";
 import { type FormEvent, useEffect, useId, useState } from "react";
 

@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@buncrawl/ui/components/dropdown-menu";
 import { cn } from "@buncrawl/ui/lib/utils";
-import { AltArrowDown, Bot, CheckCircleBold, Copy } from "@/components/icons";
+import { AltArrowDown, Bot, CheckCircleBold, Copy } from "@buncrawl/ui/components/icons";
 import { useEffect, useState } from "react";
 import { agentLogos } from "@/lib/agent-logos";
 import { exaButton } from "@/lib/exa";
