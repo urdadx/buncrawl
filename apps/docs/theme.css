@@ -1,6 +1,6 @@
-/* Warm palette: orange accent on a warm off-white (light) or charcoal (dark) background. */
+/* Green accent on a warm off-white (light) or charcoal (dark) background. */
 :root {
-  --blume-accent: #ff5410;
+  --blume-accent: #15803d;
   --blume-background: #f6f5f3;
   --blume-foreground: #1d1d1d;
   --blume-muted: #edebe8;
@@ -9,7 +9,7 @@
 }
 
 :root[data-theme="dark"] {
-  --blume-accent: #ff8a49;
+  --blume-accent: #4ade80;
   --blume-background: #1d1d1d;
   --blume-foreground: #fff6f2;
   --blume-muted: #262626;

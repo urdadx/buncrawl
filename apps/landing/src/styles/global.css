@@ -2,6 +2,7 @@
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/azeret-mono";
+@import "@fontsource-variable/geist-mono";
 /* the shared stylesheet scans .ts/.tsx only; add this app's Astro files */
 @source "../**/*.{astro,ts,tsx}";
 
@@ -30,10 +31,16 @@
   --label: #a8a5a1;
 }
 
+/* wide monitors (24in), apart from 14-15in laptops */
+@theme {
+  --breakpoint-3xl: 106.25rem; /* 1700px; rem so it sorts after xl */
+}
+
 @theme inline {
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-display: "Archivo Variable", "Inter Variable", sans-serif;
   --font-mono: "Azeret Mono Variable", ui-monospace, monospace;
+  --font-code: "Geist Mono Variable", ui-monospace, monospace; /* autosend's code font */
   --color-green-ink: var(--green-ink);
   --color-green-tint: var(--green-tint);
   --color-label: var(--label);
@@ -45,6 +52,11 @@
   font-stretch: 84%;
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+/* autosend's code font, for code samples */
+@utility font-code {
+  font-family: var(--font-code);
 }
 
 /* Deepgram labels: mono, uppercase, open tracking */

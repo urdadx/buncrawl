@@ -56,9 +56,10 @@ function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: 
       checked={checked}
       onCheckedChange={onChange}
       aria-label={label}
-      className="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-[#dcdad7] p-0.5 transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring data-[checked]:bg-primary"
+      // exa's switch: a 34×20 rounded rectangle, black when on, with a square white thumb
+      className="relative inline-flex h-5 w-[34px] shrink-0 items-center rounded-[6px] bg-[#dcdad7] p-[3px] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 data-[checked]:bg-[#46a818]"
     >
-      <Switch.Thumb className="size-4 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.2)] transition-transform duration-150 data-[checked]:translate-x-4 motion-reduce:transition-none" />
+      <Switch.Thumb className="size-3.5 rounded-[4px] bg-white transition-transform duration-150 data-[checked]:translate-x-[14px] motion-reduce:transition-none" />
     </Switch.Root>
   );
 }
