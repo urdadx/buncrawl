@@ -13,8 +13,9 @@ const stats = [
 ];
 ---
 
-<section id="product" class="mx-auto max-w-[1344px] scroll-mt-24 px-3 pb-24 sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-label="buncrawl in numbers">
-  <dl class="grid grid-cols-1 border border-border bg-card sm:grid-cols-3">
+<section id="product" class="mx-auto max-w-[1344px] scroll-mt-24 sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-label="buncrawl in numbers">
+  <!-- no top border: the hero's full-width rule sits right above -->
+  <dl class="grid grid-cols-1 border border-t-0 border-border bg-card sm:grid-cols-3">
     {stats.map((s, i) => (
       <div
         class:list={[

@@ -1,4 +1,6 @@
 import { Switch } from "@base-ui/react/switch";
+import { Button } from "@buncrawl/ui/components/button";
+import { Input } from "@buncrawl/ui/components/input";
 import {
   AltArrowDown,
   ArrowRight,
@@ -10,6 +12,7 @@ import {
   ServerSquare,
 } from "@buncrawl/ui/components/icons";
 import { cn } from "@buncrawl/ui/lib/utils";
+import { exaButton } from "@/lib/exa";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 // Full-colour logos from Iconify's svg-logos ("logos") and Devicon (Go's gopher, PHP, C#)
 // sets; cURL keeps the original GNU Bash mark from Simple Icons, in black.
@@ -301,9 +304,9 @@ function Window({ className, children }: { className?: string; children: ReactNo
   return (
     <div className={cn("overflow-hidden rounded-[10px] bg-card shadow-xl", className)}>
       <div className="flex items-center gap-1.5 border-b border-border bg-muted px-3 py-2.5">
-        <span className="size-3 rounded-full bg-secondary" />
-        <span className="size-3 rounded-full bg-secondary" />
-        <span className="size-3 rounded-full bg-secondary" />
+        <span className="size-3 rounded-full bg-[#ff5f57]" />
+        <span className="size-3 rounded-full bg-[#febc2e]" />
+        <span className="size-3 rounded-full bg-[#28c840]" />
       </div>
       {children}
     </div>
@@ -319,7 +322,7 @@ function RestWindow() {
   const [lang, setLang] = useState(0);
   const current = restLangs[lang]!;
   return (
-    <div className="absolute inset-0 flex items-start justify-center p-3 md:p-6">
+    <div className="absolute inset-0 flex items-center justify-center p-3 md:p-6">
       <Window className="flex size-full flex-col">
         <div className="flex min-h-0 flex-1">
           <div className="flex shrink-0 flex-col overflow-y-auto border-r border-border bg-muted">
@@ -410,8 +413,8 @@ const eventGroups = [
 
 function WebhookWindow() {
   const [on, setOn] = useState<Record<string, boolean>>({ state_changed: true, page_completed: true });
-  const field =
-    "h-8 w-full rounded-md border border-input bg-card px-2.5 font-mono text-xs tracking-normal text-foreground outline-none";
+  const [started, setStarted] = useState(false);
+  const field = "h-8 rounded-[6px] bg-card px-2.5 font-mono text-xs tracking-normal text-foreground";
   return (
     <div className="absolute inset-0 flex items-center justify-center p-3 md:p-6">
       <div className="w-full max-w-[560px] overflow-hidden rounded-[10px] bg-card shadow-xl">
@@ -426,14 +429,14 @@ function WebhookWindow() {
             <span className="text-xs font-medium text-foreground">
               Endpoint URL <span className="text-[#f43f5e]">*</span>
             </span>
-            <input readOnly tabIndex={-1} className={field} value="https://hooks.example.net/buncrawl" />
+            <Input readOnly tabIndex={-1} className={field} value="https://hooks.example.net/buncrawl" />
             <span className="text-[11px] text-muted-foreground">Where buncrawl should POST each event.</span>
           </label>
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-foreground">
               Signing secret <span className="text-[#f43f5e]">*</span>
             </span>
-            <input readOnly tabIndex={-1} className={field} value="a-random-secret-of-16-plus-characters" />
+            <Input readOnly tabIndex={-1} className={field} value="a-random-secret-of-16-plus-characters" />
           </label>
           <div>
             <p className="text-xs font-medium text-foreground">
@@ -462,6 +465,16 @@ function WebhookWindow() {
             </div>
           </div>
         </div>
+        <div className="flex justify-end border-t border-border bg-card px-4 py-3">
+          <Button
+            type="button"
+            onClick={() => setStarted(true)}
+            className={cn(exaButton.small, exaButton.primary, "gap-1.5")}
+          >
+            {started && <CheckCircleBold className="size-4" />}
+            {started ? "Webhook started" : "Start webhook"}
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -481,7 +494,7 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
   const [inView, setInView] = useState(false);
   const [held, setHeld] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(0);
 
   // the bar only runs while the section is on screen and nobody is pointing at or tabbing through it
   useEffect(() => {

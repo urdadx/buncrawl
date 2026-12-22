@@ -22,9 +22,9 @@ const skySet = `${sky1.src} 640w, ${sky2.src} 750w, ${sky3.src} 1200w`;
 <!-- boxy frame: two vertical rules run down the page, full-width rules box the hero in between them,
      and a small square marks each crossing -->
 <div class="border-b border-border">
-<div class="relative mx-auto max-w-[1344px] px-3 sm:px-6 lg:px-16 xl:px-20 3xl:px-12">
-<span class="tick bottom-0 left-3 -translate-x-1/2 translate-y-full sm:left-6 lg:left-16 xl:left-20 3xl:left-12"></span>
-<span class="tick bottom-0 right-3 translate-x-1/2 translate-y-full sm:right-6 lg:right-16 xl:right-20 3xl:right-12"></span>
+<div class="relative mx-auto max-w-[1344px] sm:px-6 lg:px-16 xl:px-20 3xl:px-12">
+<span class="tick bottom-0 left-0 max-sm:hidden -translate-x-1/2 translate-y-full sm:left-6 lg:left-16 xl:left-20 3xl:left-12"></span>
+<span class="tick bottom-0 right-0 max-sm:hidden translate-x-1/2 translate-y-full sm:right-6 lg:right-16 xl:right-20 3xl:right-12"></span>
 <div class="hero relative isolate overflow-hidden border-x border-border">
   <img
     class="absolute inset-0 -z-10 size-full object-cover object-top"
@@ -60,14 +60,13 @@ const skySet = `${sky1.src} 640w, ${sky2.src} 750w, ${sky3.src} 1200w`;
       </div>
     </div>
 
-    <div id="playground" class="relative mx-auto mt-14 w-full max-w-[720px] scroll-mt-24 px-3 sm:px-6">
+    <div id="playground" class="relative mx-auto mt-14 w-full max-w-[720px] scroll-mt-24 px-4 sm:px-6">
       <QueryConsole client:visible />
     </div>
   </section>
 </div>
 </div>
 </div>
-<div class="mx-auto max-w-[1344px] px-3 sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-hidden="true"><div class="h-16 border-x border-border"></div></div>
 
 <style>
   /* corgi's layout: one figure at each edge of the screen, the headline between them */
@@ -92,7 +91,7 @@ const skySet = `${sky1.src} 640w, ${sky2.src} 750w, ${sky3.src} 1200w`;
   }
   .hero > section {
     --hw: clamp(260px, 44cqw, 560px); /* rendered width of each hand image */
-    --fs: clamp(44px, 5.3vw, 76px); /* headline size; its first line ends about one size down */
+    --fs: clamp(40px, 4.8vw, 68px); /* headline size; its first line ends about one size down */
   }
   /* the fingertips sit level with the headline's line break, wherever the block is centred */
   .hands {

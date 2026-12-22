@@ -1,0 +1,16 @@
+---
+// The problem, in the hero's display type, with its key words in green.
+// "Most of a page" rests on the Stats row: Markdown is 91% fewer tokens than the raw HTML.
+---
+
+<section class="mx-auto max-w-[1344px] sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-labelledby="problem-title">
+  <!-- side lines run on from the Stats row, so the sections read as one frame -->
+  <div class="h-16 border-x border-border" aria-hidden="true"></div>
+  <div class="flex flex-col gap-2 border border-border px-4 py-12 md:gap-4 md:px-6 md:py-20">
+    <h2 id="problem-title" class="font-mono text-sm leading-4 font-medium tracking-normal text-green-ink uppercase">The problem</h2>
+    <p class="max-w-[1000px] font-display text-[30px] leading-[1.15] text-foreground md:text-[44px]">
+      Web pages are built for <span class="text-green-ink">humans</span>, not agents. Most of each one is markup
+      you pay for in tokens. <span class="text-green-ink">Buncrawl</span> fixes that.
+    </p>
+  </div>
+</section>

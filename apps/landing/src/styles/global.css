@@ -9,7 +9,7 @@
 /* Landing theme, overriding the shared shadcn tokens for this app only.
    Display type and green from Deepgram, body text in Inter, components from exa, ground from the sky images (#f6f6f6). */
 :root {
-  --background: #f6f6f6;
+  --background: #ffffff;
   --foreground: #1d1d1d;
   --card: #ffffff;
   --card-foreground: #1d1d1d;

@@ -1,0 +1,36 @@
+---
+// How it works: fetch, clean, give it to your agent. A bordered frame like the other sections, a header,
+// then three Deepgram-style cards with live demos (HowItWorks.tsx).
+import { HowItWorks } from "@/components/HowItWorks";
+---
+
+<section id="how-it-works" class="mx-auto max-w-[1344px] scroll-mt-24 sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-labelledby="how-title">
+  <!-- side lines run on from the problem statement above -->
+  <div class="h-16 border-x border-border" aria-hidden="true"></div>
+  <div class="flex flex-col border border-border">
+    <div class="flex flex-col gap-2 border-b border-border px-4 py-6 md:gap-4 md:px-6">
+      <p class="font-mono text-sm leading-4 font-medium tracking-normal text-green-ink uppercase">How it works</p>
+      <h2 id="how-title" class="font-display text-[36px] leading-[1] text-foreground md:text-[48px] whitespace-pre-line">{"One URL in.\nClean Markdown out."}</h2>
+    </div>
+    <HowItWorks client:visible />
+  </div>
+</section>
+
+<style is:global>
+  /* Bun and the cursor (HowItWorks.tsx): transforms and opacity only, paused off-screen */
+  .hiw-bob { animation: hiw-bob 0.28s ease-in-out infinite alternate; }
+  .hiw-hop { animation: hiw-hop 0.5s cubic-bezier(.3,.7,.4,1) 2; }
+  .hiw-ripple { animation: hiw-ripple 0.5s ease-out forwards; }
+  .hiw-type { width: 0; animation: hiw-type 1.4s steps(var(--n)) 0.2s forwards; }
+  .hiw-paused * { animation-play-state: paused !important; }
+
+  @keyframes hiw-bob { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+  @keyframes hiw-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9px); } }
+  @keyframes hiw-type { to { width: calc(var(--n) * 1ch); } }
+  @keyframes hiw-ripple { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hiw [class*="hiw-"] { animation: none !important; }
+    .hiw-type { width: auto; }
+  }
+</style>
