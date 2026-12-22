@@ -135,7 +135,7 @@ function Cursor({ x, y, press, color = "#46a818" }: { x: number; y: number; pres
 
 // ---------- 01 fetch ----------
 
-type Tone = "ok" | "move" | "plain";
+type Tone = "ok" | "move" | "request" | "plain";
 type Hop = { tag: string; tone: Tone; text: string };
 type Run = { command: string; hops: Hop[]; result: { ok: boolean; text: string } };
 
@@ -143,7 +143,7 @@ const runs: Run[] = [
   {
     command: `buncrawl ${PAGE}`,
     hops: [
-      { tag: "GET", tone: "plain", text: `https://${PAGE}` },
+      { tag: "GET", tone: "request", text: `https://${PAGE}` },
       { tag: "200", tone: "ok", text: "text/html · 121 KB" },
       { tag: "JS", tone: "plain", text: "not needed, no browser" },
     ],
@@ -154,6 +154,7 @@ const runs: Run[] = [
 const toneClass: Record<Tone, string> = {
   ok: "bg-[#e3f5d3] text-green-ink",
   move: "bg-[#fdf0d5] text-[#8a5a00]",
+  request: "bg-[#fdf0d5] text-[#8a5a00]",
   plain: "bg-black/[0.06] text-muted-foreground",
 };
 
