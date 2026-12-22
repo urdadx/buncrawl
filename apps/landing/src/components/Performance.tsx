@@ -1,4 +1,4 @@
-import { ChartSquare, Stopwatch } from "@buncrawl/ui/components/icons";
+import { ChartSquareBold, StopwatchBold } from "@buncrawl/ui/components/icons";
 import { cn } from "@buncrawl/ui/lib/utils";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import curlLogo from "@/assets/brands/curl.svg?raw";
@@ -56,7 +56,7 @@ function Card({ icon, label, lead, children, visual }: { icon: ReactNode; label:
     <div className="flex h-full w-full flex-col">
       <div className="px-6 pt-10 pb-12 md:px-10 md:pt-14 md:pb-16">
         <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
-          <span className="text-base">{icon}</span>
+          <span className="text-base text-primary">{icon}</span>
           {label}
         </p>
         <p className="mt-4 max-w-[400px] text-[20px] leading-7 tracking-[-0.01em] text-dither text-muted-foreground">
@@ -204,7 +204,8 @@ function Fire() {
 }
 
 function SpeedTable() {
-  const rows = [...pages, ...pages];
+  // twice over, so the scroll loops; the second copy is hidden from screen readers
+  const rows = [...pages.map((p) => ({ ...p, copy: false })), ...pages.map((p) => ({ ...p, copy: true }))];
   return (
     <div className="flex flex-1 flex-col">
       <div className="grid grid-cols-[1fr_76px_76px] md:grid-cols-[1fr_88px_88px] gap-3 border-b border-border px-6 py-3 text-[13px] text-muted-foreground md:px-10">
@@ -216,10 +217,10 @@ function SpeedTable() {
         {/* rows scroll up and fade out into the fire */}
         <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_30%,transparent_62%)]">
           <ul className="perf-scroll" aria-label="Median time per page, scrape and crawl">
-            {rows.map((p, i) => (
+            {rows.map((p) => (
               <li
-                key={`${p.host}-${i}`}
-                aria-hidden={i >= pages.length || undefined}
+                key={`${p.host}${p.path}${p.copy ? "-copy" : ""}`}
+                aria-hidden={p.copy || undefined}
                 className="grid h-10 grid-cols-[1fr_76px_76px] md:grid-cols-[1fr_88px_88px] items-center gap-3 border-b border-border px-6 text-[13px] md:px-10"
               >
                 <span className="truncate">
@@ -253,11 +254,11 @@ function SpeedTable() {
 export function Performance() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2">
-      <Card icon={<ChartSquare />} label="Light on tokens" lead="91% fewer tokens." visual={<TokenBars />}>
+      <Card icon={<ChartSquareBold />} label="Light on tokens" lead="91% fewer tokens." visual={<TokenBars />}>
         The ten pages came to 48,712 tokens as Markdown, against 528,145 as the raw HTML cURL fetched.
       </Card>
       <div className="flex border-t border-border md:border-t-0 md:border-l">
-        <Card icon={<Stopwatch />} label="Quick to wait on" lead="1.1s a page." visual={<SpeedTable />}>
+        <Card icon={<StopwatchBold />} label="Quick to wait on" lead="1.1s a page." visual={<SpeedTable />}>
           About three times quicker than loading the same pages in headless Chrome, which took 3.6s.
         </Card>
       </div>

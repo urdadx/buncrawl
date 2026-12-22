@@ -278,7 +278,10 @@ function CopyButton({ text }: { text: string }) {
       <button
         type="button"
         aria-label={copied ? "Copied" : "Copy code"}
-        onClick={() => void copyText(text).then(() => setCopied(true))}
+        onClick={async () => {
+          await copyText(text);
+          setCopied(true);
+        }}
         className="group flex size-6 items-center justify-center rounded-[6px] border border-border bg-card outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         {copied ? (

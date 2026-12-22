@@ -30,12 +30,14 @@ for (const kind of kinds) {
   const target = join("src/assets/web-shots", kind);
   await rm(target, { recursive: true, force: true });
   await mkdir(target, { recursive: true });
-  out[kind] = [];
-  for (const [i, s] of byKind[kind].slice(0, PER_KIND).entries()) {
-    const name = `${String(i + 1).padStart(2, "0")}.webp`;
-    await sharp(await readFile(s.file)).resize(1280, 720, { fit: "cover", position: "top" }).resize(320, 180).webp({ quality: 72 }).toFile(join(target, name));
-    out[kind].push({ file: `${kind}/${name}`, host: s.host });
-  }
+  // one kind's thumbnails at a time, written in parallel
+  out[kind] = await Promise.all(
+    byKind[kind].slice(0, PER_KIND).map(async (s, i) => {
+      const name = `${String(i + 1).padStart(2, "0")}.webp`;
+      await sharp(await readFile(s.file)).resize(1280, 720, { fit: "cover", position: "top" }).resize(320, 180).webp({ quality: 72 }).toFile(join(target, name));
+      return { file: `${kind}/${name}`, host: s.host };
+    }),
+  );
   console.log(kind, out[kind].length);
 }
 await writeFile("src/assets/web-shots/index.json", `${JSON.stringify(out, null, 2)}\n`);

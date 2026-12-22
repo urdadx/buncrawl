@@ -31,7 +31,7 @@ const agents = [
     name: "Codex",
     logo: agentLogos.codex,
     // the Codex mark carries its own white tile, so it fills the badge
-    badge: "overflow-hidden bg-white [&>svg]:size-full!",
+    badge: "overflow-hidden bg-white [&>img]:size-full!",
     prompt: prompt(
       "The install and the scrape need network access; if your sandbox blocks it, ask me to allow it.",
     ),
@@ -39,7 +39,7 @@ const agents = [
   {
     name: "Claude Code",
     logo: agentLogos.claudeCode,
-    badge: "bg-white text-[#D97757] **:text-[#D97757]!",
+    badge: "bg-white",
     prompt: prompt(
       "Run the commands yourself with your shell tool, and ask me before anything that needs sudo.",
     ),
@@ -47,8 +47,7 @@ const agents = [
   {
     name: "Cursor",
     logo: agentLogos.cursor,
-    // the menu recolours everything in a hovered item; keep the mark white on its black badge
-    badge: "bg-black text-white **:text-white!",
+    badge: "bg-black",
     prompt: prompt("Run the commands in the terminal from agent mode, and show me their output."),
   },
 ];
@@ -70,17 +69,11 @@ async function copyText(text: string) {
   field.remove();
 }
 
-function Logo({ svg, className }: { svg: string; className?: string }) {
+function Logo({ src, className }: { src: string; className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "grid size-6 shrink-0 place-items-center rounded-full [&>svg]:size-3.5!",
-        className,
-      )}
-      // trusted, build-time SVG strings from lib/agent-logos.ts
-      dangerouslySetInnerHTML={{ __html: svg }}
-    />
+    <span aria-hidden="true" className={cn("grid size-6 shrink-0 place-items-center rounded-full [&>img]:size-3.5", className)}>
+      <img src={src} alt="" width={14} height={14} />
+    </span>
   );
 }
 
@@ -93,7 +86,10 @@ export function ConnectAgent() {
     return () => clearTimeout(t);
   }, [copied]);
 
-  const copy = (name: string, text: string) => void copyText(text).then(() => setCopied(name));
+  const copy = async (name: string, text: string) => {
+    await copyText(text);
+    setCopied(name);
+  };
 
   return (
     <DropdownMenu>
@@ -102,7 +98,7 @@ export function ConnectAgent() {
       >
         <span className="flex -space-x-1.5" aria-hidden="true">
           {agents.map((a) => (
-            <Logo key={a.name} svg={a.logo} className={cn(a.badge, "ring-2 ring-white")} />
+            <Logo key={a.name} src={a.logo} className={cn(a.badge, "ring-2 ring-white")} />
           ))}
         </span>
         {copied ? (
@@ -127,7 +123,7 @@ export function ConnectAgent() {
               className="group gap-2.5 rounded-[4px] px-2 py-1.5 text-sm tracking-[-0.02em]"
             >
               <Logo
-                svg={a.logo}
+                src={a.logo}
                 className={cn(a.badge, a.badge.includes("bg-white") && "ring-1 ring-border")}
               />
               <span className="flex-1">{a.name}</span>

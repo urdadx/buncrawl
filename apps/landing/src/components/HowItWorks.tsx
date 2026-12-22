@@ -186,7 +186,7 @@ function FetchDemo({ running }: { running: boolean }) {
           {run.hops.slice(0, f.shown).map((h, i) => {
             const pending = f.waiting && i === f.shown - 1;
             return (
-              <li key={i} className={cn("flex items-center gap-2", reveal)}>
+              <li key={h.tag} className={cn("flex items-center gap-2", reveal)}>
                 <span className={cn("inline-flex h-[18px] w-9 shrink-0 items-center justify-center rounded-[4px] text-[10px] font-semibold", pending ? "bg-black/[0.06]" : toneClass[h.tone])}>
                   {pending ? <Spinner /> : h.tag}
                 </span>
@@ -461,23 +461,17 @@ const agentCursor: [number, number][] = [
 ];
 
 function ClaudeMark({ className }: { className?: string }) {
-  // the official mark (Claude Code's mascot), a trusted build-time SVG string from lib/agent-logos.ts
-  return <span className={cn("inline-block shrink-0 [&_svg]:size-full", className)} dangerouslySetInnerHTML={{ __html: agentLogos.claudeCode }} />;
+  // the official mark (Claude Code's mascot), from lib/agent-logos.ts
+  return <img src={agentLogos.claudeCode} alt="" className={cn("inline-block shrink-0", className)} />;
 }
 
 // Claude Code's orange for the highlights and the send button
 const code = "rounded-[3px] bg-white/10 px-1 font-code text-[10.5px] text-[#e8916f]";
-const answer: ReactNode[] = [
-  "Three plans, billed monthly:",
-  <>
-    · Starter <code className={code}>$39/mo</code>
-  </>,
-  <>
-    · Growth <code className={code}>$129/mo</code>
-  </>,
-  <>
-    · Professional <code className={code}>$399/mo</code>
-  </>,
+const answer: { id: string; line: ReactNode }[] = [
+  { id: "intro", line: "Three plans, billed monthly:" },
+  { id: "starter", line: <>· Starter <code className={code}>$39/mo</code></> },
+  { id: "growth", line: <>· Growth <code className={code}>$129/mo</code></> },
+  { id: "pro", line: <>· Professional <code className={code}>$399/mo</code></> },
 ];
 
 function AgentDemo({ running }: { running: boolean }) {
@@ -508,8 +502,8 @@ function AgentDemo({ running }: { running: boolean }) {
         {step === 4 && (
           <div className="flex flex-col gap-0.5 text-white/90">
             {answer.map((l, i) => (
-              <p key={i} className={cn("truncate", reveal)} style={{ animationDelay: `${i * 220}ms` }}>
-                {l}
+              <p key={l.id} className={cn("truncate", reveal)} style={{ animationDelay: `${i * 220}ms` }}>
+                {l.line}
               </p>
             ))}
           </div>
