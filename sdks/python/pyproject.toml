@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "buncrawl"
+version = "0.1.0"
+description = "Python SDK for buncrawl: scrape, map, crawl and batch-scrape the web into Markdown, HTML and JSON"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["web-scraping", "crawler", "scraper", "markdown", "ai-agent", "buncrawl"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.25", "pydantic>=2.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0", "pytest-asyncio>=0.23"]
+
+[project.urls]
+Homepage = "https://buncrawl.urdadx.com"
+Documentation = "https://buncrawl.urdadx.com/sdks/python"
+Repository = "https://github.com/urdadx/buncrawl"
+Issues = "https://github.com/urdadx/buncrawl/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/buncrawl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: tests that need a running buncrawl server (set BUNCRAWL_API_URL)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+strict = true
+packages = ["buncrawl"]
+mypy_path = "src"
