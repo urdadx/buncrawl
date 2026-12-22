@@ -4,6 +4,8 @@ import { openapi } from "blume/reference";
 export default defineConfig({
   title: "Buncrawl",
   description: "Give your AI agent structured internet data in Markdown, HTML, JSON and more.",
+  // Served by the landing page's nginx image at buncrawl.urdadx.com/docs (apps/landing/Dockerfile).
+  deployment: { site: "https://buncrawl.urdadx.com", base: "/docs" },
   // Generated from the server's contracts: `pnpm --filter server openapi` rewrites openapi.json.
   theme: {
     fonts: { display: "inter", body: "inter" },

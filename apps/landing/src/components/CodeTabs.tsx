@@ -32,7 +32,7 @@ import rustLogo from "@/assets/langs/rust-color.svg?url";
 // seconds and then hands over to the next one; hovering or focusing the section pauses it.
 // Each row has its own kind of window, as autosend's do.
 
-const DOCS = "https://buncrawl.urdadx.com";
+const DOCS = "/docs";
 
 type Lang = { name: string; logo: string; code: string };
 

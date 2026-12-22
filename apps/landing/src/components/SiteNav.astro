@@ -7,8 +7,8 @@ import { exaButton } from "@/lib/exa";
 
 const links = [
   { label: "Product", href: "#product" },
-  { label: "Docs", href: "https://buncrawl.urdadx.com" },
-  { label: "Self-hosting", href: "https://buncrawl.urdadx.com/self-hosting" },
+  { label: "Docs", href: "/docs" },
+  { label: "Self-hosting", href: "/docs/self-hosting" },
   { label: "GitHub", href: "https://github.com/urdadx/buncrawl" },
 ];
 ---
@@ -30,7 +30,7 @@ const links = [
       </ul>
       <div class="ml-auto flex items-center gap-2 md:ml-0">
         <a href="https://github.com/urdadx/buncrawl" class={cn(buttonVariants(), exaButton.small, exaButton.quiet, "hidden gap-1.5 sm:inline-flex")}><Fragment set:html={githubMark} />GitHub</a>
-        <a href="https://buncrawl.urdadx.com/01-quickstart" class={cn(buttonVariants(), exaButton.small, exaButton.primary)}>Get started</a>
+        <a href="/docs/quickstart" class={cn(buttonVariants(), exaButton.small, exaButton.primary)}>Get started</a>
       </div>
     </nav>
   </div>
