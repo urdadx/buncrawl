@@ -87,3 +87,8 @@ html {
     opacity: 0;
   }
 }
+
+/* the grain on description text; the filter lives at the end of Layout.astro */
+@utility text-dither {
+  filter: url(#text-dither);
+}

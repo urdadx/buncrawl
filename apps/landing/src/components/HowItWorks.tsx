@@ -1,16 +1,18 @@
 import { cn } from "@buncrawl/ui/lib/utils";
+import { Grain } from "@/components/Grain";
 import { agentLogos } from "@/lib/agent-logos";
 import { type CSSProperties, type ReactNode, type RefObject, useEffect, useId, useRef, useState } from "react";
 
 // How it works: three cards, one per stage of a scrape (packages/scrape: fetch over HTTP, render
 // only when the page needs it, refuse block pages, keep the main content, build the formats).
-// Every value in the demos is real, recorded 2026-12-22 with buncrawl built from commit 250203a:
-//   buncrawl tailwindcss.com/docs/installation  → 307 to /docs/installation/using-vite, 200,
-//     330 KB of HTML, renderer "fetch", about 1.0s; 104,110 tokens of HTML, 647 of Markdown
-//     (tiktoken o200k); 218 links with -f links.
+// Every value in the demos is real, recorded 2026-12-22 with buncrawl v0.1.1:
+//   buncrawl padyna.com  → 200 with no redirect, 121 KB of HTML, renderer "fetch", median 1.2s of three
+//     runs; 42,532 tokens of HTML, 2,143 of Markdown (tiktoken o200k). Main-content mode drops the
+//     page's two nav lists (desktop and mobile menu); the Clean demo also sweeps the footer, though
+//     buncrawl keeps padyna's.
 // The card fills are Deepgram's: a solid colour that fades to white, one colour per card.
 
-const PAGE = "tailwindcss.com/docs/installation";
+const PAGE = "padyna.com";
 
 // ---------- timing ----------
 
@@ -142,11 +144,10 @@ const runs: Run[] = [
     command: `buncrawl ${PAGE}`,
     hops: [
       { tag: "GET", tone: "plain", text: `https://${PAGE}` },
-      { tag: "307", tone: "move", text: "/docs/installation/using-vite" },
-      { tag: "200", tone: "ok", text: "text/html · 330 KB" },
+      { tag: "200", tone: "ok", text: "text/html · 121 KB" },
       { tag: "JS", tone: "plain", text: "not needed, no browser" },
     ],
-    result: { ok: true, text: "Fetched in 1.0s" },
+    result: { ok: true, text: "Fetched in 1.2s" },
   },
 ];
 
@@ -160,11 +161,11 @@ const toneClass: Record<Tone, string> = {
 type FetchFrame = { run: number; shown: number; waiting: boolean; done: boolean };
 const fetchFrames: FetchFrame[] = runs.flatMap((_, run) => [
   { run, shown: 0, waiting: false, done: false },
-  ...[1, 2, 3, 4].flatMap((shown) => [
+  ...runs[run]!.hops.map((_, i) => i + 1).flatMap((shown) => [
     { run, shown, waiting: true, done: false },
     { run, shown, waiting: false, done: false },
   ]),
-  { run, shown: 4, waiting: false, done: true },
+  { run, shown: runs[run]!.hops.length, waiting: false, done: true },
 ]);
 const fetchTimes = fetchFrames.map((f) => (f.done ? 2600 : f.shown === 0 ? 700 : f.waiting ? 420 : 260));
 
@@ -387,29 +388,31 @@ function CleanDemo({ running }: { running: boolean }) {
         <div className="flex min-h-0 flex-1 flex-col text-[10px] leading-[14px]">
           <Chrome dust={step >= 2} gone={gone} className={cn("border-b border-border", gone ? "max-h-0 border-b-0" : "max-h-8")}>
             <div className="flex h-7 items-center gap-3 px-3 font-medium text-muted-foreground">
-              <span className="font-semibold text-foreground">tailwindcss</span>
-              <span>Docs</span>
-              <span>Blog</span>
-              <span>Showcase</span>
-              <span className="ml-auto">Plus</span>
+              <span className="font-semibold text-foreground">Padyna</span>
+              <span>Features</span>
+              <span>Pricing</span>
+              <span>Integrations</span>
+              <span>FAQs</span>
             </div>
           </Chrome>
           <div className="flex min-h-0 flex-1">
             <Chrome dust={step >= 4} gone={gone} className={cn("shrink-0 border-r border-border", gone ? "w-0 border-r-0" : "w-[92px]")}>
               <ul className="flex w-[92px] flex-col gap-1.5 p-3 text-muted-foreground">
-                <li className="font-medium text-foreground">Installation</li>
-                <li>Editor setup</li>
-                <li>Compatibility</li>
-                <li>Upgrade guide</li>
+                <li>Features</li>
+                <li>Pricing</li>
+                <li>Integrations</li>
+                <li>FAQs</li>
               </ul>
             </Chrome>
             <div className="relative min-w-0 flex-1 p-3">
               <div className={cn("flex flex-col gap-1.5 transition-opacity", md ? "opacity-0 duration-150" : "opacity-100 duration-300 delay-150")}>
-                <p className="text-[13px] leading-4 font-semibold text-foreground">Installing with Vite</p>
+                <p className="text-[12px] leading-[15px] font-semibold text-foreground">Your customer support on autopilot</p>
                 <p className="line-clamp-2 text-muted-foreground">
-                  Tailwind CSS works by scanning all of your HTML files, JavaScript components, and any other templates for class names.
+                  Padyna is a complete AI infrastructure for building and deploying support agents for your business.
                 </p>
-                <p className="truncate rounded-[4px] bg-[#1d1d1d] px-2 py-1 font-code text-[9.5px] text-white">npm install tailwindcss @tailwindcss/vite</p>
+                <p className="flex min-w-0 gap-1 text-[9.5px]">
+                  <span className="rounded-[4px] bg-[#1d1d1d] px-1.5 py-0.5 whitespace-nowrap text-white">Book a demo</span>
+                </p>
               </div>
               <div
                 className={cn(
@@ -418,21 +421,19 @@ function CleanDemo({ running }: { running: boolean }) {
                 )}
               >
                 <p className="truncate font-semibold">
-                  <span className="text-green-ink"># </span>Installing with Vite - Installation
+                  <span className="text-green-ink"># </span>Your customer support on _autopilot_
                 </p>
                 <p className="line-clamp-3 text-muted-foreground">
-                  Tailwind CSS works by scanning all of your HTML files, JavaScript components, and any other templates for class names…
+                  <span className="text-green-ink">## </span>Padyna is a complete AI infrastructure for building and deploying support agents…
                 </p>
                 <p className="truncate">
-                  <span className="text-label">```</span>
-                  <br />
-                  npm install tailwindcss @tailwindcss/vite
+                  <span className="text-label">[</span>Book a demo<span className="text-label">](cal.com/padyna…)</span>
                 </p>
               </div>
             </div>
           </div>
           <Chrome dust={step >= 6} gone={gone} className={cn("border-t border-border", gone ? "max-h-0 border-t-0" : "max-h-7")}>
-            <p className="flex h-6 items-center px-3 text-muted-foreground">© Tailwind Labs Inc. · Privacy · GitHub</p>
+            <p className="flex h-6 items-center px-3 text-muted-foreground">© 2026 Padyna · About · Contact · Privacy</p>
           </Chrome>
         </div>
         <Wand x={cx} y={cy} tap={step === 2 || step === 4 || step === 6} />
@@ -445,9 +446,8 @@ function CleanDemo({ running }: { running: boolean }) {
 
 // A chat with Claude Code after pasting the Connect buncrawl prompt, in a dark frosted window: the
 // question types in, the cursor sends it, Claude Code runs buncrawl (its mascot bobs while it
-// fetches) and answers from the page's Markdown: the three install steps on
-// tailwindcss.com/docs/installation.
-const QUESTION = "How do I add Tailwind to Vite?";
+// fetches) and answers from the page's Markdown: the monthly plans on padyna.com's pricing.
+const QUESTION = "How much does Padyna cost?";
 // 0 typing, 1 the cursor presses send, 2 buncrawl running, 3 buncrawl done, 4 the answer
 const agentTimes = [1900, 450, 1100, 600, 3600];
 const agentCursor: [number, number][] = [
@@ -466,15 +466,15 @@ function ClaudeMark({ className }: { className?: string }) {
 // Claude Code's orange for the highlights and the send button
 const code = "rounded-[3px] bg-white/10 px-1 font-code text-[10.5px] text-[#e8916f]";
 const answer: ReactNode[] = [
-  "From the Tailwind docs, three steps:",
+  "Three plans, billed monthly:",
   <>
-    1. <code className={code}>npm install tailwindcss @tailwindcss/vite</code>
+    · Starter <code className={code}>$39/mo</code>
   </>,
   <>
-    2. Add <code className={code}>tailwindcss()</code> to the Vite plugins
+    · Growth <code className={code}>$129/mo</code>
   </>,
   <>
-    3. <code className={code}>@import "tailwindcss";</code> in your CSS
+    · Professional <code className={code}>$399/mo</code>
   </>,
 ];
 
@@ -498,7 +498,7 @@ function AgentDemo({ running }: { running: boolean }) {
                   <span className="inline-block size-3 animate-spin rounded-full border-[1.5px] border-white/25 border-t-white" /> fetching
                 </p>
               ) : (
-                <p className={cn("font-semibold text-[#e8916f]", reveal)}>✓ 647 tokens of Markdown</p>
+                <p className={cn("font-semibold text-[#e8916f]", reveal)}>✓ 2,143 tokens of Markdown</p>
               )}
             </div>
           </div>
@@ -540,28 +540,6 @@ function AgentDemo({ running }: { running: boolean }) {
 }
 
 // ---------- the cards ----------
-
-function Grain() {
-  const id = useId().replace(/:/g, "");
-  // film grain like Deepgram's cards: one pixel-fine, colourless noise with both light and dark
-  // specks, contrast pushed so it reads, laid over the colour. Overlay leaves near-white alone, so
-  // the grain fades out on its own where the card fades to white behind the text. Drawn once.
-  return (
-    <svg className="pointer-events-none absolute inset-0 size-full opacity-[0.7] mix-blend-overlay" aria-hidden="true">
-      <filter id={`g${id}`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="1" seed="7" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-        <feComponentTransfer>
-          <feFuncR type="linear" slope="3" intercept="-1" />
-          <feFuncG type="linear" slope="3" intercept="-1" />
-          <feFuncB type="linear" slope="3" intercept="-1" />
-          <feFuncA type="linear" slope="0" intercept="1" />
-        </feComponentTransfer>
-      </filter>
-      <rect width="100%" height="100%" filter={`url(#g${id})`} />
-    </svg>
-  );
-}
 
 // ---------- the objects ----------
 

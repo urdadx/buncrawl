@@ -575,7 +575,7 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
                       <span className="font-mono text-base leading-4 font-medium tracking-normal text-foreground uppercase">
                         {r.title}
                       </span>
-                      <span className="text-base leading-6 text-muted-foreground">{r.body}</span>
+                      <span className="text-dither text-base leading-6 text-muted-foreground">{r.body}</span>
                     </span>
                   </span>
                 </button>
@@ -634,7 +634,7 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
               </button>
               {expanded && (
                 <div id={`${id}-m-${r.id}`} className="border-b border-border bg-card">
-                  <p className="px-4 pt-3 pb-4 text-base leading-6 text-muted-foreground">{r.body}</p>
+                  <p className="text-dither px-4 pt-3 pb-4 text-base leading-6 text-muted-foreground">{r.body}</p>
                   <div className="relative h-[440px] overflow-hidden">
                     <Backdrop src={backdrop} />
                     <W />

@@ -1,0 +1,33 @@
+---
+// After firecrawl.dev's light-mode performance section: a centred header, then two cards with live
+// visuals (Performance.tsx). Our own numbers, measured against cURL and headless Chrome.
+import { Performance } from "@/components/Performance";
+---
+
+<section id="performance" class="mx-auto max-w-[1344px] scroll-mt-24 pb-24 sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-labelledby="perf-title">
+  <!-- side lines run on from Connect above -->
+  <div class="h-16 border-x border-border" aria-hidden="true"></div>
+  <div class="border border-border">
+    <div class="flex flex-col items-center border-b border-border px-6 py-16 text-center md:py-24">
+      <p class="font-mono text-sm leading-4 font-medium tracking-normal text-green-ink uppercase">Performance</p>
+      <h2 id="perf-title" class="mt-4 font-display text-[36px] leading-[1.05] text-foreground md:text-[52px]">
+        Quick to fetch, <span class="text-green-ink">light on tokens</span>
+      </h2>
+      <p class="mt-4 max-w-[520px] text-base leading-6 text-muted-foreground">
+        Measured on ten public docs pages against cURL and headless Chrome. Each time is the median of three runs.
+      </p>
+    </div>
+    <Performance client:visible />
+  </div>
+</section>
+
+<style is:global>
+  @keyframes perf-scroll {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+  .perf-scroll { animation: perf-scroll 12s linear infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .perf-scroll { animation: none; }
+  }
+</style>
