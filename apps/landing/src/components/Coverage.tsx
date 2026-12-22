@@ -19,7 +19,7 @@ const kinds: { id: Kind; label: string; icon: ComponentType<{ className?: string
   { id: "article", label: "News and blogs", icon: Notebook },
   { id: "store", label: "Online stores", icon: Cart },
   { id: "docs", label: "Docs and references", icon: Book },
-  { id: "brand", label: "Company sites", icon: Buildings },
+  { id: "brand", label: "Job boards", icon: Buildings },
 ];
 
 // ---------------------------------------------------------------------------------------------------------------

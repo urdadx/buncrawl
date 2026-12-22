@@ -1,31 +1,19 @@
 ---
 // After exa.ai's "All the data": the kinds of page buncrawl reads over a turning globe of real pages of that kind
 // (Coverage.tsx).
-import { buttonVariants } from "@buncrawl/ui/components/button";
-import { cn } from "@buncrawl/ui/lib/utils";
 import { Coverage } from "@/components/Coverage";
-import { exaButton } from "@/lib/exa";
 ---
 
 <section id="coverage" class="mx-auto max-w-[1344px] scroll-mt-24 sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-labelledby="cov-title">
   <!-- side lines run on from Performance above -->
   <div class="h-16 border-x border-border" aria-hidden="true"></div>
   <div class="overflow-hidden border border-border">
-    <div class="grid grid-cols-1 gap-6 border-b border-border px-4 py-6 md:grid-cols-2 md:items-end md:px-6">
+    <div class="border-b border-border px-4 py-6 md:px-6">
       <div class="flex flex-col gap-2 md:gap-4">
-        <p class="font-mono text-sm leading-4 font-medium tracking-normal text-green-ink uppercase">Any page</p>
+        <p class="font-mono text-sm leading-4 font-medium tracking-normal text-green-ink uppercase">Reliable</p>
         <h2 id="cov-title" class="font-display text-[36px] leading-[1] text-foreground md:text-[48px]">
           The whole web,<br /><span class="text-green-ink">in the shape you need</span>
         </h2>
-      </div>
-      <div class="flex flex-col items-start gap-4 md:pb-1">
-        <p class="text-dither max-w-[460px] text-base leading-6 text-muted-foreground">
-          News, stores, docs or a company's own site. buncrawl starts a browser only when a page needs one, and
-          hands back exactly the format you ask for.
-        </p>
-        <a href="https://buncrawl.urdadx.com/api/scrape" class={cn(buttonVariants(), exaButton.base, exaButton.quiet)}>
-          Read the scrape docs <span aria-hidden="true">→</span>
-        </a>
       </div>
     </div>
     <Coverage client:visible />
