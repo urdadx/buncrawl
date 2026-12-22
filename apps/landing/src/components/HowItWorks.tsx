@@ -126,8 +126,9 @@ function Cursor({ x, y, press, color = "#46a818" }: { x: number; y: number; pres
       aria-hidden="true"
     >
       {press && <span key={`${x}-${y}`} className="hiw-ripple absolute -top-3 -left-3 size-6 rounded-full" style={{ background: `${color}66` }} />}
-      <svg viewBox="0 0 16 20" className={cn("relative w-4 drop-shadow-[0_1px_1px_rgb(0_0_0/0.3)] transition-transform duration-150", press && "scale-[0.82]")}>
-        <path d="M1 1l13 11.5-6 .6 3.6 6-2.6 1.4-3.5-6.2L1 18Z" fill={color} stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+      {/* rounded arrowhead pointer, tip at the top-left corner of the box */}
+      <svg viewBox="0 0 22 22" className={cn("relative -mt-[3px] -ml-[3px] w-[22px] origin-[3px_3px] drop-shadow-[0_2px_3px_rgb(0_0_0/0.28)] transition-transform duration-150", press && "scale-[0.82]")}>
+        <path d="M3.5 3.5 L19 9.2 L11.8 11.8 L9.2 19 Z" fill={color} stroke={`color-mix(in srgb, ${color} 55%, white)`} strokeWidth="2.2" strokeLinejoin="round" paintOrder="stroke" />
       </svg>
     </div>
   );

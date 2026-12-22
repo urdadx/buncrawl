@@ -314,7 +314,7 @@ function Window({ className, children }: { className?: string; children: ReactNo
 }
 
 function Logo({ src }: { src: string }) {
-  return <img src={src} alt="" width={16} height={16} className="size-4 shrink-0 object-contain" />;
+  return <img src={src} alt="" width={16} height={16} loading="lazy" className="size-4 shrink-0 object-contain" />;
 }
 
 // autosend's first window: full height, a language list down the side

@@ -45,7 +45,7 @@ function shot(kind: Kind, i: number) {
 
 function Page({ kind, i }: { kind: Kind; i: number }) {
   const s = shot(kind, i);
-  return <img src={s.src} alt="" title={s.host} width={320} height={180} decoding="async" className="absolute inset-0 size-full object-cover object-top" />;
+  return <img src={s.src} alt="" title={s.host} width={320} height={180} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-top" />;
 }
 
 function Globe({ shown, running }: { shown: Shown; running: boolean }) {
