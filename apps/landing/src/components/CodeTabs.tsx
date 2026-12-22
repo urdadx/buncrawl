@@ -180,25 +180,25 @@ buncrawl map example.com --limit 500
 buncrawl crawl example.com --limit 50 > pages.jsonl`;
 
 const sdkCode: Record<"Node.js" | "Python", string> = {
-  "Node.js": `import { Firecrawl } from "firecrawl";
+  "Node.js": `import { Buncrawl } from "@buncrawl/sdk";
 
-const firecrawl = new Firecrawl({
+const buncrawl = new Buncrawl({
   apiUrl: "http://localhost:3000",
   apiKey: process.env.BUNCRAWL_API_KEY,
 });
 
-const doc = await firecrawl.scrape("https://example.com", {
+const doc = await buncrawl.scrape("https://example.com", {
   formats: ["markdown"],
 });`,
   Python: `import os
-from firecrawl import Firecrawl
+from buncrawl import Buncrawl
 
-firecrawl = Firecrawl(
+app = Buncrawl(
     api_url="http://localhost:3000",
     api_key=os.environ["BUNCRAWL_API_KEY"],
 )
 
-doc = firecrawl.scrape("https://example.com", formats=["markdown"])`,
+doc = app.scrape("https://example.com", formats=["markdown"])`,
 };
 
 const rows = [
@@ -217,7 +217,7 @@ const rows = [
   {
     id: "sdk",
     title: "SDK",
-    body: "Node.js and Python, via the Firecrawl SDK.",
+    body: "Typed clients for Node.js and Python.",
     icon: BoxMinimalistic,
   },
   {

@@ -42,6 +42,36 @@ curl localhost:3000/v1/scrape \
 
 See [Self-hosting](https://buncrawl.urdadx.com/self-hosting) to add an API key, keep data in a volume or run the binary without Docker.
 
+## Node.js
+
+```bash
+npm install @buncrawl/sdk
+```
+
+```ts
+import { Buncrawl } from "@buncrawl/sdk";
+
+const buncrawl = new Buncrawl({ apiUrl: "http://localhost:3000" });
+console.log((await buncrawl.scrape("https://example.com")).markdown);
+```
+
+See [sdks/node](sdks/node) or the [Node.js SDK docs](https://buncrawl.urdadx.com/sdks/node).
+
+## Python
+
+```bash
+pip install buncrawl
+```
+
+```python
+from buncrawl import Buncrawl
+
+app = Buncrawl(api_url="http://localhost:3000")
+print(app.scrape("https://example.com").markdown)
+```
+
+See [sdks/python](sdks/python) or the [Python SDK docs](https://buncrawl.urdadx.com/sdks/python).
+
 ## Develop
 
 ```bash

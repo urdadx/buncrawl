@@ -1,0 +1,118 @@
+---
+title: Node.js SDK
+description: Scrape, map, crawl and batch-scrape from Node.js or Bun with a typed client.
+---
+
+The `@buncrawl/sdk` package wraps the [`/v1` API](/api) with full TypeScript types. Its method
+names follow Firecrawl's JS SDK, so `scrape`, `crawl`, `map` and `batchScrape` work as you would
+expect.
+
+```sh
+npm install @buncrawl/sdk
+```
+
+It needs Node.js 20.3 or later (or Bun) and a running server. It has no dependencies.
+
+## Connect
+
+```ts
+import { Buncrawl } from "@buncrawl/sdk";
+
+const buncrawl = new Buncrawl({
+  apiUrl: "http://localhost:3000",
+  apiKey: "change-me-to-16-plus-chars",
+});
+```
+
+Without options, the client reads `BUNCRAWL_API_URL` and `BUNCRAWL_API_KEY`, then falls back to
+`http://localhost:3000` with no key. Leave the key out if the server has no `BUNCRAWL_API_KEY`.
+
+## Scrape
+
+```ts
+const doc = await buncrawl.scrape("https://example.com", {
+  formats: [
+    "markdown",
+    "links",
+    { type: "screenshot", fullPage: true },
+    { type: "json", selectors: { title: "h1" } },
+  ],
+  onlyMainContent: true,
+  renderJs: "auto",
+  waitForMs: 500,
+});
+doc.markdown;
+doc.metadata.title;
+doc.json?.title;
+```
+
+The options are [`/v1/scrape`](/api/scrape)'s fields with the same names. Times are in
+milliseconds.
+
+## Crawl, map and batch scrape
+
+`crawl`, `map` and `batchScrape` start a job and wait for it:
+
+```ts
+const crawl = await buncrawl.crawl("https://docs.example.com", {
+  maxPages: 50,
+  maxDepth: 3,
+  scrapeOptions: { formats: ["markdown"] },
+});
+crawl.documents; // one Document per page
+
+const site = await buncrawl.map("https://example.com", { maxUrls: 1000 });
+site.urls; // every URL found
+
+const batch = await buncrawl.batchScrape(["https://example.com", "https://example.org"], {
+  options: { formats: ["markdown"] },
+});
+batch.items; // one entry per URL, with a document or an error
+```
+
+They return once the job is `completed`, `failed` or `cancelled`; check `job.state`. A failed or
+cancelled crawl still returns the pages it finished. Pass `pollInterval` and `timeout` (in ms) to
+control the wait.
+
+To run a job in the background, use the `start*`, `get*Status` and `cancel*` methods. Each takes
+the job ID that `start*` returns:
+
+```ts
+const { jobId } = await buncrawl.startCrawl("https://docs.example.com", { maxPages: 500 });
+(await buncrawl.getCrawlStatus(jobId)).progress;
+await buncrawl.waitForJob("crawl", jobId, { timeout: 600_000 }); // throws BuncrawlTimeoutError; the job keeps running
+await buncrawl.cancelCrawl(jobId);
+```
+
+Status calls follow the [result pages](/api/jobs) for you and return every item. Pass
+`{ autoPaginate: false, limit }` to read one page at a time.
+
+## Watch events
+
+`watch` streams a job's [events](/api/jobs#events) until it finishes. If the connection drops, it
+reconnects from the last event it received.
+
+```ts
+for await (const event of buncrawl.watch(jobId, { kind: "crawl" })) {
+  if (event.event === "page_completed") console.log(event.url);
+}
+```
+
+## Webhooks and artifacts
+
+`startCrawl`, `startMap` and `startBatchScrape` accept a [`webhook`](/api/webhooks). Screenshots and
+large pages in job results are `artifact://` references; `getArtifact(reference)` downloads one
+with your API key.
+
+## Errors
+
+Failures throw `BuncrawlError` with the server's `code`, the HTTP `status` and any validation
+`details`. A full queue (429) or an unavailable renderer (503) is retried up to `maxRetries` times
+(default 2) before the error is thrown. Every method accepts an `AbortSignal` as `signal`.
+
+## From the Firecrawl SDK
+
+You can also keep the Firecrawl SDK and point it at `/v2` ([migration guide](/sdks/migrate-from-firecrawl)).
+Switch to `@buncrawl/sdk` to use the `json` selector format, `renderJs`, cached scrapes and event
+streams. Options use buncrawl's names (`maxPages` instead of `limit`), `map` runs as a job and
+returns plain URLs in `.urls`, and there is no `search` or `extract`.

@@ -1,0 +1,108 @@
+---
+title: Python SDK
+description: Scrape, map, crawl and batch-scrape from Python with typed sync and async clients.
+---
+
+The `buncrawl` package wraps the [`/v1` API](/api) with typed results. Its method names follow
+Firecrawl's Python SDK, so `scrape`, `crawl`, `map` and `batch_scrape` work as you would expect.
+
+```sh
+pip install buncrawl
+```
+
+It needs Python 3.10 or later and a running server.
+
+## Connect
+
+```python
+from buncrawl import Buncrawl
+
+app = Buncrawl(api_url="http://localhost:3000", api_key="change-me-to-16-plus-chars")
+```
+
+Without arguments, the client reads `BUNCRAWL_API_URL` and `BUNCRAWL_API_KEY`, then falls back to
+`http://localhost:3000` with no key. Leave the key out if the server has no `BUNCRAWL_API_KEY`.
+
+## Scrape
+
+```python
+from buncrawl import JsonFormat, ScreenshotFormat
+
+doc = app.scrape(
+    "https://example.com",
+    formats=["markdown", "links", ScreenshotFormat(full_page=True), JsonFormat(selectors={"title": "h1"})],
+    only_main_content=True,
+    render_js="auto",
+    wait_for=500,
+)
+doc.markdown
+doc.metadata.title
+doc.json_data["title"]
+```
+
+The options are [`/v1/scrape`](/api/scrape)'s fields in snake_case: `wait_for` sets `waitForMs`,
+and `timeout`, `max_age` and `store_in_cache` keep their API names. Times are in milliseconds.
+
+## Crawl, map and batch scrape
+
+`crawl`, `map` and `batch_scrape` start a job and wait for it:
+
+```python
+crawl = app.crawl("https://docs.example.com", limit=50, max_depth=3, formats=["markdown"])
+crawl.data            # one Document per page
+
+site = app.map("https://example.com", limit=1000)
+site.links            # every URL found
+
+batch = app.batch_scrape(["https://example.com", "https://example.org"], formats=["markdown"])
+batch.data, batch.errors
+```
+
+On `crawl`, `limit` sets `maxPages`; on `map`, it sets `maxUrls`. To run a job in the background,
+use the `start_*`, `get_*_status`, `wait_*` and `cancel_*` methods. Each takes the job ID that
+`start_*` returns:
+
+```python
+job = app.start_crawl("https://docs.example.com", limit=500)
+app.get_crawl_status(job.id).progress
+app.wait_crawl(job.id, timeout=600)   # seconds; raises JobTimeoutError, the job keeps running
+app.cancel_crawl(job.id)
+```
+
+Status calls follow the [result pages](/api/jobs) for you and return every item.
+
+## Watch events
+
+`watch` streams a job's [events](/api/jobs) until it finishes. If the connection drops, it
+reconnects from the last event it received.
+
+```python
+for event in app.watch(job.id, "crawl"):
+    if event.event == "page_completed":
+        print(event.data["url"])
+```
+
+## Async
+
+`AsyncBuncrawl` has the same methods; await them, and use `async for` with `watch`.
+
+```python
+from buncrawl import AsyncBuncrawl
+
+async with AsyncBuncrawl() as app:
+    doc = await app.scrape("https://example.com")
+```
+
+## Errors
+
+Failures raise `BuncrawlError` with the server's `code` and `status_code`. The subclasses are
+`BadRequestError`, `UnauthorizedError`, `NotFoundError`, `RateLimitError`, `ScrapeError` (502
+and 504) and `ServerError`. A full queue (429) or an unavailable renderer (503) is retried up to
+`max_retries` times before the error is raised.
+
+## From the Firecrawl SDK
+
+You can also keep the Firecrawl SDK and point it at `/v2` ([migration guide](/sdks/migrate-from-firecrawl)).
+Switch to `buncrawl` to use the `json` selector format, `render_js`, cached scrapes and event
+streams. The two SDKs differ in two ways: `map` returns plain URLs in `.links`, and there is no
+`search` or `extract`.

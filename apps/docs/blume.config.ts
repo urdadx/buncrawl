@@ -8,6 +8,8 @@ export default defineConfig({
   theme: {
     fonts: { display: "inter", body: "inter" },
   },
+  // Pages that moved, so published links keep working.
+  redirects: [{ from: "/api/migrate-from-firecrawl", to: "/sdks/migrate-from-firecrawl" }],
   reference: [openapi({ spec: "./openapi.json", route: "/reference" })],
   navigation: {
     tabs: [

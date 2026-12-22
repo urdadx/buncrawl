@@ -22,6 +22,7 @@ const solar = {
   server: "server-square-bold-duotone",
   book: "book-2-bold-duotone",
   bot: "bot-bold-duotone",
+  box: "box-minimalistic-bold-duotone",
 } as const;
 
 /** Name in icons.ts → Hugeicons export name. */

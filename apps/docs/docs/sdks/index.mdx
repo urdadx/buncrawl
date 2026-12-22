@@ -1,0 +1,19 @@
+---
+title: Overview
+description: Typed clients for the Buncrawl API in Node.js and Python.
+---
+
+The SDKs wrap the [`/v1` API](/api) so your app can scrape, map, crawl and batch-scrape in a few
+lines. Both follow Firecrawl's method names, wait for jobs for you, follow result pages and stream
+job events.
+
+| SDK | Install | |
+| --- | --- | --- |
+| [Node.js](/sdks/node) | `npm install @buncrawl/sdk` | Node.js 20.3+ or Bun, TypeScript types included |
+| [Python](/sdks/python) | `pip install buncrawl` | Python 3.10+, sync and async clients |
+
+Both read `BUNCRAWL_API_URL` and `BUNCRAWL_API_KEY` when you don't pass them, and fall back to
+`http://localhost:3000`.
+
+Already using the Firecrawl SDK? It works against Buncrawl's `/v2` endpoints; see
+[Migrate from Firecrawl](/sdks/migrate-from-firecrawl).
