@@ -1,0 +1,55 @@
+---
+// A simple footer: the wordmark and a line, a few links, then the licence.
+const docs = "https://buncrawl.urdadx.com";
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "CLI", href: `${docs}/cli` },
+      { label: "SDKs", href: `${docs}/sdks` },
+      { label: "REST API", href: `${docs}/api` },
+      { label: "Self-hosting", href: `${docs}/self-hosting` },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { label: "Quickstart", href: `${docs}/01-quickstart` },
+      { label: "Docs", href: docs },
+      { label: "Migrate from Firecrawl", href: `${docs}/sdks/migrate-from-firecrawl` },
+      { label: "GitHub", href: "https://github.com/urdadx/buncrawl" },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-border">
+  <div class="mx-auto max-w-[1344px] px-6 lg:px-16 xl:px-20 3xl:px-12">
+    <div class="grid grid-cols-1 gap-10 py-12 md:grid-cols-12">
+      <div class="flex flex-col gap-3 md:col-span-6">
+        <a href="/" class="flex items-center gap-2 text-foreground" aria-label="buncrawl home">
+          <span class="grid size-5 place-items-center bg-primary" aria-hidden="true">
+            <span class="size-2 bg-foreground"></span>
+          </span>
+          <span class="font-display text-[26px] leading-none">buncrawl</span>
+        </a>
+        <p class="max-w-[320px] text-[15px] leading-6 text-muted-foreground">Structured internet data for AI agents.</p>
+      </div>
+      {columns.map((c) => (
+        <nav class="flex flex-col gap-3 md:col-span-3" aria-label={c.title}>
+          <p class="label-mono text-label">{c.title}</p>
+          <ul class="flex flex-col gap-2 text-[15px]">
+            {c.links.map((l) => (
+              <li><a class="text-muted-foreground transition-colors hover:text-foreground" href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+    <div class="flex flex-col gap-2 border-t border-border py-6 text-sm text-muted-foreground sm:flex-row sm:justify-between">
+      <p>© 2026 buncrawl. Made by <a class="text-foreground hover:underline" href="https://x.com/urdaadx">urdadx</a></p>
+      <p>Open source under the <a class="text-foreground hover:underline" href="https://github.com/urdadx/buncrawl/blob/main/LICENSE">MIT licence</a></p>
+    </div>
+  </div>
+</footer>

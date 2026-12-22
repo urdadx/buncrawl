@@ -108,9 +108,9 @@ function Wand({ x, y, tap }: { x: number; y: number; tap: boolean }) {
             <stop offset="1" stopColor="#1d1a17" />
           </linearGradient>
         </defs>
-        <path d="M10 10 L35 35" stroke="url(#hiw-wand)" strokeWidth="3.4" strokeLinecap="round" />
+        <path d="M9 9 L35 35" stroke="url(#hiw-wand)" strokeWidth="3.4" strokeLinecap="round" />
         <path d="M29.5 29.5 L35 35" stroke="#f5d77a" strokeWidth="3.6" strokeLinecap="round" />
-        <path d="M7 0.5 Q8.2 5.8 13.5 7 Q8.2 8.2 7 13.5 Q5.8 8.2 0.5 7 Q5.8 5.8 7 0.5Z" fill="#ffe58a" stroke="#e8b931" strokeWidth=".8" strokeLinejoin="round" />
+        <path d="M7 0.4 L8.59 4.82 L13.28 4.96 L9.57 7.83 L10.88 12.34 L7 9.7 L3.12 12.34 L4.43 7.83 L0.72 4.96 L5.41 4.82Z" transform="rotate(27 7 7)" fill="#ffe58a" stroke="#e8b931" strokeWidth=".8" strokeLinejoin="round" />
       </svg>
     </div>
   );

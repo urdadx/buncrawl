@@ -31,6 +31,7 @@
     "@iconify-json/solar": "^1.2.18",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "sharp": "^0.35.5",
     "typescript": "catalog:"
   }
 }

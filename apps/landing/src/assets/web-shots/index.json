@@ -1,0 +1,274 @@
+{
+  "docs": [
+    {
+      "host": "bun-sh-docs",
+      "file": "docs/01.webp"
+    },
+    {
+      "host": "developer-mozilla-org-en-US-docs-Web-HTML",
+      "file": "docs/02.webp"
+    },
+    {
+      "host": "doc-rust-lang-org-book",
+      "file": "docs/03.webp"
+    },
+    {
+      "host": "docs-astro-build-en-getting-started",
+      "file": "docs/04.webp"
+    },
+    {
+      "host": "docs-djangoproject-com-en-stable",
+      "file": "docs/05.webp"
+    },
+    {
+      "host": "docs-docker-com",
+      "file": "docs/06.webp"
+    },
+    {
+      "host": "docs-github-com-en",
+      "file": "docs/07.webp"
+    },
+    {
+      "host": "docs-python-org-3-tutorial-index-html",
+      "file": "docs/08.webp"
+    },
+    {
+      "host": "docs-stripe-com",
+      "file": "docs/09.webp"
+    },
+    {
+      "host": "go-dev-doc",
+      "file": "docs/10.webp"
+    },
+    {
+      "host": "kubernetes-io-docs-home",
+      "file": "docs/11.webp"
+    },
+    {
+      "host": "nextjs-org-docs",
+      "file": "docs/12.webp"
+    },
+    {
+      "host": "nodejs-org-docs-latest-api",
+      "file": "docs/13.webp"
+    },
+    {
+      "host": "postgresql-org-docs-current",
+      "file": "docs/14.webp"
+    },
+    {
+      "host": "react-dev-learn",
+      "file": "docs/15.webp"
+    },
+    {
+      "host": "svelte-dev-docs-svelte-overview",
+      "file": "docs/16.webp"
+    },
+    {
+      "host": "tailwindcss-com-docs-installation",
+      "file": "docs/17.webp"
+    },
+    {
+      "host": "typescriptlang-org-docs",
+      "file": "docs/18.webp"
+    }
+  ],
+  "article": [
+    {
+      "host": "abc-net-au-news",
+      "file": "article/01.webp"
+    },
+    {
+      "host": "aljazeera-com",
+      "file": "article/02.webp"
+    },
+    {
+      "host": "arstechnica-com",
+      "file": "article/03.webp"
+    },
+    {
+      "host": "bbc-com-news",
+      "file": "article/04.webp"
+    },
+    {
+      "host": "dw-com-en",
+      "file": "article/05.webp"
+    },
+    {
+      "host": "engadget-com",
+      "file": "article/06.webp"
+    },
+    {
+      "host": "france24-com-en",
+      "file": "article/07.webp"
+    },
+    {
+      "host": "lobste-rs",
+      "file": "article/08.webp"
+    },
+    {
+      "host": "nbcnews-com",
+      "file": "article/09.webp"
+    },
+    {
+      "host": "news-ycombinator-com",
+      "file": "article/10.webp"
+    },
+    {
+      "host": "newscientist-com",
+      "file": "article/11.webp"
+    },
+    {
+      "host": "npr-org",
+      "file": "article/12.webp"
+    },
+    {
+      "host": "semafor-com",
+      "file": "article/13.webp"
+    },
+    {
+      "host": "slashdot-org",
+      "file": "article/14.webp"
+    },
+    {
+      "host": "techcrunch-com",
+      "file": "article/15.webp"
+    },
+    {
+      "host": "theregister-com",
+      "file": "article/16.webp"
+    },
+    {
+      "host": "theverge-com",
+      "file": "article/17.webp"
+    },
+    {
+      "host": "vox-com",
+      "file": "article/18.webp"
+    }
+  ],
+  "store": [
+    {
+      "host": "apple-com-store",
+      "file": "store/01.webp"
+    },
+    {
+      "host": "bombas-com",
+      "file": "store/02.webp"
+    },
+    {
+      "host": "bose-com-home",
+      "file": "store/03.webp"
+    },
+    {
+      "host": "brooklinen-com",
+      "file": "store/04.webp"
+    },
+    {
+      "host": "everlane-com",
+      "file": "store/05.webp"
+    },
+    {
+      "host": "fashionnova-com",
+      "file": "store/06.webp"
+    },
+    {
+      "host": "glossier-com",
+      "file": "store/07.webp"
+    },
+    {
+      "host": "gopro-com",
+      "file": "store/08.webp"
+    },
+    {
+      "host": "gymshark-com",
+      "file": "store/09.webp"
+    },
+    {
+      "host": "kyliecosmetics-com",
+      "file": "store/10.webp"
+    },
+    {
+      "host": "mvmt-com",
+      "file": "store/11.webp"
+    },
+    {
+      "host": "on-com-en-us",
+      "file": "store/12.webp"
+    },
+    {
+      "host": "ouraring-com",
+      "file": "store/13.webp"
+    },
+    {
+      "host": "rapha-cc",
+      "file": "store/14.webp"
+    },
+    {
+      "host": "ruggable-com",
+      "file": "store/15.webp"
+    }
+  ],
+  "brand": [
+    {
+      "host": "airbnb-com",
+      "file": "brand/01.webp"
+    },
+    {
+      "host": "atlassian-com",
+      "file": "brand/02.webp"
+    },
+    {
+      "host": "cloudflare-com",
+      "file": "brand/03.webp"
+    },
+    {
+      "host": "dropbox-com",
+      "file": "brand/04.webp"
+    },
+    {
+      "host": "duolingo-com",
+      "file": "brand/05.webp"
+    },
+    {
+      "host": "framer-com",
+      "file": "brand/06.webp"
+    },
+    {
+      "host": "linear-app",
+      "file": "brand/07.webp"
+    },
+    {
+      "host": "mozilla-org-en-US",
+      "file": "brand/08.webp"
+    },
+    {
+      "host": "notion-com",
+      "file": "brand/09.webp"
+    },
+    {
+      "host": "raycast-com",
+      "file": "brand/10.webp"
+    },
+    {
+      "host": "shopify-com",
+      "file": "brand/11.webp"
+    },
+    {
+      "host": "slack-com",
+      "file": "brand/12.webp"
+    },
+    {
+      "host": "stripe-com",
+      "file": "brand/13.webp"
+    },
+    {
+      "host": "supabase-com",
+      "file": "brand/14.webp"
+    },
+    {
+      "host": "vercel-com",
+      "file": "brand/15.webp"
+    }
+  ]
+}

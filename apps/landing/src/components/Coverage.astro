@@ -1,0 +1,64 @@
+---
+// After exa.ai's "All the data": the kinds of page buncrawl reads over a turning globe of real pages of that kind
+// (Coverage.tsx).
+import { buttonVariants } from "@buncrawl/ui/components/button";
+import { cn } from "@buncrawl/ui/lib/utils";
+import { Coverage } from "@/components/Coverage";
+import { exaButton } from "@/lib/exa";
+---
+
+<section id="coverage" class="mx-auto max-w-[1344px] scroll-mt-24 sm:px-6 lg:px-16 xl:px-20 3xl:px-12" aria-labelledby="cov-title">
+  <!-- side lines run on from Performance above -->
+  <div class="h-16 border-x border-border" aria-hidden="true"></div>
+  <div class="overflow-hidden border border-border">
+    <div class="grid grid-cols-1 gap-6 border-b border-border px-4 py-6 md:grid-cols-2 md:items-end md:px-6">
+      <div class="flex flex-col gap-2 md:gap-4">
+        <p class="font-mono text-sm leading-4 font-medium tracking-normal text-green-ink uppercase">Any page</p>
+        <h2 id="cov-title" class="font-display text-[36px] leading-[1] text-foreground md:text-[48px]">
+          The whole web,<br /><span class="text-green-ink">in the shape you need</span>
+        </h2>
+      </div>
+      <div class="flex flex-col items-start gap-4 md:pb-1">
+        <p class="text-dither max-w-[460px] text-base leading-6 text-muted-foreground">
+          News, stores, docs or a company's own site. buncrawl starts a browser only when a page needs one, and
+          hands back exactly the format you ask for.
+        </p>
+        <a href="https://buncrawl.urdadx.com/api/scrape" class={cn(buttonVariants(), exaButton.base, exaButton.quiet)}>
+          Read the scrape docs <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <Coverage client:visible />
+  </div>
+</section>
+
+<style is:global>
+  /* the globe: pages on a sphere that turns; the far side faces away and is hidden. transforms only */
+  .cov-stage { perspective: 1600px; --r: 170px; --w: 64px; }
+  @media (min-width: 768px) { .cov-stage { --r: 340px; --w: 76px; } }
+  .cov-tilt { transform-style: preserve-3d; transform: rotateX(-12deg) rotateZ(-8deg); }
+  .cov-spin { transform-style: preserve-3d; animation: cov-spin 110s linear infinite; }
+  .cov-page {
+    width: var(--w);
+    aspect-ratio: 16 / 10;
+    margin: calc(var(--w) * -0.3125) 0 0 calc(var(--w) * -0.5);
+    backface-visibility: hidden;
+    box-shadow: 0 6px 16px -8px rgb(0 0 0 / .22);
+  }
+  .cov-paused .cov-spin { animation-play-state: paused; }
+  /* fade the globe out under the list on wide screens */
+  @media (min-width: 768px) {
+    .cov-fade { mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / .3) 28%, #000 48%); }
+  }
+  .cov-in { animation: cov-in .6s ease backwards; }
+  .cov-progress { transform-origin: left; animation: cov-progress linear forwards; }
+  .cov-progress-held { animation-play-state: paused; }
+
+  @keyframes cov-spin { from { transform: rotateY(0); } to { transform: rotateY(-360deg); } }
+  @keyframes cov-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes cov-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cov-spin, .cov-in, .cov-progress { animation: none !important; }
+  }
+</style>
