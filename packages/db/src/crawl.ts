@@ -104,17 +104,18 @@ export async function enqueueCrawlUrl(
   }
 
   await ensureCrawlHost(db, jobId, entry.origin);
-  const twin = siteTwinUrl(entry.url);
+  const twins = inList(samePageUrls(entry.url));
 
-  // A page is already known if it, or its www/bare-domain twin, is queued or was reached by a redirect.
+  // A page is already known if it, or another spelling of it (samePageUrls), is queued or was reached
+  // by a redirect.
   // Cheap indexed lookups come first: most discovered links are already known, and SQLite stops at the
   // first false condition, skipping the frontier-wide count and byte sum.
   const result = await db.run(sql`
     INSERT OR IGNORE INTO crawl_frontier (job_id, url, origin, depth, state, created_at, updated_at)
     SELECT ${jobId}, ${entry.url}, ${entry.origin}, ${entry.depth}, 'queued', ${now.getTime()}, ${now.getTime()}
-    WHERE NOT EXISTS (SELECT 1 FROM crawl_frontier WHERE job_id = ${jobId} AND url IN (${entry.url}, ${twin}))
+    WHERE NOT EXISTS (SELECT 1 FROM crawl_frontier WHERE job_id = ${jobId} AND url IN ${twins})
       AND NOT EXISTS (SELECT 1 FROM crawl_frontier WHERE job_id = ${jobId}
-        AND final_url IN (${entry.url}, ${twin}))
+        AND final_url IN ${twins})
       AND EXISTS (SELECT 1 FROM jobs WHERE id = ${jobId} AND state IN ('queued', 'running')
         AND created_at + ${limits.maxElapsedMs} > ${now.getTime()})
       AND (SELECT count(*) FROM crawl_frontier WHERE job_id = ${jobId}) < ${limits.maxPages}
@@ -244,7 +245,7 @@ export async function finishCrawlUrl(
   if (result.state === "completed" && result.finalUrl && result.finalUrl !== lease.url) {
     // The redirect target was just fetched; drop its queued copy instead of fetching it again.
     await db.run(sql`DELETE FROM crawl_frontier WHERE job_id = ${lease.jobId} AND state = 'queued'
-      AND url IN (${result.finalUrl}, ${siteTwinUrl(result.finalUrl)})`);
+      AND url IN ${inList(samePageUrls(result.finalUrl))}`);
   }
   return true;
 }
@@ -260,7 +261,7 @@ export async function discardDuplicateCrawlUrl(
   now = new Date(),
 ): Promise<boolean> {
   if (finalUrl === lease.url) return false;
-  const twin = siteTwinUrl(finalUrl);
+  const twins = inList(samePageUrls(finalUrl));
   // Leaving 'running' first releases the host slot through the crawl_frontier_released trigger.
   const [row] = await db
     .update(crawlFrontier)
@@ -274,7 +275,7 @@ export async function discardDuplicateCrawlUrl(
     .where(sql`${activeCrawlLease(lease, now)} AND EXISTS (
     SELECT 1 FROM crawl_frontier other WHERE other.job_id = ${lease.jobId} AND other.url != ${lease.url}
       AND other.state IN ('running', 'completed')
-      AND (other.url IN (${finalUrl}, ${twin}) OR other.final_url IN (${finalUrl}, ${twin}))
+      AND (other.url IN ${twins} OR other.final_url IN ${twins})
   )`)
     .returning({ url: crawlFrontier.url });
   if (!row) return false;
@@ -289,6 +290,33 @@ export function siteTwinUrl(input: string): string {
   url.hostname = url.hostname.startsWith("www.") ? url.hostname.slice(4) : `www.${url.hostname}`;
   return url.href;
 }
+
+/** The same URL with its trailing slash toggled; the root path `/` has no twin. */
+export function slashTwinUrl(input: string): string | undefined {
+  const url = new URL(input);
+  if (url.pathname === "/") return undefined;
+  url.pathname = url.pathname.endsWith("/") ? url.pathname.slice(0, -1) : `${url.pathname}/`;
+  return url.href;
+}
+
+/**
+ * Every spelling of one page that a crawl treats as the same: the URL itself, its www/bare-domain
+ * twin, and both of those with the trailing slash toggled. Many sites answer `/about` and `/about/`
+ * alike without redirecting (Firecrawl's deduplicateSimilarURLs does the same). Only the frontier
+ * key widens; the URL fetched stays exactly as it was found.
+ */
+export function samePageUrls(input: string): string[] {
+  const hosts = [input, siteTwinUrl(input)];
+  return [
+    ...new Set(hosts.flatMap((url) => [url, slashTwinUrl(url)]).filter((url) => url !== undefined)),
+  ];
+}
+
+const inList = (urls: string[]) =>
+  sql`(${sql.join(
+    urls.map((url) => sql`${url}`),
+    sql`, `,
+  )})`;
 
 export async function recoverCrawlLeases(db: Database, now = new Date()): Promise<number> {
   const rows = await db

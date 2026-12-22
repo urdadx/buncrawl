@@ -12,6 +12,7 @@ import {
   getJobEvents,
   migrateDb,
   recoverCrawlLeases,
+  samePageUrls,
   scheduleCrawlHost,
 } from "../src";
 
@@ -152,6 +153,54 @@ test("treats www and bare-domain URLs as one frontier entry", async () => {
     false,
   );
   expect((await getCrawlFrontier(db, id)).map((row) => row.url)).toEqual([`${apex}/a`, `${www}/b`]);
+});
+
+test("treats a URL with and without its trailing slash as one frontier entry", async () => {
+  const { db, id } = await setup();
+  const apex = "https://site.example";
+  const www = "https://www.site.example";
+  const add = (url: string) =>
+    enqueueCrawlUrl(db, id, { url, origin: new URL(url).origin, depth: 0 }, limits);
+  expect(await add(`${apex}/about/`)).toBe(true);
+  for (const url of [`${apex}/about`, `${www}/about`, `${www}/about/`])
+    expect(await add(url)).toBe(false);
+  expect(await add(`${apex}/contact`)).toBe(true);
+  expect(await add(`${apex}/contact/`)).toBe(false);
+  // The URL that is fetched keeps the spelling it was found with.
+  expect((await getCrawlFrontier(db, id)).map((row) => row.url)).toEqual([
+    `${apex}/about/`,
+    `${apex}/contact`,
+  ]);
+});
+
+test("samePageUrls toggles the slash and the www host, but not on the root path", () => {
+  expect(samePageUrls("https://site.example/about?x=1")).toEqual([
+    "https://site.example/about?x=1",
+    "https://site.example/about/?x=1",
+    "https://www.site.example/about?x=1",
+    "https://www.site.example/about/?x=1",
+  ]);
+  expect(samePageUrls("https://site.example/")).toEqual([
+    "https://site.example/",
+    "https://www.site.example/",
+  ]);
+});
+
+test("a redirect to a slashed URL dedupes its slashless twin", async () => {
+  const { db, id } = await setup();
+  const apex = "https://site.example";
+  await enqueueCrawlUrl(db, id, { url: `${apex}/docs`, origin: apex, depth: 0 }, limits);
+  const lease = (await claimCrawlUrl(db, id, "worker", 1000, limits))!;
+  expect(
+    await finishCrawlUrl(db, lease, {
+      state: "completed",
+      byteSize: 1,
+      finalUrl: `${apex}/guide/`,
+    }),
+  ).toBe(true);
+  expect(
+    await enqueueCrawlUrl(db, id, { url: `${apex}/guide`, origin: apex, depth: 1 }, limits),
+  ).toBe(false);
 });
 
 test("a bare-domain redirect to www consumes one page and dedupes both forms", async () => {
