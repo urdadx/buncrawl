@@ -1,6 +1,37 @@
-/* Green accent on a warm off-white (light) or charcoal (dark) background. */
+/* The landing page's green and display type (Archivo, condensed 600), on a warm off-white (light)
+   or charcoal (dark) background. In light mode the accent is the landing's green-ink: its bright
+   #7cd941 is too light to read as text on white, so it only fills. */
+
+/* Archivo variable (wdth + wght axes), self-hosted from @fontsource-variable/archivo (OFL 1.1). */
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(/fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Archivo Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url(/fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --blume-accent: #15803d;
+  --blume-font-display: "Archivo Variable", "Inter", system-ui, sans-serif;
+  --blume-accent: #2d6a10;
+  --blume-accent-foreground: #ffffff;
+  --brand-green: #7cd941;
+  --brand-green-tint: #eaf7df;
   --blume-background: #f6f5f3;
   --blume-foreground: #1d1d1d;
   --blume-muted: #edebe8;
@@ -9,7 +40,9 @@
 }
 
 :root[data-theme="dark"] {
-  --blume-accent: #4ade80;
+  --blume-accent: #7cd941;
+  --blume-accent-foreground: #1d1d1d;
+  --brand-green-tint: rgb(124 217 65 / 0.12);
   --blume-background: #1d1d1d;
   --blume-foreground: #fff6f2;
   --blume-muted: #262626;
@@ -18,10 +51,18 @@
   --blume-code-background: #161616;
 }
 
+/* The landing's display style: condensed, semibold, tight. `:root` outranks Blume's
+   `.prose :where(h1, …)` weight. */
+:root :is(h1, h2, h3, h4, h5, h6) {
+  font-stretch: 84%;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
 /* The current page in the sidebar, and the current section in "On this page", take the accent. */
 .blume-nav-link[aria-current="page"] {
   color: var(--blume-accent);
-  background-color: color-mix(in srgb, var(--blume-accent) 10%, transparent);
+  background-color: var(--brand-green-tint);
 }
 
 blume-toc a[aria-current="location"] {
