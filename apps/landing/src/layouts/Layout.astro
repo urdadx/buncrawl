@@ -6,7 +6,10 @@ interface Props {
   description?: string;
 }
 
-const { title = "buncrawl", description = "Crawl the web into clean context for your agents." } = Astro.props;
+const { title = "buncrawl", description = "Scrape, crawl and map any site into clean Markdown, HTML or JSON. Buncrawl connects your agents to the web." } = Astro.props;
+// share card and favicons come from scripts/brand.mjs
+const url = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/og.png", Astro.site);
 ---
 
 <html lang="en">
@@ -14,7 +17,23 @@ const { title = "buncrawl", description = "Crawl the web into clean context for 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="buncrawl" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="buncrawl: Structured internet data for agents." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>

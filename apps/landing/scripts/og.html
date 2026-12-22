@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- The share card (public/og.png), 1200x630. Rendered by scripts/brand.mjs with headless Chrome. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: "Archivo";
+        src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      * { margin: 0; box-sizing: border-box; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fff url("../src/assets/sky-3.avif") center top / cover no-repeat;
+        color: #1d1d1d;
+        font-family: "Inter", sans-serif;
+        text-align: center;
+      }
+      .brand { position: absolute; top: 56px; display: flex; align-items: center; gap: 12px; }
+      .mark { display: grid; place-items: center; width: 34px; height: 34px; background: #7cd941; }
+      .mark i { width: 14px; height: 14px; background: #1d1d1d; }
+      .word, h1 { font-family: "Archivo", sans-serif; font-stretch: 84%; font-weight: 600; letter-spacing: -0.02em; }
+      .word { font-size: 44px; line-height: 1; }
+      h1 { max-width: 10.5em; margin-top: 40px; font-size: 92px; line-height: 0.95; }
+      p { max-width: 920px; margin-top: 30px; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.03em; color: #5e5e5e; }
+      /* the agents the headline means: white tiles fanned like cards after it */
+      .agents { display: inline-flex; margin-left: 0.2em; vertical-align: -0.04em; }
+      .agents span { display: grid; place-items: center; width: 0.8em; height: 0.8em; border-radius: 0.19em; background: #fff;
+        box-shadow: 0 0 0 1px rgb(29 29 29 / 0.08), 0 0.06em 0.16em rgb(29 29 29 / 0.16); }
+      .agents span + span { margin-left: -0.14em; }
+      .agents span:nth-child(1) { transform: rotate(-8deg); }
+      .agents span:nth-child(2) { transform: translateY(-0.05em); z-index: 1; }
+      .agents span:nth-child(3) { transform: rotate(8deg); }
+      .agents img { width: 64%; height: 64%; }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><span class="mark"><i></i></span><span class="word">buncrawl</span></div>
+    <h1>Structured internet data for agents.<span class="agents"><span><img src="../src/assets/agents/claude-code.svg" alt="" /></span><span><img src="../src/assets/agents/codex.svg" alt="" /></span><span><img src="../src/assets/agents/cursor.svg" alt="" /></span></span></h1>
+    <p>Scrape, crawl and map any site into clean Markdown, HTML or JSON.</p>
+  </body>
+</html>
