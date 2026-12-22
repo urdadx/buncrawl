@@ -1,6 +1,7 @@
 packages:
   - apps/*
   - packages/*
+  - sdks/node
 allowBuilds:
   esbuild: true
   sharp: true

@@ -1,0 +1,49 @@
+{
+  "name": "@buncrawl/sdk",
+  "version": "0.1.0",
+  "description": "Node.js SDK for buncrawl: scrape, map, crawl and batch-scrape the web from your own server.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "bun": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.3"
+  },
+  "keywords": [
+    "buncrawl",
+    "scraper",
+    "crawler",
+    "markdown",
+    "sdk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/urdadx/buncrawl.git",
+    "directory": "sdks/node"
+  },
+  "homepage": "https://buncrawl.urdadx.com/sdks/node",
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check-types": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@buncrawl/config": "workspace:*",
+    "@buncrawl/contracts": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
