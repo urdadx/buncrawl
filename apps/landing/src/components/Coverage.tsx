@@ -203,7 +203,7 @@ export function Coverage() {
   return (
     <div ref={rootRef} className="grid grid-cols-1 md:grid-cols-12">
       {/* the globe sits behind the list, as on exa, and fades out under it */}
-      <div className="relative flex flex-col max-md:h-[380px] md:col-span-12 md:col-start-1 md:row-start-1 md:min-h-[560px]">
+      <div className="relative flex flex-col max-md:h-[420px] md:col-span-12 md:col-start-1 md:row-start-1 md:min-h-[560px]">
         <div className="cov-fade absolute inset-0">
           <Globe shown={shown} running={running} />
         </div>
