@@ -1,6 +1,6 @@
 # Buncrawl
 
-Give your AI agent structured internet data in Markdown, HTML, JSON and more.
+Give your AI agent structured web data in Markdown, HTML, JSON and more.
 
 **[Documentation](https://buncrawl.urdadx.com)**
 

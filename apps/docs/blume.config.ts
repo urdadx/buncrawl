@@ -3,7 +3,7 @@ import { openapi } from "blume/reference";
 
 export default defineConfig({
   title: "Buncrawl",
-  description: "Give your AI agent structured internet data in Markdown, HTML, JSON and more.",
+  description: "Give your AI agent structured web data in Markdown, HTML, JSON and more.",
   // The landing nav's mark; public/favicon.svg and apple-icon.png are picked up by name.
   // All three come from apps/landing/scripts/brand.mjs.
   logo: { image: "/logo.svg", text: "buncrawl" },
