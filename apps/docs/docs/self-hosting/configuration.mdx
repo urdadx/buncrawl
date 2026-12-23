@@ -40,7 +40,7 @@ the repository.
 | --- | --- | --- |
 | `BUNCRAWL_WEBHOOK_SECRET` | unset | Signs webhooks for [Firecrawl v2](/sdks/migrate-from-firecrawl) requests, which carry no secret of their own. Needs 16+ characters; without it, v2 requests with a `webhook` are rejected. |
 
-You choose this secret; nothing issues it. Generate a random one, set it on the server and restart:
+Generate a random secret, set it on the server and restart:
 
 ```bash
 openssl rand -hex 32
