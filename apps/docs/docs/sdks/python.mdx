@@ -3,8 +3,7 @@ title: Python SDK
 description: Scrape, map, crawl and batch-scrape from Python with typed sync and async clients.
 ---
 
-The `buncrawl` package wraps the [`/v1` API](/api) with typed results. Its method names follow
-Firecrawl's Python SDK, so `scrape`, `crawl`, `map` and `batch_scrape` work as you would expect.
+The `buncrawl` package wraps the [`/v1` API](/api) with typed results.
 
 ```sh
 pip install buncrawl
@@ -99,10 +98,3 @@ Failures raise `BuncrawlError` with the server's `code` and `status_code`. The s
 `BadRequestError`, `UnauthorizedError`, `NotFoundError`, `RateLimitError`, `ScrapeError` (502
 and 504) and `ServerError`. A full queue (429) or an unavailable renderer (503) is retried up to
 `max_retries` times before the error is raised.
-
-## From the Firecrawl SDK
-
-You can also keep the Firecrawl SDK and point it at `/v2` ([migration guide](/sdks/migrate-from-firecrawl)).
-Switch to `buncrawl` to use the `json` selector format, `render_js`, cached scrapes and event
-streams. The two SDKs differ in two ways: `map` returns plain URLs in `.links`, and there is no
-`search` or `extract`.

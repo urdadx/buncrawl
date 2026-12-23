@@ -40,5 +40,15 @@ the repository.
 | --- | --- | --- |
 | `BUNCRAWL_WEBHOOK_SECRET` | unset | Signs webhooks for [Firecrawl v2](/sdks/migrate-from-firecrawl) requests, which carry no secret of their own. Needs 16+ characters; without it, v2 requests with a `webhook` are rejected. |
 
+You choose this secret; nothing issues it. Generate a random one, set it on the server and restart:
+
+```bash
+openssl rand -hex 32
+```
+
+Then give the same value to your webhook receiver, which uses it to
+[verify the signature](/api/webhooks#verifying-the-signature) on each delivery. `/v1` requests
+don't need this variable: they send their own `secret` in the [`webhook`](/api/webhooks) object.
+
 An invalid value, such as a malformed URL or a key that's too short, stops the server at startup
 with the variable's name.

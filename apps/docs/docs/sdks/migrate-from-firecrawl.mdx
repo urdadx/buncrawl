@@ -69,8 +69,16 @@ These return `400 UNSUPPORTED_OPTION`: `actions`, `headers`, `includeTags`, `inc
 </Step>
 <Step title="Set a webhook secret">
 
-Only if you use webhooks. Set `BUNCRAWL_WEBHOOK_SECRET` (16+ characters) on the server; Buncrawl
-signs deliveries with it.
+Only if you use webhooks. Firecrawl requests carry no secret, so the server signs deliveries with
+one you choose. Generate it:
+
+```bash
+openssl rand -hex 32
+```
+
+Set it as `BUNCRAWL_WEBHOOK_SECRET` on the server and restart. Use the same value in your receiver
+to [verify each delivery](/api/webhooks#verifying-the-signature); signatures are in the
+`x-buncrawl-signature` header.
 
 </Step>
 </Steps>

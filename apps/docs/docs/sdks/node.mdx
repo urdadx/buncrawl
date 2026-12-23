@@ -3,9 +3,7 @@ title: Node.js SDK
 description: Scrape, map, crawl and batch-scrape from Node.js or Bun with a typed client.
 ---
 
-The `@buncrawl/sdk` package wraps the [`/v1` API](/api) with full TypeScript types. Its method
-names follow Firecrawl's JS SDK, so `scrape`, `crawl`, `map` and `batchScrape` work as you would
-expect.
+The `@buncrawl/sdk` package wraps the [`/v1` API](/api) with full TypeScript types.
 
 ```sh
 npm install @buncrawl/sdk
@@ -109,10 +107,3 @@ with your API key.
 Failures throw `BuncrawlError` with the server's `code`, the HTTP `status` and any validation
 `details`. A full queue (429) or an unavailable renderer (503) is retried up to `maxRetries` times
 (default 2) before the error is thrown. Every method accepts an `AbortSignal` as `signal`.
-
-## From the Firecrawl SDK
-
-You can also keep the Firecrawl SDK and point it at `/v2` ([migration guide](/sdks/migrate-from-firecrawl)).
-Switch to `@buncrawl/sdk` to use the `json` selector format, `renderJs`, cached scrapes and event
-streams. Options use buncrawl's names (`maxPages` instead of `limit`), `map` runs as a job and
-returns plain URLs in `.urls`, and there is no `search` or `extract`.
