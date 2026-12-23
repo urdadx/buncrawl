@@ -50,6 +50,18 @@ export const Close = icon(
   '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.0068 5L5.00684 19"/><path d="M19 19L5 5"/></g>',
 );
 
+/** solar:add-linear */
+export const Add = icon(
+  "add-linear",
+  '<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g>',
+);
+
+/** solar:minus-linear */
+export const Minus = icon(
+  "minus-linear",
+  '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12"/>',
+);
+
 /** solar:arrow-up-linear */
 export const ArrowUp = icon(
   "arrow-up-linear",

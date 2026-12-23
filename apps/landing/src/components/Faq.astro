@@ -1,4 +1,6 @@
 ---
+import { Add, Minus } from "@buncrawl/ui/components/icons";
+
 // FAQ: a two-column frame like Connect's header, the questions as native <details> so they open without JavaScript.
 // Every answer is checked against the docs; keep them in step when the product changes.
 const docs = "/docs";
@@ -60,7 +62,8 @@ const faqs = [
           <details class="faq group" name="faq">
             <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-4 py-5 text-[17px] font-medium tracking-[-0.02em] text-foreground md:px-6">
               {f.q}
-              <span class="faq-mark relative size-3 shrink-0" aria-hidden="true"></span>
+              <Add className="size-5 shrink-0 group-open:hidden" />
+              <Minus className="hidden size-5 shrink-0 group-open:block" />
             </summary>
             <div class="px-4 pb-6 md:px-6">
               <p class="max-w-[560px] text-[15px] leading-6 text-muted-foreground">{f.a}</p>
@@ -79,21 +82,5 @@ const faqs = [
 
 <style>
   .faq summary::-webkit-details-marker { display: none; }
-  /* a plus that turns into a minus */
-  .faq-mark::before,
-  .faq-mark::after {
-    content: "";
-    position: absolute;
-    inset: 50% 0 auto;
-    height: 1.5px;
-    margin-top: -0.75px;
-    background: currentColor;
-    transition: transform 0.2s ease;
-  }
-  .faq-mark::after { transform: rotate(90deg); }
-  .faq[open] .faq-mark::after { transform: rotate(0deg); }
   .faq summary:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
-  @media (prefers-reduced-motion: reduce) {
-    .faq-mark::before, .faq-mark::after { transition: none; }
-  }
 </style>
