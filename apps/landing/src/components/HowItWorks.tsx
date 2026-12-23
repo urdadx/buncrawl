@@ -798,7 +798,7 @@ const steps: Card[] = [
   {
     n: "03",
     title: "Give it to your agent",
-    body: "Paste one prompt into Claude Code, Codex or Cursor: the one behind Connect buncrawl. Your agent runs buncrawl itself and answers from clean Markdown.",
+    body: "Paste one prompt into Claude Code, Codex or Cursor. Your agent runs buncrawl itself and answers from clean Markdown.",
     Demo: AgentDemo,
     fill: "bg-[linear-gradient(180deg,#a487ff_0%,#a487ff_34%,#d6c8ff_52%,#f3efff_64%,#fcfbff_72%,#fdfcff_100%)]",
     blobs: ["#f5a8ff", "#6a45ff"],
