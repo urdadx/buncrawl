@@ -21,11 +21,11 @@ import { Coverage } from "@/components/Coverage";
 </section>
 
 <style is:global>
-  /* the globe: pages on a sphere that turns; the far side faces away and is hidden. transforms only */
+  /* the globe: pages on a sphere that turns (Coverage.tsx drives it, and drags it); the far side faces away and is hidden. transforms only */
   .cov-stage { perspective: 1600px; --r: 170px; --w: 64px; }
   @media (min-width: 768px) { .cov-stage { --r: 340px; --w: 76px; } }
   .cov-tilt { transform-style: preserve-3d; transform: rotateX(-12deg) rotateZ(-8deg); }
-  .cov-spin { transform-style: preserve-3d; animation: cov-spin 110s linear infinite; }
+  .cov-spin { transform-style: preserve-3d; will-change: transform; }
   .cov-page {
     width: var(--w);
     aspect-ratio: 16 / 10;
@@ -33,7 +33,6 @@ import { Coverage } from "@/components/Coverage";
     backface-visibility: hidden;
     box-shadow: 0 6px 16px -8px rgb(0 0 0 / .22);
   }
-  .cov-paused .cov-spin { animation-play-state: paused; }
   /* fade the globe out under the list on wide screens */
   @media (min-width: 768px) {
     .cov-fade { mask-image: linear-gradient(90deg, transparent 4%, rgb(0 0 0 / .3) 28%, #000 48%); }
@@ -42,11 +41,10 @@ import { Coverage } from "@/components/Coverage";
   .cov-progress { transform-origin: left; animation: cov-progress linear forwards; }
   .cov-progress-held { animation-play-state: paused; }
 
-  @keyframes cov-spin { from { transform: rotateY(0); } to { transform: rotateY(-360deg); } }
   @keyframes cov-in { from { opacity: 0; } to { opacity: 1; } }
   @keyframes cov-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .cov-spin, .cov-in, .cov-progress { animation: none !important; }
+    .cov-in, .cov-progress { animation: none !important; }
   }
 </style>
