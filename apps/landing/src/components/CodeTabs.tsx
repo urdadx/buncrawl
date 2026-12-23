@@ -469,7 +469,8 @@ function WebhookWindow() {
             </div>
           </div>
         </div>
-        <div className="flex justify-end border-t border-border bg-card px-4 py-3">
+        {/* no room for it on phones */}
+        <div className="flex justify-end border-t border-border bg-card px-4 py-3 max-md:hidden">
           <Button
             type="button"
             onClick={() => setStarted(true)}
