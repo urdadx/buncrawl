@@ -61,8 +61,9 @@ async function copyText(text: string) {
   }
   const field = document.createElement("textarea");
   field.value = text;
-  field.style.position = "fixed";
-  field.style.opacity = "0";
+  field.readOnly = true;
+  // 16px and pinned to the top, so iOS Safari neither zooms in on it nor scrolls to it
+  field.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
   document.body.append(field);
   field.select();
   document.execCommand("copy");

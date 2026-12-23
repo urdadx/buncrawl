@@ -147,7 +147,7 @@ function Globe({ shown, running }: { shown: Shown; running: boolean }) {
       aria-hidden="true"
       {...handlers}
     >
-      <div className="cov-tilt pointer-events-none absolute top-1/2 left-[58%] md:left-[64%]">
+      <div className="cov-tilt pointer-events-none absolute top-1/2 left-1/2 md:left-[64%]">
         <div ref={spinRef} className="cov-spin">
           {spots.map((p, i) => (
             <div

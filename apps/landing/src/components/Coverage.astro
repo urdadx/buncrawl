@@ -22,7 +22,9 @@ import { Coverage } from "@/components/Coverage";
 
 <style is:global>
   /* the globe: pages on a sphere that turns (Coverage.tsx drives it, and drags it); the far side faces away and is hidden. transforms only */
-  .cov-stage { perspective: 1600px; --r: 170px; --w: 64px; }
+  /* on phones the globe is centred and sized to the screen; paint containment keeps the 3D pages from ever widening
+     the page, which some mobile browsers let overflow: hidden miss */
+  .cov-stage { perspective: 1600px; --r: min(170px, calc(50vw - 44px)); --w: 64px; contain: paint; }
   @media (min-width: 768px) { .cov-stage { --r: 340px; --w: 76px; } }
   .cov-tilt { transform-style: preserve-3d; transform: rotateX(-12deg) rotateZ(-8deg); }
   .cov-spin { transform-style: preserve-3d; will-change: transform; }
