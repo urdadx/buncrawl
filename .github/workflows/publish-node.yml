@@ -1,0 +1,75 @@
+name: Publish Node SDK
+
+# Pushing a node-v* tag (node-v0.2.0) tests sdks/node, builds it and publishes @buncrawl/sdk to npm
+# through trusted publishing: npm trusts this workflow's OIDC token, so no NPM_TOKEN is stored, and
+# the release gets a provenance attestation. The tag must match the version in
+# sdks/node/package.json.
+on:
+  push:
+    tags: ["node-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Must match the environment name in the npm trusted publisher settings, if one is set there.
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@buncrawl/sdk
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: sdks/node
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.23.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@^11.5.1
+
+      - name: Check the tag matches the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          test "${TAG#node-v}" = "${version}" || { echo "tag ${TAG} != package.json ${version}"; exit 1; }
+
+      # The SDK and the workspace packages it builds and type-checks against.
+      - name: Install dependencies
+        working-directory: .
+        run: pnpm install --frozen-lockfile --ignore-scripts --filter "@buncrawl/sdk..."
+
+      - name: Type check
+        run: pnpm run check-types
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm run build
+
+      # pnpm pack swaps workspace: and catalog: ranges for real versions, which npm publish
+      # would leave as they are; npm then publishes the tarball with trusted publishing.
+      - name: Pack
+        run: pnpm pack --pack-destination "${RUNNER_TEMP}/pack"
+
+      - name: Publish to npm
+        run: npm publish "${RUNNER_TEMP}"/pack/*.tgz --access public --provenance
