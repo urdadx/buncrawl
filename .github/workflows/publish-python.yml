@@ -1,0 +1,95 @@
+name: Publish Python SDK
+
+# Pushing a python-v* tag (python-v0.2.0) tests sdks/python, builds it and publishes it to PyPI
+# through Trusted Publishing: PyPI trusts this workflow's OIDC token, so no API token is stored.
+# The tag must match the version in sdks/python/pyproject.toml.
+on:
+  push:
+    tags: ["python-v*"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: sdks/python
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+          activate-environment: true
+
+      - name: Install the SDK and its test tools
+        run: uv pip install -e ".[test]" ruff mypy
+
+      - name: Lint
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+
+      - name: Type check
+        run: mypy
+
+      # The integration tests skip themselves without BUNCRAWL_API_URL.
+      - name: Unit tests
+        run: pytest
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Check the tag matches the package version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="$(grep -m1 '^version = ' pyproject.toml | cut -d '"' -f2)"
+          runtime="$(grep -m1 '__version__' src/buncrawl/_version.py | cut -d '"' -f2)"
+          test "${TAG#python-v}" = "${version}" || { echo "tag ${TAG} != pyproject ${version}"; exit 1; }
+          test "${version}" = "${runtime}" || { echo "_version.py ${runtime} != pyproject ${version}"; exit 1; }
+
+      - name: Build
+        run: uv build
+
+      - name: Check the distributions
+        run: uvx twine check dist/*
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: sdks/python/dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Must match the environment name in the PyPI trusted publisher settings.
+    environment:
+      name: pypi
+      url: https://pypi.org/project/buncrawl/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-dist
+          path: dist/
+
+      - name: Publish to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
