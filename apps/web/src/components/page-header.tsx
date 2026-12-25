@@ -23,10 +23,10 @@ export function PageHeader({ title, kind }: { title: string; kind?: PlaygroundKi
           rel="noopener"
           className={cn(buttonVariants(), control, "h-8 gap-1.5 px-3 hover:bg-[#6cc832]")}
         >
-          <XLogo className="size-3.5" />
           <span>
-            Follow me<span className="max-sm:sr-only"> on X</span>
+            Follow me on<span className="sr-only"> X</span>
           </span>
+          <XLogo className="size-3.5" />
         </a>
         <RequestsLeft kind={kind} />
       </div>
