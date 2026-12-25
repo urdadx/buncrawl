@@ -14,6 +14,7 @@ interface Turnstile {
       appearance: "interaction-only";
       theme: "light";
       callback: (token: string) => void;
+      "before-interactive-callback": () => void;
       "error-callback": () => boolean;
     },
   ) => string | undefined;
@@ -47,15 +48,23 @@ function loadTurnstile(): Promise<Turnstile> {
 }
 
 /**
- * A fresh Turnstile token. Most visitors see nothing; the check only shows up, in the corner, when
- * Cloudflare wants a click. Each token works once.
+ * A fresh Turnstile token. Most visitors see nothing; a dialog only opens when Cloudflare wants a
+ * click, and closing it calls the run off. Each token works once.
  */
 export async function solveBotCheck(signal: AbortSignal): Promise<string> {
   const turnstile = await loadTurnstile();
   signal.throwIfAborted();
+  const dialog = document.createElement("dialog");
+  dialog.className =
+    "m-auto rounded-[8px] border border-[#e5e7eb] bg-card p-5 text-foreground backdrop:bg-black/20";
+  const title = document.createElement("h2");
+  title.id = "bot-check-title";
+  title.className = "mb-3 text-sm font-medium tracking-[-0.02em]";
+  title.textContent = "Quick check before your first run";
+  dialog.setAttribute("aria-labelledby", title.id);
   const box = document.createElement("div");
-  box.className = "fixed right-4 bottom-4 z-50";
-  document.body.append(box);
+  dialog.append(title, box);
+  document.body.append(dialog);
   let widget: string | undefined;
   let timer: ReturnType<typeof setTimeout> | undefined;
   let abort: (() => void) | undefined;
@@ -64,12 +73,16 @@ export async function solveBotCheck(signal: AbortSignal): Promise<string> {
       abort = () => reject(new DOMException("Aborted", "AbortError"));
       signal.addEventListener("abort", abort, { once: true });
       timer = setTimeout(() => reject(new Error("The bot check took too long")), TIMEOUT_MS);
+      dialog.addEventListener("cancel", () => reject(new Error("The bot check was closed")));
       widget = turnstile.render(box, {
         sitekey: SITE_KEY!,
         action: "playground",
         appearance: "interaction-only",
         theme: "light",
         callback: resolve,
+        "before-interactive-callback": () => {
+          if (!dialog.open) dialog.showModal();
+        },
         "error-callback": () => {
           reject(new Error("The bot check failed"));
           return true;
@@ -80,6 +93,6 @@ export async function solveBotCheck(signal: AbortSignal): Promise<string> {
     clearTimeout(timer);
     if (abort) signal.removeEventListener("abort", abort);
     if (widget) turnstile.remove(widget);
-    box.remove();
+    dialog.remove();
   }
 }

@@ -149,9 +149,33 @@ const post = (body: unknown, signal: AbortSignal, session?: string): RequestInit
   signal,
 });
 
-let session: { value: string; expiresAt: number } | undefined;
+interface Session {
+  value: string;
+  expiresAt: number;
+}
 
-/** Proof of a passed bot check, kept for as long as the server accepts it. */
+const SESSION_KEY = "buncrawl:playground-session";
+let session: Session | undefined = loadSession();
+
+function loadSession(): Session | undefined {
+  try {
+    return (JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? "null") as Session) ?? undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function setSession(value: Session | undefined): void {
+  session = value;
+  try {
+    if (value) sessionStorage.setItem(SESSION_KEY, JSON.stringify(value));
+    else sessionStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Storage is blocked: the check comes back after a reload.
+  }
+}
+
+/** Proof of a passed bot check, kept in this tab for as long as the server accepts it. */
 async function openSession(signal: AbortSignal): Promise<string> {
   if (session && Date.now() < session.expiresAt) return session.value;
   let token: string;
@@ -169,8 +193,8 @@ async function openSession(signal: AbortSignal): Promise<string> {
     post({ token }, signal),
   );
   // A minute early, so it never runs out on the way to the server.
-  session = { value: opened.session, expiresAt: Date.now() + opened.expiresInMs - 60_000 };
-  return session.value;
+  setSession({ value: opened.session, expiresAt: Date.now() + opened.expiresInMs - 60_000 });
+  return opened.session;
 }
 
 /** Sends a request that does work, passing the bot check first where there is one. */
@@ -181,7 +205,7 @@ async function submit<T>(path: string, body: unknown, signal: AbortSignal): Prom
   } catch (error) {
     if (!(error instanceof ApiError) || error.code !== "BOT_CHECK_REQUIRED") throw error;
     // The visitor's address changed, which ends the session.
-    session = undefined;
+    setSession(undefined);
     return call<T>(path, post(body, signal, await openSession(signal)));
   }
 }
