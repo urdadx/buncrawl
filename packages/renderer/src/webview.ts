@@ -158,13 +158,14 @@ export class WebViewRenderer implements Renderer {
       const guard = session.guard!;
       await this.settle(view, request, guard, timings);
       const { html, screenshot, branding } = await this.capture(view, request, guard, timings);
+      const finalUrl = await currentUrl(view, request.url);
 
       timings.totalMs = performance.now() - startedAt;
       timings.blockedSubrequests = guard.blockedSubrequests();
       console.info(JSON.stringify({ event: "webview_render", timings }));
       return {
         sourceUrl: request.url,
-        finalUrl: view.url,
+        finalUrl,
         title: view.title,
         html,
         renderer: this.name,
@@ -335,6 +336,17 @@ export class WebViewRenderer implements Renderer {
       ...(branding ? { branding } : {}),
     };
   }
+}
+
+/**
+ * The page's own address. `view.url` only changes once a page has finished loading, so for one
+ * captured while still loading it names the blank page the view started from.
+ */
+async function currentUrl(view: WebViewLike, requested: string): Promise<string> {
+  const reported = await view.evaluate("location.href");
+  const isPage = (url: unknown): url is string =>
+    typeof url === "string" && /^https?:/.test(url) && URL.canParse(url);
+  return [reported, view.url].find(isPage) ?? requested;
 }
 
 /** Branding is best effort: a page whose styles cannot be read still renders, without a profile. */

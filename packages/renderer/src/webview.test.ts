@@ -88,6 +88,23 @@ describe("WebViewRenderer", () => {
     expect(view.closed).toBe(true);
   });
 
+  test("reports the page's address when it is captured before it finished loading", async () => {
+    const view = new FakeWebView();
+    const evaluate = view.evaluate.bind(view);
+    let address: unknown = "https://example.com/redirected";
+    view.navigate = async () => {
+      view.url = "about:blank";
+    };
+    view.evaluate = async (script) => (script === "location.href" ? address : evaluate(script));
+    const renderer = new WebViewRenderer({ stabilityTimeoutMs: 0, factory: () => view });
+    const render = () =>
+      renderer.render({ url: "https://example.com", deadline: new Deadline(1000) });
+
+    expect((await render()).finalUrl).toBe("https://example.com/redirected");
+    address = "about:blank";
+    expect((await render()).finalUrl).toBe("https://example.com");
+  });
+
   test("captures an optional base64 screenshot", async () => {
     const renderer = new WebViewRenderer({
       stabilityTimeoutMs: 0,
