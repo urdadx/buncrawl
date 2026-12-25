@@ -55,7 +55,7 @@ const skySet = `${sky1.src} 640w, ${sky2.src} 750w, ${sky3.src} 1200w`;
           Scrape, crawl and map any site into clean Markdown, HTML or JSON. Buncrawl connects your agents to the web.
         </p>
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <a href={PLAYGROUND_URL} class={cn(buttonVariants(), exaButton.base, exaButton.primary)}>Try in playground</a>
+          <a href={`${PLAYGROUND_URL}/`} class={cn(buttonVariants(), exaButton.base, exaButton.primary)}>Try in playground</a>
           <ConnectAgent client:idle />
         </div>
       </div>

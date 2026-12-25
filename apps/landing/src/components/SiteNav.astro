@@ -4,12 +4,12 @@ import githubMark from "@/assets/brands/github.svg?raw";
 import { buttonVariants } from "@buncrawl/ui/components/button";
 import { cn } from "@buncrawl/ui/lib/utils";
 import { exaButton } from "@/lib/exa";
+import { PLAYGROUND_URL } from "@/lib/playground";
 
 const links = [
-  { label: "Product", href: "#product" },
+  { label: "Playground", href: `${PLAYGROUND_URL}/` },
   { label: "Docs", href: "/docs" },
   { label: "Self-hosting", href: "/docs/self-hosting" },
-  { label: "GitHub", href: "https://github.com/urdadx/buncrawl" },
 ];
 ---
 
@@ -24,7 +24,7 @@ const links = [
         </span>
         <span class="font-display text-[26px] leading-none">buncrawl</span>
       </a>
-      <ul class="mx-auto hidden items-center gap-7 text-[15px] text-muted-foreground md:flex">
+      <ul class="mx-auto hidden items-center gap-7 text-[15px] whitespace-nowrap text-muted-foreground md:flex">
         {links.map((l) => (
           <li><a class="transition-colors hover:text-foreground" href={l.href}>{l.label}</a></li>
         ))}
