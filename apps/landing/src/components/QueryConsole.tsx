@@ -22,8 +22,8 @@ export function QueryConsole() {
   function submit() {
     const target = websiteUrl(url || EXAMPLE_URL);
     setError(target ? null : URL_ERROR);
-    if (!target || !PLAYGROUND_URL) return;
-    const link = new URL(`${PLAYGROUND_URL}/${mode}`);
+    if (!target) return;
+    const link = new URL(`${PLAYGROUND_URL}/${mode}`, window.location.href);
     link.searchParams.set("url", target);
     link.searchParams.set("options", JSON.stringify(options[mode]));
     link.searchParams.set("run", "true");
