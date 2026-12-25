@@ -37,6 +37,8 @@ export const plainEnvSchema = v.object({
     v.pipe(v.string(), v.toNumber(), v.integer(), v.minValue(1)),
   ),
   BUNCRAWL_PLAYGROUND_BLOCKED_HOSTS: v.optional(text),
+  BUNCRAWL_PLAYGROUND_TURNSTILE_SECRET: v.optional(v.pipe(v.string(), v.minLength(16))),
+  BUNCRAWL_PLAYGROUND_TURNSTILE_HOSTNAMES: v.optional(text),
   BUN_CHROME_PATH: v.optional(text),
   BUNCRAWL_LIGHTPANDA_PATH: v.optional(text),
   BUNCRAWL_CHROME_NO_SANDBOX: v.optional(boolean),

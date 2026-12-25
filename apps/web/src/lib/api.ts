@@ -1,6 +1,7 @@
 import type { PlaygroundKind, PlaygroundOptions } from "@buncrawl/ui/lib/playground";
 
 import { ENV } from "@/env";
+import { botCheckOn, solveBotCheck } from "@/lib/bot-check";
 
 const API = ENV.VITE_SERVER_URL.replace(/\/$/, "");
 
@@ -138,15 +139,55 @@ async function call<T>(path: string, init: RequestInit): Promise<T> {
   );
 }
 
-const post = (body: unknown, signal: AbortSignal): RequestInit => ({
+const post = (body: unknown, signal: AbortSignal, session?: string): RequestInit => ({
   method: "POST",
-  headers: { "content-type": "application/json" },
+  headers: {
+    "content-type": "application/json",
+    ...(session && { "x-playground-session": session }),
+  },
   body: JSON.stringify(body),
   signal,
 });
 
+let session: { value: string; expiresAt: number } | undefined;
+
+/** Proof of a passed bot check, kept for as long as the server accepts it. */
+async function openSession(signal: AbortSignal): Promise<string> {
+  if (session && Date.now() < session.expiresAt) return session.value;
+  let token: string;
+  try {
+    token = await solveBotCheck(signal);
+  } catch (error) {
+    if (signal.aborted) throw error;
+    throw new ApiError(
+      "BOT_CHECK_FAILED",
+      "Couldn't confirm you're human. Turn off any ad blocker for this page and try again",
+    );
+  }
+  const opened = await call<{ session: string; expiresInMs: number }>(
+    "/session",
+    post({ token }, signal),
+  );
+  // A minute early, so it never runs out on the way to the server.
+  session = { value: opened.session, expiresAt: Date.now() + opened.expiresInMs - 60_000 };
+  return session.value;
+}
+
+/** Sends a request that does work, passing the bot check first where there is one. */
+async function submit<T>(path: string, body: unknown, signal: AbortSignal): Promise<T> {
+  if (!botCheckOn) return call<T>(path, post(body, signal));
+  try {
+    return await call<T>(path, post(body, signal, await openSession(signal)));
+  } catch (error) {
+    if (!(error instanceof ApiError) || error.code !== "BOT_CHECK_REQUIRED") throw error;
+    // The visitor's address changed, which ends the session.
+    session = undefined;
+    return call<T>(path, post(body, signal, await openSession(signal)));
+  }
+}
+
 export const scrapePage = (body: unknown, signal: AbortSignal) =>
-  call<ScrapeResult>("/scrape", post(body, signal));
+  submit<ScrapeResult>("/scrape", body, signal);
 
 export interface Usage {
   /** Requests left today; `browser` is for screenshots and branding. */
@@ -157,7 +198,7 @@ export interface Usage {
 export const getUsage = () => call<Usage>("/usage", {});
 
 export const startJob = (kind: JobKind, body: unknown, signal: AbortSignal) =>
-  call<{ jobId: string }>(`/${kind}`, post(body, signal));
+  submit<{ jobId: string }>(`/${kind}`, body, signal);
 
 export const cancelJob = (kind: JobKind, jobId: string) =>
   call<unknown>(`/${kind}/${jobId}`, { method: "DELETE" });

@@ -17,6 +17,10 @@ export function playgroundRoutes(db: Database, config: PlaygroundConfig) {
   const open = { public: true };
   return {
     "/playground/usage": endpoint((request, address) => playground.usage(request, address), open),
+    "/playground/session": endpoint(
+      (request, address) => playground.session(request, address),
+      open,
+    ),
     "/playground/scrape": endpoint(
       (request, address) => playground.submit("scrape", request, address),
       open,

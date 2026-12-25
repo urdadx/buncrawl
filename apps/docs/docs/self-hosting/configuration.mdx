@@ -46,6 +46,8 @@ visitor how many requests they have left today.
 | `BUNCRAWL_PLAYGROUND_IP_HEADER` | unset | Header your proxy sets to the visitor's IP address, such as `x-forwarded-for`. Without it, everyone behind a proxy shares one visitor's limits. Only name a header your proxy sets itself; otherwise visitors can fake it. |
 | `BUNCRAWL_PLAYGROUND_DAILY_BUDGET` | `2000` | Work allowed per UTC day across all visitors: a scrape is 1, a map or crawl is 5. |
 | `BUNCRAWL_PLAYGROUND_BLOCKED_HOSTS` | unset | Hosts (with their subdomains) and IP addresses the playground refuses, separated by commas. List your own domains and the server's public IP. |
+| `BUNCRAWL_PLAYGROUND_TURNSTILE_SECRET` | unset (off) | [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) secret key. With it, visitors pass a bot check before the playground runs anything. Build the dashboard with the matching `VITE_TURNSTILE_SITE_KEY`. |
+| `BUNCRAWL_PLAYGROUND_TURNSTILE_HOSTNAMES` | unset | Hosts the dashboard is served from, separated by commas. Required with the secret. |
 
 ## Webhooks
 

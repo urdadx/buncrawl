@@ -9,6 +9,8 @@ RUN --mount=type=cache,target=/pnpm-store pnpm install --frozen-lockfile --store
 
 ARG VITE_SERVER_URL
 ENV VITE_SERVER_URL=${VITE_SERVER_URL}
+ARG VITE_TURNSTILE_SITE_KEY
+ENV VITE_TURNSTILE_SITE_KEY=${VITE_TURNSTILE_SITE_KEY}
 ENV NODE_ENV=production
 RUN cd apps/web && pnpm run build
 

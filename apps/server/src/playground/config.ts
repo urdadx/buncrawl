@@ -50,6 +50,8 @@ export interface PlaygroundConfig {
   dailyBudget: number;
   blockedHosts: readonly string[];
   blockedIps: readonly string[];
+  /** The bot check visitors pass before anything runs; off when unset. */
+  turnstile?: { secret: string; hostnames: readonly string[] };
 }
 
 type PlaygroundEnv = Pick<
@@ -60,6 +62,8 @@ type PlaygroundEnv = Pick<
   | "BUNCRAWL_PLAYGROUND_IP_HEADER"
   | "BUNCRAWL_PLAYGROUND_DAILY_BUDGET"
   | "BUNCRAWL_PLAYGROUND_BLOCKED_HOSTS"
+  | "BUNCRAWL_PLAYGROUND_TURNSTILE_SECRET"
+  | "BUNCRAWL_PLAYGROUND_TURNSTILE_HOSTNAMES"
 >;
 
 /** The playground's settings, or undefined when it is off. */
@@ -69,14 +73,25 @@ export function playgroundConfig(env: PlaygroundEnv): PlaygroundConfig | undefin
   if (env.NODE_ENV === "production" && !env.BUNCRAWL_API_KEY)
     throw new Error("BUNCRAWL_PLAYGROUND needs BUNCRAWL_API_KEY: without it /v1 has no limits");
 
-  const blocked = (env.BUNCRAWL_PLAYGROUND_BLOCKED_HOSTS ?? "")
-    .split(",")
-    .map((host) => host.trim().toLowerCase())
-    .filter(Boolean);
+  const blocked = hostList(env.BUNCRAWL_PLAYGROUND_BLOCKED_HOSTS);
+  const secret = env.BUNCRAWL_PLAYGROUND_TURNSTILE_SECRET;
+  const hostnames = hostList(env.BUNCRAWL_PLAYGROUND_TURNSTILE_HOSTNAMES);
+  if (secret && hostnames.length === 0)
+    throw new Error(
+      "BUNCRAWL_PLAYGROUND_TURNSTILE_SECRET needs BUNCRAWL_PLAYGROUND_TURNSTILE_HOSTNAMES",
+    );
   return {
     ipHeader: env.BUNCRAWL_PLAYGROUND_IP_HEADER,
     dailyBudget: env.BUNCRAWL_PLAYGROUND_DAILY_BUDGET ?? PLAYGROUND_LIMITS.dailyBudget,
     blockedHosts: blocked.filter((host) => isIP(host) === 0),
     blockedIps: blocked.filter((host) => isIP(host) !== 0),
+    ...(secret && { turnstile: { secret, hostnames } }),
   };
+}
+
+function hostList(value: string | undefined): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean);
 }

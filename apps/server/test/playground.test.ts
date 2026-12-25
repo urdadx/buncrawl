@@ -5,6 +5,7 @@ import { DiscoveryWorker } from "@buncrawl/jobs";
 import { scrape as scrapePage } from "@buncrawl/scrape";
 
 import { endpoint } from "../src/http";
+import { createBotCheck } from "../src/playground/bot-check";
 import {
   PLAYGROUND_LIMITS,
   playgroundConfig,
@@ -306,6 +307,107 @@ describe("queue", () => {
   });
 });
 
+describe("bot check", () => {
+  const turnstile = { secret: "turnstile-secret-key", hostnames: ["play.example"] };
+  const passed = { success: true, action: "playground", hostname: "play.example" };
+  const open = async (
+    playground: Awaited<ReturnType<typeof setup>>["playground"],
+    token: unknown = "token",
+    address = "203.0.114.1",
+  ) => {
+    const response = await playground.session(
+      new Request("http://localhost/playground/session", {
+        method: "POST",
+        body: JSON.stringify({ token }),
+      }),
+      address,
+    );
+    return { status: response.status, body: (await response.json()) as Record<string, any> };
+  };
+  const scrapeWith = async (
+    playground: Awaited<ReturnType<typeof setup>>["playground"],
+    session?: string,
+    address = "203.0.114.1",
+  ) => {
+    const response = await playground.submit(
+      "scrape",
+      new Request("http://localhost/playground/scrape", {
+        method: "POST",
+        headers: session ? { "x-playground-session": session } : {},
+        body: JSON.stringify({ url: site(1) }),
+      }),
+      address,
+    );
+    return response.status;
+  };
+
+  test("work needs a session, which only its own visitor can use", async () => {
+    const { playground, scraped } = await setup({
+      config: { turnstile },
+      verifyToken: async () => passed,
+    });
+    expect(await scrapeWith(playground)).toBe(403);
+    const { status, body } = await open(playground);
+    expect(status).toBe(200);
+    expect(await scrapeWith(playground, body.session, "203.0.114.2")).toBe(403);
+    const [expiry, signature] = body.session.split(".");
+    expect(await scrapeWith(playground, `${Number(expiry) + 1}.${signature}`)).toBe(403);
+    expect(scraped).toHaveLength(0);
+    expect(await scrapeWith(playground, body.session)).toBe(200);
+  });
+
+  test("refuses failed, foreign and missing checks, and fails closed", async () => {
+    const results = [
+      { ...passed, success: false },
+      { ...passed, action: "login" },
+      { ...passed, hostname: "evil.example" },
+      { success: true },
+    ];
+    for (const result of results) {
+      const { playground } = await setup({
+        config: { turnstile },
+        verifyToken: async () => result,
+      });
+      expect((await open(playground)).status).toBe(403);
+    }
+    let asked = 0;
+    const { playground } = await setup({
+      config: { turnstile },
+      verifyToken: async () => {
+        asked++;
+        throw new Error("Cloudflare is down");
+      },
+    });
+    for (const token of [undefined, null, 5, "", "x".repeat(2049)])
+      expect((await open(playground, token)).status).toBe(403);
+    expect(asked).toBe(1);
+    expect((await open(playground)).status).toBe(403);
+  });
+
+  test("sessions expire after an hour", async () => {
+    const check = createBotCheck(turnstile, async () => passed);
+    const opened = await check.open("token", "visitor", 0);
+    const request = new Request("http://localhost", {
+      headers: { "x-playground-session": opened!.session },
+    });
+    expect(check.isValid(request, "visitor", 3_599_999)).toBe(true);
+    expect(check.isValid(request, "visitor", 3_600_000)).toBe(false);
+  });
+
+  test("the secret needs hostnames", () => {
+    const env = {
+      NODE_ENV: "test",
+      BUNCRAWL_PLAYGROUND: true,
+      BUNCRAWL_PLAYGROUND_TURNSTILE_SECRET: turnstile.secret,
+    } as const;
+    expect(() => playgroundConfig(env)).toThrow("TURNSTILE_HOSTNAMES");
+    expect(
+      playgroundConfig({ ...env, BUNCRAWL_PLAYGROUND_TURNSTILE_HOSTNAMES: "Play.example" })
+        ?.turnstile,
+    ).toEqual(turnstile);
+  });
+});
+
 describe("jobs", () => {
   test("only playground jobs can be read or cancelled", async () => {
     const { db, playground, post } = await setup();
@@ -431,7 +533,7 @@ describe("configuration", () => {
       );
     expect(paths()).toEqual([]);
     expect(paths(playgroundConfig({ NODE_ENV: "test", BUNCRAWL_PLAYGROUND: true }))).toHaveLength(
-      6,
+      7,
     );
   });
 

@@ -20,6 +20,7 @@ import {
   type PlaygroundKind,
   type PlaygroundRequest,
 } from "./requests";
+import { createBotCheck, type VerifyToken } from "./bot-check";
 import { Slots, type SlotOptions } from "./slots";
 import { visitorKey } from "./visitor";
 
@@ -35,6 +36,7 @@ export interface PlaygroundDependencies {
   notify?: (jobId: string) => Promise<void>;
   resolver?: DnsResolver;
   slots?: { scrape: SlotOptions; job: SlotOptions };
+  verifyToken?: VerifyToken;
 }
 
 /**
@@ -58,6 +60,7 @@ export function createPlaygroundHandlers(dependencies: PlaygroundDependencies) {
     limit: config.dailyBudget,
     windowMs: PLAYGROUND_LIMITS.budgetWindowMs,
   };
+  const botCheck = config.turnstile && createBotCheck(config.turnstile, dependencies.verifyToken);
   const scrapeSlots = new Slots(dependencies.slots?.scrape ?? PLAYGROUND_LIMITS.scrapeSlots);
   const jobSlots = new Slots(dependencies.slots?.job ?? PLAYGROUND_LIMITS.jobSlots, () =>
     countActivePlaygroundJobs(db),
@@ -72,6 +75,8 @@ export function createPlaygroundHandlers(dependencies: PlaygroundDependencies) {
       { key: `submit:${visitor}`, ...PLAYGROUND_LIMITS.submissions },
     ]);
     if (!flood.allowed) return limited(flood.key, flood.retryAfterMs);
+    if (botCheck && !botCheck.isValid(request, visitor))
+      return failure(403, "BOT_CHECK_REQUIRED", "Confirm you're human first");
 
     const json = await readSmallJson(request, PLAYGROUND_LIMITS.bodyBytes);
     if (!json.ok)
@@ -181,6 +186,23 @@ export function createPlaygroundHandlers(dependencies: PlaygroundDependencies) {
     return discovery[kind](request, id);
   }
 
+  /** Trades a solved Turnstile check for a session, which `submit` then asks for. */
+  async function session(request: Request, visitor: string): Promise<Response> {
+    if (request.method !== "POST")
+      return failure(405, "METHOD_NOT_ALLOWED", "Method not allowed", { Allow: "POST, OPTIONS" });
+    if (!botCheck) return failure(404, "BOT_CHECK_OFF", "This playground has no bot check");
+    const flood = takePlaygroundUsage(db, [
+      { key: `submit:${visitor}`, ...PLAYGROUND_LIMITS.submissions },
+    ]);
+    if (!flood.allowed) return limited(flood.key, flood.retryAfterMs);
+    const json = await readSmallJson(request, PLAYGROUND_LIMITS.bodyBytes);
+    const token = json.ok ? (json.body as { token?: unknown } | null)?.token : undefined;
+    const opened = await botCheck.open(token, visitor);
+    return opened
+      ? Response.json(opened, { headers: { "Cache-Control": "no-store" } })
+      : failure(403, "BOT_CHECK_FAILED", "The bot check failed; try again");
+  }
+
   /** How many more requests the visitor can make today, by endpoint. */
   function usage(request: Request, visitor: string): Response {
     if (request.method !== "GET")
@@ -222,6 +244,7 @@ export function createPlaygroundHandlers(dependencies: PlaygroundDependencies) {
   return {
     submit: (kind: PlaygroundKind, request: Request, address?: string) =>
       submit(kind, request, visitorOf(request, address)),
+    session: (request: Request, address?: string) => session(request, visitorOf(request, address)),
     usage: (request: Request, address?: string) => usage(request, visitorOf(request, address)),
     job: (kind: "map" | "crawl", request: Request, id: string, address?: string) =>
       job(kind, request, id, visitorOf(request, address)),
