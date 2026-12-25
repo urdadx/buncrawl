@@ -195,6 +195,28 @@ export async function migrateDb(db: Database): Promise<void> {
       WHERE job_id = OLD.job_id AND origin = OLD.origin;
     END
   `);
+  await db.run(sql`
+    CREATE TABLE IF NOT EXISTS playground_usage (
+      key TEXT NOT NULL,
+      window_start INTEGER NOT NULL,
+      used INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL,
+      PRIMARY KEY (key, window_start)
+    )
+  `);
+  await db.run(
+    sql`CREATE INDEX IF NOT EXISTS playground_usage_expires_at_idx ON playground_usage (expires_at)`,
+  );
+  await db.run(sql`
+    CREATE TABLE IF NOT EXISTS playground_jobs (
+      job_id TEXT PRIMARY KEY NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+      visitor TEXT NOT NULL,
+      created_at INTEGER NOT NULL
+    )
+  `);
+  await db.run(
+    sql`CREATE INDEX IF NOT EXISTS playground_jobs_created_at_idx ON playground_jobs (created_at)`,
+  );
   // Redirect targets are now deduplicated in enqueueCrawlUrl/finishCrawlUrl; the old trigger
   // inserted document-less "completed" rows that bypassed the maxPages budget.
   await db.run(sql`DROP TRIGGER IF EXISTS crawl_redirect_dedup`);

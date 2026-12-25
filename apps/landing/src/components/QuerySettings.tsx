@@ -4,31 +4,16 @@ import { cn } from "@buncrawl/ui/lib/utils";
 import { Popover } from "@base-ui/react/popover";
 import { Switch } from "@base-ui/react/switch";
 import { Settings } from "@buncrawl/ui/components/icons";
+import {
+  defaultPlaygroundOptions as defaultOptions,
+  playgroundCaps,
+  playgroundFormats as scrapeFormats,
+  type QueryMode,
+  type PlaygroundOptions as QueryOptions,
+} from "@buncrawl/ui/lib/playground";
 import { type ReactNode, useId } from "react";
 
-// The gear beside Run: a popover with the options of the selected mode.
-// Every field and default is the API's own (docs: api/scrape, api/crawl, api/map).
-
-export const scrapeFormats = [
-  { id: "markdown", label: "Markdown" },
-  { id: "html", label: "HTML" },
-  { id: "links", label: "Links" },
-  { id: "screenshots", label: "Screenshot" },
-] as const;
-type Format = (typeof scrapeFormats)[number]["id"];
-
-export type QueryOptions = {
-  scrape: { formats: Format[]; renderJs: "auto" | "on" | "off"; onlyMainContent: boolean };
-  crawl: { maxPages: number; maxDepth: number; pathPrefix: boolean; includeSubdomains: boolean };
-  map: { maxUrls: number; maxDepth: number; pathPrefix: boolean; includeSubdomains: boolean };
-};
-export type QueryMode = keyof QueryOptions;
-
-export const defaultOptions: QueryOptions = {
-  scrape: { formats: ["markdown"], renderJs: "auto", onlyMainContent: true },
-  crawl: { maxPages: 100, maxDepth: 10, pathPrefix: true, includeSubdomains: false },
-  map: { maxUrls: 100, maxDepth: 10, pathPrefix: false, includeSubdomains: false },
-};
+// The gear beside Run: a popover with the options of the selected mode, capped as the playground is.
 
 const titles: Record<QueryMode, string> = {
   scrape: "Scrape settings",
@@ -36,11 +21,24 @@ const titles: Record<QueryMode, string> = {
   map: "Map settings",
 };
 
-function Row({ label, hint, children, htmlFor }: { label: string; hint?: string; children: ReactNode; htmlFor?: string }) {
+function Row({
+  label,
+  hint,
+  children,
+  htmlFor,
+}: {
+  label: string;
+  hint?: string;
+  children: ReactNode;
+  htmlFor?: string;
+}) {
   return (
     <div className="flex items-center justify-between gap-4 border-t border-border px-4 py-3">
       <div className="min-w-0">
-        <label htmlFor={htmlFor} className="block text-[13px] leading-4 font-medium text-foreground">
+        <label
+          htmlFor={htmlFor}
+          className="block text-[13px] leading-4 font-medium text-foreground"
+        >
           {label}
         </label>
         {hint && <p className="mt-1 text-xs leading-4 text-muted-foreground">{hint}</p>}
@@ -50,7 +48,15 @@ function Row({ label, hint, children, htmlFor }: { label: string; hint?: string;
   );
 }
 
-function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+function Toggle({
+  checked,
+  onChange,
+  label,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  label: string;
+}) {
   return (
     <Switch.Root
       checked={checked}
@@ -104,7 +110,11 @@ function Choice<T extends string>({
   label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex shrink-0 rounded-[6px] bg-muted p-0.5">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="inline-flex shrink-0 rounded-[6px] bg-muted p-0.5"
+    >
       {options.map((o) => (
         <button
           key={o.id}
@@ -149,7 +159,11 @@ export function QuerySettings({
           <p id={`${id}-formats`} className="text-[13px] leading-4 font-medium text-foreground">
             Formats
           </p>
-          <div role="group" aria-labelledby={`${id}-formats`} className="mt-2.5 flex flex-wrap gap-1.5">
+          <div
+            role="group"
+            aria-labelledby={`${id}-formats`}
+            className="mt-2.5 flex flex-wrap gap-1.5"
+          >
             {scrapeFormats.map((f) => {
               const on = o.formats.includes(f.id);
               // at least one format: the last one on can't be turned off
@@ -209,15 +223,24 @@ export function QuerySettings({
           <NumberInput
             id={`${id}-limit`}
             value={limit}
-            max={100_000}
+            max={mode === "crawl" ? playgroundCaps.crawl.maxPages : playgroundCaps.map.maxUrls}
             onChange={(v) => set(mode, { [limitKey]: v } as Partial<QueryOptions[typeof mode]>)}
           />
         </Row>
         <Row label="Max depth" hint="Path segments below the start URL." htmlFor={`${id}-depth`}>
-          <NumberInput id={`${id}-depth`} value={o.maxDepth} max={100} onChange={(maxDepth) => set(mode, { maxDepth })} />
+          <NumberInput
+            id={`${id}-depth`}
+            value={o.maxDepth}
+            max={playgroundCaps[mode].maxDepth}
+            onChange={(maxDepth) => set(mode, { maxDepth })}
+          />
         </Row>
         <Row label="Stay under start path">
-          <Toggle label="Stay under start path" checked={o.pathPrefix} onChange={(pathPrefix) => set(mode, { pathPrefix })} />
+          <Toggle
+            label="Stay under start path"
+            checked={o.pathPrefix}
+            onChange={(pathPrefix) => set(mode, { pathPrefix })}
+          />
         </Row>
         <Row label="Include subdomains">
           <Toggle
@@ -245,13 +268,20 @@ export function QuerySettings({
       >
         <Settings />
         {/* a green dot when this mode's settings differ from the defaults */}
-        {changed && <span aria-hidden="true" className="absolute top-1 right-1 size-1.5 rounded-full bg-primary" />}
+        {changed && (
+          <span
+            aria-hidden="true"
+            className="absolute top-1 right-1 size-1.5 rounded-full bg-primary"
+          />
+        )}
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="bottom" align="end" sideOffset={8} className="z-50">
           <Popover.Popup className="w-[300px] origin-[var(--transform-origin)] rounded-[8px] border border-[#e5e7eb] bg-white text-left shadow-[0_1px_2px_rgb(0_0_0/0.06),0_12px_32px_rgb(0_0_0/0.10)] transition-[transform,opacity] duration-150 outline-none data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 motion-reduce:transition-none">
             <div className="flex items-center justify-between px-4 py-3">
-              <Popover.Title className="text-sm leading-5 font-semibold text-foreground">{titles[mode]}</Popover.Title>
+              <Popover.Title className="text-sm leading-5 font-semibold text-foreground">
+                {titles[mode]}
+              </Popover.Title>
               <button
                 type="button"
                 disabled={!changed}

@@ -9,7 +9,9 @@ import { relations } from "./relations";
 export function createDb(env: DatabaseConfig = {}) {
   const url = env.DATABASE_URL ?? "file:/data/buncrawl.db";
   if (url !== ":memory:" && !url.startsWith("file:")) {
-    throw new Error("DATABASE_URL must be a SQLite file: URL (file:/path/to/buncrawl.db) or :memory:");
+    throw new Error(
+      "DATABASE_URL must be a SQLite file: URL (file:/path/to/buncrawl.db) or :memory:",
+    );
   }
   const path = sqlitePath(url);
   if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
@@ -34,5 +36,6 @@ export * from "./config";
 export * from "./crawl";
 export * from "./jobs";
 export * from "./migrate";
+export * from "./playground";
 export * from "./schema";
 export * from "./scrape-cache";

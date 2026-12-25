@@ -1,2 +1,105 @@
 @import "@buncrawl/ui/globals.css";
+@import "@buncrawl/ui/brand.css";
+@import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/azeret-mono";
+@import "@fontsource-variable/geist-mono";
+
+body {
+  letter-spacing: -0.011em; /* as on the landing page */
+}
+
+/* a scraped page's Markdown in the output panel */
+@layer components {
+  .page-prose {
+    font-size: 14px;
+    line-height: 22px;
+    overflow-wrap: anywhere;
+
+    > * + * {
+      margin-top: 12px;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin-top: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: 20px;
+      line-height: 26px;
+    }
+    h2 {
+      font-size: 17px;
+      line-height: 24px;
+    }
+    > :first-child {
+      margin-top: 0;
+    }
+    a {
+      color: var(--green-ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    ul,
+    ol {
+      padding-left: 20px;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li + li {
+      margin-top: 4px;
+    }
+    img {
+      display: inline-block;
+      max-width: 100%;
+      height: auto;
+    }
+    code {
+      border-radius: 4px;
+      background: var(--muted);
+      padding: 1px 4px;
+      font-family: var(--font-code);
+      font-size: 13px;
+    }
+    pre {
+      overflow-x: auto;
+      border-radius: 6px;
+      background: var(--muted);
+      padding: 12px;
+    }
+    pre code {
+      padding: 0;
+      background: none;
+    }
+    blockquote {
+      border-left: 2px solid var(--border);
+      padding-left: 12px;
+      color: var(--muted-foreground);
+    }
+    table {
+      display: block;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      min-width: 80px;
+      text-align: left;
+      vertical-align: top;
+    }
+    hr {
+      border-color: var(--border);
+    }
+  }
+}

@@ -88,7 +88,7 @@ export function crawlJobLimits(request: DiscoverySubmission): CrawlLimits {
 
 export interface DiscoveryWorkerOptions {
   db: Database;
-  persistDocument?: (document: ScrapeDocument) => Promise<ScrapeDocument>;
+  persistDocument?: (document: ScrapeDocument, jobId: string) => Promise<ScrapeDocument>;
   scrapeItem?: (
     request: ScrapeRequest,
     signal: AbortSignal,
@@ -97,6 +97,8 @@ export interface DiscoveryWorkerOptions {
   fetchImpl?: FetchPageOptions["fetchImpl"];
   resolver?: FetchPageOptions["resolver"];
   dispatch?: Pick<RedisJobDispatch, "listen" | "close">;
+  /** How many map and crawl jobs run at the same time; defaults to 1. */
+  jobConcurrency?: number;
   pageConcurrency?: number;
   leaseMs?: number;
   pollMs?: number;
@@ -107,12 +109,13 @@ export class DiscoveryWorker {
   private readonly options: DiscoveryWorkerOptions;
   private readonly dispatch: NonNullable<DiscoveryWorkerOptions["dispatch"]>;
   private readonly workerId: string;
+  private readonly jobConcurrency: number;
   private readonly pageConcurrency: number;
   private readonly leaseMs: number;
   private readonly pollMs: number;
   private readonly active = new Set<AbortController>();
   private readonly wakeups = new Set<() => void>();
-  private loopPromise?: Promise<void>;
+  private loops: Promise<void>[] = [];
   private recoveryTimer?: ReturnType<typeof setInterval>;
   private stopped = true;
 
@@ -120,11 +123,14 @@ export class DiscoveryWorker {
     this.options = options;
     this.dispatch = options.dispatch ?? new RedisJobDispatch();
     this.workerId = options.workerId ?? crypto.randomUUID();
+    this.jobConcurrency = options.jobConcurrency ?? 1;
     this.pageConcurrency = options.pageConcurrency ?? 2;
     this.leaseMs = options.leaseMs ?? 30_000;
     this.pollMs = options.pollMs ?? 250;
     if (
-      ![this.pageConcurrency, this.leaseMs, this.pollMs].every((n) => Number.isInteger(n) && n > 0)
+      ![this.jobConcurrency, this.pageConcurrency, this.leaseMs, this.pollMs].every(
+        (n) => Number.isInteger(n) && n > 0,
+      )
     )
       throw new TypeError("Worker limits must be positive integers");
   }
@@ -145,7 +151,7 @@ export class DiscoveryWorker {
       Math.max(1000, this.leaseMs),
     );
     void this.dispatch.listen(() => this.wake()).catch(() => undefined);
-    this.loopPromise = this.loop();
+    this.loops = Array.from({ length: this.jobConcurrency }, () => this.loop());
   }
 
   async stop(): Promise<void> {
@@ -153,7 +159,7 @@ export class DiscoveryWorker {
     if (this.recoveryTimer) clearInterval(this.recoveryTimer);
     for (const controller of this.active) controller.abort();
     this.wake();
-    await this.loopPromise;
+    await Promise.all(this.loops);
     this.dispatch.close();
   }
 
@@ -484,7 +490,7 @@ export class DiscoveryWorker {
         if (!withinCrawlScope(response.data.metadata.finalURL, scope))
           throw new Error("Rendered page left crawl scope");
         const document = this.options.persistDocument
-          ? await this.options.persistDocument(response.data)
+          ? await this.options.persistDocument(response.data, jobId)
           : response.data;
         await queueDiscoveredLinks(this.options.db, jobId, page.links, page.finalUrl, {
           scope,

@@ -31,6 +31,12 @@ export const plainEnvSchema = v.object({
   BUNCRAWL_PROXY_URL: v.optional(url),
   BUNCRAWL_API_KEY: v.optional(v.pipe(v.string(), v.minLength(16))),
   BUNCRAWL_WEBHOOK_SECRET: v.optional(v.pipe(v.string(), v.minLength(16))),
+  BUNCRAWL_PLAYGROUND: v.optional(boolean),
+  BUNCRAWL_PLAYGROUND_IP_HEADER: v.optional(text),
+  BUNCRAWL_PLAYGROUND_DAILY_BUDGET: v.optional(
+    v.pipe(v.string(), v.toNumber(), v.integer(), v.minValue(1)),
+  ),
+  BUNCRAWL_PLAYGROUND_BLOCKED_HOSTS: v.optional(text),
   BUN_CHROME_PATH: v.optional(text),
   BUNCRAWL_LIGHTPANDA_PATH: v.optional(text),
   BUNCRAWL_CHROME_NO_SANDBOX: v.optional(boolean),

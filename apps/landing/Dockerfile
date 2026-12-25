@@ -7,6 +7,9 @@ WORKDIR /app
 COPY . .
 RUN --mount=type=cache,target=/pnpm-store pnpm install --frozen-lockfile --store-dir /pnpm-store
 
+# where the hero's Run button opens the playground (apps/web)
+ARG PUBLIC_PLAYGROUND_URL
+ENV PUBLIC_PLAYGROUND_URL=${PUBLIC_PLAYGROUND_URL}
 ENV NODE_ENV=production
 RUN cd apps/landing && pnpm run build
 RUN cd apps/docs && pnpm run build

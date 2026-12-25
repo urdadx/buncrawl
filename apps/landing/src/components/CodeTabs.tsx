@@ -11,6 +11,7 @@ import {
   Copy,
   ServerSquare,
 } from "@buncrawl/ui/components/icons";
+import { copyText, highlight } from "@buncrawl/ui/lib/code";
 import { cn } from "@buncrawl/ui/lib/utils";
 import { exaButton } from "@/lib/exa";
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
@@ -228,45 +229,6 @@ const rows = [
   },
 ] as const;
 
-// a light theme like autosend's: rose keywords, green strings, indigo calls, stone comments
-const TOKEN =
-  /(^[ \t]*(?:#|\/\/).*$)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b(import|from|const|await|new|return|def|if|err|nil|defer|package|func|use|let|var|using|echo)\b|\b([A-Za-z_]\w*)(?=\()/gm;
-const TOKEN_CLASS = ["text-[#a8a29e]", "text-[#15803d]", "text-[#f43f5e]", "text-[#6366f1]"];
-
-function highlight(code: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  let last = 0;
-  for (const m of code.matchAll(TOKEN)) {
-    const i = m.index ?? 0;
-    if (i > last) out.push(code.slice(last, i));
-    const kind = [1, 2, 3, 4].findIndex((g) => m[g] !== undefined);
-    out.push(
-      <span key={i} className={TOKEN_CLASS[kind]}>
-        {m[0]}
-      </span>,
-    );
-    last = i + m[0].length;
-  }
-  if (last < code.length) out.push(code.slice(last));
-  return out;
-}
-
-async function copyText(text: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const field = document.createElement("textarea");
-    field.value = text;
-    field.readOnly = true;
-    // 16px and pinned to the top, so iOS Safari neither zooms in on it nor scrolls to it
-    field.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
-    document.body.append(field);
-    field.select();
-    document.execCommand("copy");
-    field.remove();
-  }
-}
-
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -297,8 +259,15 @@ function CopyButton({ text }: { text: string }) {
 
 function Code({ code, className }: { code: string; className?: string }) {
   return (
-    <pre className={cn("overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}>
-      <code className="font-code text-[13px] leading-5 tracking-normal text-foreground">{highlight(code)}</code>
+    <pre
+      className={cn(
+        "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        className,
+      )}
+    >
+      <code className="font-code text-[13px] leading-5 tracking-normal text-foreground">
+        {highlight(code)}
+      </code>
     </pre>
   );
 }
@@ -318,7 +287,16 @@ function Window({ className, children }: { className?: string; children: ReactNo
 }
 
 function Logo({ src }: { src: string }) {
-  return <img src={src} alt="" width={16} height={16} loading="lazy" className="size-4 shrink-0 object-contain" />;
+  return (
+    <img
+      src={src}
+      alt=""
+      width={16}
+      height={16}
+      loading="lazy"
+      className="size-4 shrink-0 object-contain"
+    />
+  );
 }
 
 // autosend's first window: full height, a language list down the side
@@ -416,9 +394,13 @@ const eventGroups = [
 ];
 
 function WebhookWindow() {
-  const [on, setOn] = useState<Record<string, boolean>>({ state_changed: true, page_completed: true });
+  const [on, setOn] = useState<Record<string, boolean>>({
+    state_changed: true,
+    page_completed: true,
+  });
   const [started, setStarted] = useState(false);
-  const field = "h-8 rounded-[6px] bg-card px-2.5 font-mono text-xs tracking-normal text-foreground";
+  const field =
+    "h-8 rounded-[6px] bg-card px-2.5 font-mono text-xs tracking-normal text-foreground";
   return (
     <div className="absolute inset-0 flex items-center justify-center p-3 md:p-6">
       <div className="w-full max-w-[560px] overflow-hidden rounded-[10px] bg-card shadow-xl">
@@ -433,14 +415,26 @@ function WebhookWindow() {
             <span className="text-xs font-medium text-foreground">
               Endpoint URL <span className="text-[#f43f5e]">*</span>
             </span>
-            <Input readOnly tabIndex={-1} className={field} value="https://hooks.example.net/buncrawl" />
-            <span className="text-[11px] text-muted-foreground">Where buncrawl should POST each event.</span>
+            <Input
+              readOnly
+              tabIndex={-1}
+              className={field}
+              value="https://hooks.example.net/buncrawl"
+            />
+            <span className="text-[11px] text-muted-foreground">
+              Where buncrawl should POST each event.
+            </span>
           </label>
           <label className="flex flex-col gap-1.5">
             <span className="text-xs font-medium text-foreground">
               Signing secret <span className="text-[#f43f5e]">*</span>
             </span>
-            <Input readOnly tabIndex={-1} className={field} value="a-random-secret-of-16-plus-characters" />
+            <Input
+              readOnly
+              tabIndex={-1}
+              className={field}
+              value="a-random-secret-of-16-plus-characters"
+            />
           </label>
           <div>
             <p className="text-xs font-medium text-foreground">
@@ -453,7 +447,10 @@ function WebhookWindow() {
                     {g.label}
                   </p>
                   {g.events.map((e) => (
-                    <label key={e} className="flex cursor-pointer items-center gap-2 font-mono text-xs tracking-normal">
+                    <label
+                      key={e}
+                      className="flex cursor-pointer items-center gap-2 font-mono text-xs tracking-normal"
+                    >
                       <Switch.Root
                         checked={!!on[e]}
                         onCheckedChange={(v) => setOn((s) => ({ ...s, [e]: v }))}
@@ -488,7 +485,9 @@ function WebhookWindow() {
 const windows = [RestWindow, CliWindow, SdkWindow, WebhookWindow];
 
 function Backdrop({ src }: { src: string }) {
-  return <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" />;
+  return (
+    <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+  );
 }
 
 export function CodeTabs({ backdrop }: { backdrop: string }) {
@@ -505,7 +504,9 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(!!e?.isIntersecting), { threshold: 0.4 });
+    const io = new IntersectionObserver(([e]) => setInView(!!e?.isIntersecting), {
+      threshold: 0.4,
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -542,7 +543,12 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
         }}
       >
         <div className="flex flex-col border-r border-border">
-          <div role="tablist" aria-label="Ways to use buncrawl" aria-orientation="vertical" className="flex h-full flex-col divide-y divide-border">
+          <div
+            role="tablist"
+            aria-label="Ways to use buncrawl"
+            aria-orientation="vertical"
+            className="flex h-full flex-col divide-y divide-border"
+          >
             {rows.map((r, i) => {
               const on = i === active;
               return (
@@ -563,7 +569,10 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
                 >
                   {on && (
                     <>
-                      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 overflow-hidden">
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 w-1 overflow-hidden"
+                      >
                         <span
                           key={active}
                           className="ways-progress absolute inset-0 bg-[linear-gradient(to_bottom,#fff_0%,#fff_40%,#7cd941_100%)]"
@@ -580,7 +589,9 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
                       <span className="font-mono text-base leading-4 font-medium tracking-normal text-foreground uppercase">
                         {r.title}
                       </span>
-                      <span className="text-dither text-base leading-6 text-muted-foreground">{r.body}</span>
+                      <span className="text-dither text-base leading-6 text-muted-foreground">
+                        {r.body}
+                      </span>
                     </span>
                   </span>
                 </button>
@@ -602,7 +613,9 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
                 inert={!on}
                 className={cn(
                   "absolute inset-0 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none",
-                  on ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2.5 opacity-0",
+                  on
+                    ? "translate-y-0 opacity-100"
+                    : "pointer-events-none translate-y-2.5 opacity-0",
                 )}
               >
                 <W />
@@ -634,12 +647,17 @@ export function CodeTabs({ backdrop }: { backdrop: string }) {
                   {r.title}
                 </span>
                 <AltArrowDown
-                  className={cn("size-6 shrink-0 text-foreground transition-transform duration-200", expanded && "rotate-180")}
+                  className={cn(
+                    "size-6 shrink-0 text-foreground transition-transform duration-200",
+                    expanded && "rotate-180",
+                  )}
                 />
               </button>
               {expanded && (
                 <div id={`${id}-m-${r.id}`} className="border-b border-border bg-card">
-                  <p className="text-dither px-4 pt-3 pb-4 text-base leading-6 text-muted-foreground">{r.body}</p>
+                  <p className="text-dither px-4 pt-3 pb-4 text-base leading-6 text-muted-foreground">
+                    {r.body}
+                  </p>
                   <div className="relative h-[440px] overflow-hidden">
                     <Backdrop src={backdrop} />
                     <W />

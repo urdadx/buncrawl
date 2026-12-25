@@ -34,6 +34,19 @@ the repository.
 | `BUNCRAWL_CHROME_NO_SANDBOX` | unset (Docker: `1`) | `1` or `true` launches Chrome with `--no-sandbox`, for environments that block its sandbox. |
 | `BUNCRAWL_PROXY_URL` | unset | Proxy for browser rendering (Chrome and Lightpanda). Plain HTTP fetches don't use it. |
 
+## Public playground
+
+Off by default. `/playground/scrape`, `/playground/map` and `/playground/crawl` work without an API
+key, with small caps per request, limits per visitor and a daily budget. `/playground/usage` tells a
+visitor how many requests they have left today.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `BUNCRAWL_PLAYGROUND` | unset (off) | `1` or `true` serves the playground routes. In production this also needs `BUNCRAWL_API_KEY`, or the server refuses to start. |
+| `BUNCRAWL_PLAYGROUND_IP_HEADER` | unset | Header your proxy sets to the visitor's IP address, such as `x-forwarded-for`. Without it, everyone behind a proxy shares one visitor's limits. Only name a header your proxy sets itself; otherwise visitors can fake it. |
+| `BUNCRAWL_PLAYGROUND_DAILY_BUDGET` | `2000` | Work allowed per UTC day across all visitors: a scrape is 1, a map or crawl is 5. |
+| `BUNCRAWL_PLAYGROUND_BLOCKED_HOSTS` | unset | Hosts (with their subdomains) and IP addresses the playground refuses, separated by commas. List your own domains and the server's public IP. |
+
 ## Webhooks
 
 | Variable | Default | Description |

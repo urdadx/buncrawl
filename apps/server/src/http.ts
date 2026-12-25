@@ -1,4 +1,4 @@
-import type { BunRequest } from "bun";
+import type { BunRequest, Server } from "bun";
 
 import { ENV } from "#env";
 
@@ -61,7 +61,7 @@ export function preflight(request: Request): Response | undefined {
 }
 
 export interface EndpointOptions {
-  /** Serve without an API key; for the health check and the dashboard's health query only. */
+  /** Serve without an API key: the health check, the dashboard's health query, the playground. */
   public?: boolean;
   /** The configured keys; defaults to BUNCRAWL_API_KEY. */
   apiKeys?: readonly Uint8Array[];
@@ -70,15 +70,20 @@ export interface EndpointOptions {
 /**
  * Wraps a route handler with CORS preflight, CORS headers, request logging and, when
  * BUNCRAWL_API_KEY is set, a Bearer API key check. Preflight requests never carry credentials.
+ * Handlers also receive the connection's IP address, which is a proxy's when there is one.
  */
 export function endpoint<Path extends string>(
-  handler: (request: BunRequest<Path>) => Response | Promise<Response>,
+  handler: (request: BunRequest<Path>, address?: string) => Response | Promise<Response>,
   options: EndpointOptions = {},
 ) {
   const keys = options.public ? [] : (options.apiKeys ?? apiKeys);
-  return (request: BunRequest<Path>) =>
+  return (request: BunRequest<Path>, server?: Pick<Server<unknown>, "requestIP">) =>
     handle(
       request,
-      () => preflight(request) ?? (isAuthorized(request, keys) ? handler(request) : unauthorized()),
+      () =>
+        preflight(request) ??
+        (isAuthorized(request, keys)
+          ? handler(request, server?.requestIP(request)?.address)
+          : unauthorized()),
     );
 }

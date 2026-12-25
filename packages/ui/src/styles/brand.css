@@ -1,0 +1,98 @@
+/* The buncrawl look, over the shared shadcn tokens: the landing page and the playground import it.
+   Each app also imports the fonts: Archivo (wdth), Inter, Azeret Mono and Geist Mono.
+   Display type and green from Deepgram, body text in Inter, components from exa, ground from the sky images (#f6f6f6). */
+:root {
+  --background: #ffffff;
+  --foreground: #1d1d1d;
+  --card: #ffffff;
+  --card-foreground: #1d1d1d;
+  --primary: #7cd941;
+  --primary-foreground: #1d1d1d;
+  --secondary: #ebe9e6;
+  --secondary-foreground: #1d1d1d;
+  --muted: #f2f1f0;
+  --muted-foreground: #5c5a57;
+  --accent: #f2f1f0;
+  --accent-foreground: #1d1d1d;
+  --border: rgb(29 29 29 / 0.1);
+  --input: rgb(29 29 29 / 0.12);
+  --ring: #4f9d1f;
+  --radius: 0.25rem;
+
+  --green-ink: #2d6a10; /* green as text: #7cd941 is too light to read on white */
+  --green-tint: #eaf7df;
+  --label: #a8a5a1;
+
+  --popover: #ffffff;
+  --popover-foreground: #1d1d1d;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1d1d1d;
+  --sidebar-accent: #f2f1f0;
+  --sidebar-accent-foreground: #1d1d1d;
+  --sidebar-border: rgb(29 29 29 / 0.1);
+  --sidebar-ring: #4f9d1f;
+}
+
+/* wide monitors (24in), apart from 14-15in laptops */
+@theme {
+  --breakpoint-3xl: 106.25rem; /* 1700px; rem so it sorts after xl */
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Archivo Variable", "Inter Variable", sans-serif;
+  --font-mono: "Azeret Mono Variable", ui-monospace, monospace;
+  --font-code: "Geist Mono Variable", ui-monospace, monospace; /* autosend's code font */
+  --color-green-ink: var(--green-ink);
+  --color-green-tint: var(--green-tint);
+  --color-label: var(--label);
+}
+
+/* Deepgram display: condensed 600, tight, sentence case */
+@utility font-display {
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* autosend's code font, for code samples */
+@utility font-code {
+  font-family: var(--font-code);
+}
+
+/* Deepgram labels: mono, uppercase, open tracking */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* typewriter caret in the query box */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* A meridian of the loading globe: half a circle, squeezed as it turns past the front. Its distance
+   from the middle follows a sine, which this curve approximates. */
+.globe-meridian {
+  transform-origin: 12px 12px;
+  animation: globe-turn 2.4s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+@keyframes globe-turn {
+  from {
+    transform: scaleX(-1);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .globe-meridian {
+    animation-play-state: paused;
+  }
+}

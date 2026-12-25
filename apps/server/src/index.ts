@@ -1,12 +1,18 @@
 import { DiscoveryWorker, JobWorker, WebhookWorker } from "@buncrawl/jobs";
-import { pruneJobEvents, pruneScrapeCache } from "@buncrawl/db";
+import { isPlaygroundJob, pruneJobEvents, prunePlayground, pruneScrapeCache } from "@buncrawl/db";
+
+import { ENV } from "#env";
 
 import { apiKeyRequired, corsHeaders, endpoint } from "./http";
+import { PLAYGROUND_JOB_CONCURRENCY, playgroundConfig } from "./playground/config";
+import { trimPlaygroundDocument } from "./playground/handlers";
 import { checkRenderers } from "./renderers";
 import { createRoutes } from "./routes";
 import { closeReplacedDb, replaceRuntime, type ServerRuntime } from "./runtime";
 import { SERVER_IDLE_TIMEOUT_SECONDS } from "./server-config";
 import { db, persistJobDocument, servicesReady } from "./services";
+
+const playground = playgroundConfig(ENV);
 
 async function startRuntime(previous: ServerRuntime | undefined): Promise<ServerRuntime> {
   await servicesReady;
@@ -14,11 +20,17 @@ async function startRuntime(previous: ServerRuntime | undefined): Promise<Server
 
   const worker = new JobWorker({ db, persistDocument: persistJobDocument });
   await worker.start();
-  const discoveryWorker = new DiscoveryWorker({ db, persistDocument: persistJobDocument });
+  const discoveryWorker = new DiscoveryWorker({
+    db,
+    // One slow job would otherwise hold up every other visitor.
+    jobConcurrency: playground ? PLAYGROUND_JOB_CONCURRENCY : 1,
+    persistDocument: async (document, jobId) =>
+      isPlaygroundJob(db, jobId) ? trimPlaygroundDocument(document) : persistJobDocument(document),
+  });
   await discoveryWorker.start();
   const webhooks = new WebhookWorker(db);
   webhooks.start();
-  const prune = () => Promise.all([pruneJobEvents(db), pruneScrapeCache(db)]);
+  const prune = () => Promise.all([pruneJobEvents(db), pruneScrapeCache(db), prunePlayground(db)]);
   await prune();
   const retention = setInterval(() => void prune().catch(console.error), 60 * 60 * 1000);
 
@@ -43,7 +55,7 @@ async function main(): Promise<void> {
   // Under `bun --hot`, a repeated Bun.serve() call reloads the running server's handlers in place.
   const server = Bun.serve({
     idleTimeout: SERVER_IDLE_TIMEOUT_SECONDS,
-    routes: createRoutes(db, capabilities),
+    routes: createRoutes(db, capabilities, playground),
     fetch: endpoint(() => new Response("Not Found", { status: 404 })),
     error(error) {
       console.error(error);

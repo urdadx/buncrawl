@@ -1,59 +1,31 @@
-import { Toaster } from "@buncrawl/ui/components/sonner";
-import type { QueryClient } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { HeadContent, Outlet, createRootRouteWithContext } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import { SidebarInset, SidebarProvider } from "@buncrawl/ui/components/sidebar";
+import { createRootRoute, HeadContent, Outlet, redirect } from "@tanstack/react-router";
 
-import Header from "@/components/header";
-import { ThemeProvider } from "@/components/theme-provider";
-import type { trpc } from "@/utils/trpc";
+import { AppSidebar } from "@/components/app-sidebar";
+import { modes } from "@/lib/modes";
+import { PlaygroundProvider } from "@/lib/playground";
 
-import "../index.css";
-
-export interface RouterAppContext {
-  trpc: typeof trpc;
-  queryClient: QueryClient;
-}
-
-export const Route = createRootRouteWithContext<RouterAppContext>()({
+export const Route = createRootRoute({
   component: RootComponent,
-  head: () => ({
-    meta: [
-      {
-        title: "buncrawl",
-      },
-      {
-        name: "description",
-        content: "buncrawl is a web application",
-      },
-    ],
-    links: [
-      {
-        rel: "icon",
-        href: "/favicon.ico",
-      },
-    ],
-  }),
+  // An address that doesn't exist: start at the first endpoint.
+  notFoundComponent: () => null,
+  beforeLoad: ({ location }) => {
+    const page = location.pathname.replace(/^\/|\/$/g, "");
+    if (page !== "activity" && !modes.some((mode) => mode.id === page))
+      throw redirect({ to: "/scrape", replace: true });
+  },
 });
 
 function RootComponent() {
   return (
-    <>
+    <PlaygroundProvider>
       <HeadContent />
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="dark"
-        disableTransitionOnChange
-        storageKey="vite-ui-theme"
-      >
-        <div className="grid grid-rows-[auto_1fr] h-svh">
-          <Header />
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarInset className="min-w-0">
           <Outlet />
-        </div>
-        <Toaster richColors />
-      </ThemeProvider>
-      <TanStackRouterDevtools position="bottom-left" />
-      <ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
-    </>
+        </SidebarInset>
+      </SidebarProvider>
+    </PlaygroundProvider>
   );
 }
