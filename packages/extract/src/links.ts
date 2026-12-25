@@ -1,3 +1,5 @@
+import { readAttribute } from "./attributes";
+
 export function extractLinks(html: string, documentUrl: string): string[] {
   let baseUrl = documentUrl;
   const hrefs: string[] = [];
@@ -6,7 +8,7 @@ export function extractLinks(html: string, documentUrl: string): string[] {
     .on("base[href]", {
       element(element) {
         if (baseUrl !== documentUrl) return;
-        const href = element.getAttribute("href");
+        const href = readAttribute(element, "href");
         if (!href) return;
         try {
           baseUrl = new URL(href, documentUrl).href;
@@ -17,7 +19,7 @@ export function extractLinks(html: string, documentUrl: string): string[] {
     })
     .on("a[href]", {
       element(element) {
-        const href = element.getAttribute("href")?.trim();
+        const href = readAttribute(element, "href")?.trim();
         if (href) hrefs.push(href);
       },
     })

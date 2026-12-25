@@ -417,6 +417,9 @@ importers:
       '@mozilla/readability':
         specifier: ^0.6.0
         version: 0.6.0
+      entities:
+        specifier: ^8.1.0
+        version: 8.1.0
       linkedom:
         specifier: ^0.18.13
         version: 0.18.13

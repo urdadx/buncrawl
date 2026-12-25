@@ -1,6 +1,7 @@
 import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
 
+import { escapeAmpersands, readAttribute, writeAttribute } from "./attributes";
 import { resolveUrl } from "./url";
 
 const ALWAYS_REMOVE = "script, style, noscript, iframe, canvas, template";
@@ -63,7 +64,7 @@ export function absolutizeHtmlUrls(html: string, documentUrl: string): string {
 
   rewriter.on("[href]", {
     element(element) {
-      const href = element.getAttribute("href");
+      const href = readAttribute(element, "href");
       if (element.tagName === "base" && href) {
         baseUrl = resolveUrl(href, documentUrl) ?? documentUrl;
       }
@@ -121,7 +122,7 @@ export function cleanHtml(html: string, options: CleanHtmlOptions): string {
   });
   rewriter.on("img[src]", {
     element(element) {
-      const source = element.getAttribute("src");
+      const source = readAttribute(element, "src");
       if (source?.startsWith("data:")) {
         element.remove();
         return;
@@ -175,18 +176,18 @@ function rewriteUrlAttribute(
   attribute: string,
   baseUrl: string,
 ) {
-  const value = element.getAttribute(attribute);
+  const value = readAttribute(element, attribute);
   if (!value || value.startsWith("#") || /^(?:data|javascript):/i.test(value)) return;
 
   try {
-    element.setAttribute(attribute, new URL(value, baseUrl).href);
+    writeAttribute(element, attribute, new URL(value, baseUrl).href);
   } catch {
     // Invalid document URLs are left untouched; they are content, not fetch targets.
   }
 }
 
 function rewriteSrcsetAttribute(element: HTMLRewriterTypes.Element, baseUrl: string) {
-  const srcset = element.getAttribute("srcset");
+  const srcset = readAttribute(element, "srcset");
   if (!srcset) return;
 
   const rewritten = srcset
@@ -197,12 +198,12 @@ function rewriteSrcsetAttribute(element: HTMLRewriterTypes.Element, baseUrl: str
       return `${resolveContentUrl(match[1]!, baseUrl)}${match[2] ?? ""}`;
     })
     .join(", ");
-  element.setAttribute("srcset", rewritten);
+  writeAttribute(element, "srcset", rewritten);
 }
 
 function rewriteCssAttribute(element: HTMLRewriterTypes.Element, baseUrl: string) {
-  const style = element.getAttribute("style");
-  if (style) element.setAttribute("style", rewriteCssUrls(style, baseUrl));
+  const style = readAttribute(element, "style");
+  if (style) writeAttribute(element, "style", rewriteCssUrls(style, baseUrl));
 }
 
 function rewriteCssUrls(css: string, baseUrl: string): string {
@@ -224,6 +225,14 @@ interface ContentQuality {
 }
 
 type ParsedDocument = ReturnType<typeof parseHTML>["document"];
+
+interface ArticleElement {
+  innerHTML: string;
+  querySelectorAll(selector: string): Iterable<{
+    getAttribute(name: string): string | null;
+    setAttribute(name: string, value: string): void;
+  }>;
+}
 
 interface TextElement {
   textContent: string | null;
@@ -284,7 +293,10 @@ function extractReadableContent(document: ParsedDocument): string | undefined {
     // Read before Readability mutates the document.
     const pageHeading = normalizedText(document.querySelector("h1")?.textContent);
     // Highlighters mark each code line with "line"; Markdown conversion needs it to break lines.
-    const article = new Readability(document, { classesToPreserve: ["line"] }).parse();
+    const article = new Readability(document, {
+      classesToPreserve: ["line"],
+      serializer: (node) => serializeArticle(node as unknown as ArticleElement),
+    }).parse();
     if (!article?.content || (article.textContent?.trim().length ?? 0) < MIN_READABLE_TEXT) {
       return undefined;
     }
@@ -297,6 +309,16 @@ function extractReadableContent(document: ParsedDocument): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** linkedom writes attribute values without escaping ampersands, so URLs are escaped beforehand. */
+function serializeArticle(article: ArticleElement): string {
+  for (const attribute of ["href", "src", "srcset"]) {
+    for (const element of article.querySelectorAll(`[${attribute}]`)) {
+      element.setAttribute(attribute, escapeAmpersands(element.getAttribute(attribute) ?? ""));
+    }
+  }
+  return article.innerHTML;
 }
 
 function measureContentQuality(html: string): ContentQuality {

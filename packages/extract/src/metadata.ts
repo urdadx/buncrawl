@@ -1,3 +1,6 @@
+import { decodeHTML } from "entities";
+
+import { readAttribute } from "./attributes";
 import { resolveUrl } from "./url";
 
 export interface DocumentMetadata {
@@ -28,16 +31,16 @@ export function extractMetadata(html: string, baseUrl: string): DocumentMetadata
     })
     .on("html[lang]", {
       element(element) {
-        language ??= cleanValue(element.getAttribute("lang"));
+        language ??= cleanValue(readAttribute(element, "lang"));
       },
     })
     .on("meta[content]", {
       element(element) {
         const key =
-          element.getAttribute("name") ??
-          element.getAttribute("property") ??
-          element.getAttribute("itemprop");
-        const content = cleanValue(element.getAttribute("content"));
+          readAttribute(element, "name") ??
+          readAttribute(element, "property") ??
+          readAttribute(element, "itemprop");
+        const content = cleanValue(readAttribute(element, "content"));
         if (key && content && !metadata.has(key.toLowerCase())) {
           metadata.set(key.toLowerCase(), content);
         }
@@ -45,19 +48,20 @@ export function extractMetadata(html: string, baseUrl: string): DocumentMetadata
     })
     .on('link[rel="canonical"][href]', {
       element(element) {
-        canonicalUrl ??= resolveUrl(element.getAttribute("href"), baseUrl);
+        canonicalUrl ??= resolveUrl(readAttribute(element, "href"), baseUrl);
       },
     })
     .on('link[rel~="icon"][href]', {
       element(element) {
-        favicon ??= resolveUrl(element.getAttribute("href"), baseUrl);
+        favicon ??= resolveUrl(readAttribute(element, "href"), baseUrl);
       },
     });
 
   rewriter.transform(html);
 
   return compactMetadata({
-    title: cleanValue(title),
+    // Decoded once complete: a reference can be split across text chunks.
+    title: cleanValue(decodeHTML(title)),
     description: metadata.get("description"),
     language,
     canonicalUrl,
