@@ -1,7 +1,13 @@
 import { GlobeSpinner } from "@buncrawl/ui/components/globe-spinner";
 import { Button } from "@buncrawl/ui/components/button";
 import { Dialog, DialogContent, DialogTitle } from "@buncrawl/ui/components/dialog";
-import { ArrowUp, Code, DangerTriangle, Maximize, Structure } from "@buncrawl/ui/components/icons";
+import {
+  BoxMinimalistic,
+  Code,
+  DangerTriangle,
+  Maximize,
+  Structure,
+} from "@buncrawl/ui/components/icons";
 import { EXAMPLE_URL } from "@buncrawl/ui/components/query-box";
 import { Tabs, TabsList, TabsTrigger } from "@buncrawl/ui/components/tabs";
 import { type PlaygroundKind, websiteUrl } from "@buncrawl/ui/lib/playground";
@@ -63,34 +69,37 @@ export function OutputPanel({ kind }: { kind: PlaygroundKind }) {
           </TabsTrigger>
         </TabsList>
       </Tabs>
-      <div className="ml-auto flex items-center gap-3 max-sm:gap-2">
+      {/* On small screens the time stays beside these tabs and the next ones get their own row. */}
+      <div className="ml-auto flex items-center gap-3 max-sm:contents">
         {pane === "output" && <Elapsed run={run} />}
-        {pane === "output" ? (
-          <Tabs key="shape" value={shape} onValueChange={(value: Shape) => setShape(value)}>
-            <TabsList className={tabList} aria-label="Output format">
-              <TabsTrigger value="visual" className={tab}>
-                Visual
-              </TabsTrigger>
-              <TabsTrigger value="json" className={tab}>
-                JSON
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
-        ) : (
-          <Tabs
-            key="language"
-            value={language}
-            onValueChange={(value: SnippetLanguage) => setLanguage(value)}
-          >
-            <TabsList className={tabList} aria-label="Language">
-              {snippetLanguages.map((l) => (
-                <TabsTrigger key={l.id} value={l.id} className={tab}>
-                  {l.label}
+        <div className="max-sm:basis-full">
+          {pane === "output" ? (
+            <Tabs key="shape" value={shape} onValueChange={(value: Shape) => setShape(value)}>
+              <TabsList className={tabList} aria-label="Output format">
+                <TabsTrigger value="visual" className={tab}>
+                  Visual
                 </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
-        )}
+                <TabsTrigger value="json" className={tab}>
+                  JSON
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          ) : (
+            <Tabs
+              key="language"
+              value={language}
+              onValueChange={(value: SnippetLanguage) => setLanguage(value)}
+            >
+              <TabsList className={tabList} aria-label="Language">
+                {snippetLanguages.map((l) => (
+                  <TabsTrigger key={l.id} value={l.id} className={tab}>
+                    {l.label}
+                  </TabsTrigger>
+                ))}
+              </TabsList>
+            </Tabs>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -117,14 +126,20 @@ export function OutputPanel({ kind }: { kind: PlaygroundKind }) {
   );
 
   const content = (
-    <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+    <div
+      className={cn(
+        "relative min-h-0 flex-1 overflow-y-auto overscroll-contain",
+        // On small screens the panel has no set height for `min-h-full` to fill, so a notice grows.
+        !actions && "flex flex-col",
+      )}
+    >
       {actions && (
         <div className="sticky top-3 z-10 float-right mt-3 mr-3 ml-2 flex gap-1.5">{actions}</div>
       )}
       <div
         className={cn(
           "min-h-full p-3 sm:p-4",
-          !actions && "grid place-items-center",
+          !actions && "grid shrink-0 grow place-items-center",
           actions && pane === "output" && shape === "visual" && "pt-14 sm:pt-14",
         )}
         aria-live="polite"
@@ -172,7 +187,7 @@ function Elapsed({ run }: { run: Run }) {
     ? `${(Math.max(0, now - run.startedAt) / 1000).toFixed(1)}s`
     : `${(run.elapsedMs / 1000).toFixed(run.elapsedMs < 10_000 ? 3 : 1)}s`;
   return (
-    <span className="font-mono text-[13px] tracking-normal text-muted-foreground tabular-nums">
+    <span className="font-mono text-[13px] tracking-normal text-muted-foreground tabular-nums max-sm:ml-auto">
       {text}
     </span>
   );
@@ -198,7 +213,7 @@ function Notice({
   );
 }
 
-const Empty = () => <Notice icon={<ArrowUp />} title="Press Run to see a response" />;
+const Empty = () => <Notice icon={<BoxMinimalistic />} title="Your results will show up here" />;
 
 const working: Record<PlaygroundKind, string> = {
   scrape: "Reading the page",
