@@ -117,6 +117,14 @@ export function requestBody<K extends PlaygroundKind>(
   return { url, ...rest, renderJs: renderJs === "auto" ? "auto" : renderJs === "on" };
 }
 
+/** What the server says when it turns a request down. */
+interface Refusal {
+  code?: string;
+  error?: string;
+  details?: string[];
+  retryAfter?: number;
+}
+
 async function call<T>(path: string, init: RequestInit): Promise<T> {
   let response: Response;
   try {
@@ -125,17 +133,20 @@ async function call<T>(path: string, init: RequestInit): Promise<T> {
     if (init.signal?.aborted) throw error;
     throw new ApiError("UNREACHABLE", "Can't reach the Buncrawl server");
   }
-  const body = (await response.json().catch(() => undefined)) as
-    | { code?: string; error?: string; details?: string[]; retryAfter?: number }
-    | undefined;
-  if (response.ok && body) return body as T;
+  let refusal: Refusal | undefined;
+  if (response.ok) {
+    const body = (await response.json().catch(() => undefined)) as T | undefined;
+    if (body) return body;
+  } else {
+    refusal = (await response.json().catch(() => undefined)) as Refusal | undefined;
+  }
   if (init.signal?.aborted) throw new DOMException("Aborted", "AbortError");
-  if (response.status === 404 && !body?.code)
+  if (response.status === 404 && !refusal?.code)
     throw new ApiError("PLAYGROUND_OFF", "The playground is turned off on this server");
   throw new ApiError(
-    body?.code ?? "HTTP_ERROR",
-    body?.details?.[0] ?? body?.error ?? `The server answered with ${response.status}`,
-    body?.retryAfter,
+    refusal?.code ?? "HTTP_ERROR",
+    refusal?.details?.[0] ?? refusal?.error ?? `The server answered with ${response.status}`,
+    refusal?.retryAfter,
   );
 }
 

@@ -26,7 +26,6 @@ import {
   isJobKind,
   type JobResult,
   requestBody,
-  type ScrapeResult,
   scrapePage,
   startJob,
   type Usage,
@@ -39,8 +38,7 @@ import {
   savedResults,
   saveResult,
 } from "@/lib/results";
-
-export type RunResult = ScrapeResult | JobResult;
+import { isJob, jobFailedEmpty, type RunResult, summarize } from "@/lib/run-result";
 
 export type Run =
   | { status: "idle" }
@@ -104,6 +102,8 @@ export function PlaygroundProvider({ children }: { children: ReactNode }) {
     branding: idle,
   });
   const [history, setHistory] = useState(loadRuns);
+  /** The past runs as of now: a run may end long after the render that started it. */
+  const latestHistory = useRef(history);
   const [reveal, setReveal] = useState<PlaygroundKind | null>(null);
   /** Results of this visit by run ID, for when the browser's storage is full or blocked. */
   const results = useRef(new Map<string, RunResult>());
@@ -112,6 +112,11 @@ export function PlaygroundProvider({ children }: { children: ReactNode }) {
   >({});
 
   const [usage, setUsage] = useState<Usage | null>(null);
+
+  const showHistory = useCallback((all: PastRun[]) => {
+    latestHistory.current = all;
+    setHistory(all);
+  }, []);
 
   const refreshUsage = useCallback(() => {
     getUsage().then(setUsage, () => {
@@ -135,7 +140,7 @@ export function PlaygroundProvider({ children }: { children: ReactNode }) {
     refreshSaved();
     const changed = (event: StorageEvent) => {
       if (event.key !== RUNS_KEY && event.key !== null) return;
-      setHistory(loadRuns());
+      showHistory(loadRuns());
       refreshSaved();
     };
     window.addEventListener("storage", changed);
@@ -144,7 +149,7 @@ export function PlaygroundProvider({ children }: { children: ReactNode }) {
       window.removeEventListener("storage", changed);
       window.removeEventListener("focus", refreshSaved);
     };
-  }, [refreshSaved]);
+  }, [refreshSaved, showHistory]);
 
   const setRun = useCallback(
     (kind: PlaygroundKind, run: Run) => setRuns((all) => ({ ...all, [kind]: run })),
@@ -246,10 +251,10 @@ export function PlaygroundProvider({ children }: { children: ReactNode }) {
           elapsedMs: outcome?.elapsedMs ?? performance.now() - startedAt,
           jobId,
         };
-        setHistory((all) => saveRuns([entry, ...all]));
+        showHistory(saveRuns([entry, ...latestHistory.current]));
       });
     },
-    [track, refreshUsage, refreshSaved],
+    [track, refreshUsage, refreshSaved, showHistory],
   );
 
   const stop = useCallback(
@@ -314,12 +319,13 @@ export function PlaygroundProvider({ children }: { children: ReactNode }) {
 
   const clearHistory = useCallback(
     (kind?: PlaygroundKind) => {
-      const cleared = history.filter((run) => !kind || run.kind === kind).map((run) => run.id);
+      const all = latestHistory.current;
+      const cleared = all.filter((run) => !kind || run.kind === kind).map((run) => run.id);
       for (const id of cleared) results.current.delete(id);
-      setHistory((all) => saveRuns(kind ? all.filter((run) => run.kind !== kind) : []));
+      showHistory(saveRuns(kind ? all.filter((run) => run.kind !== kind) : []));
       void (kind ? deleteResults(cleared) : deleteAllResults()).then(refreshSaved);
     },
-    [history, refreshSaved],
+    [refreshSaved, showHistory],
   );
 
   const value = useMemo<Playground>(
@@ -360,25 +366,4 @@ export function PlaygroundProvider({ children }: { children: ReactNode }) {
     ],
   );
   return <PlaygroundContext value={value}>{children}</PlaygroundContext>;
-}
-
-export function isJob(result: RunResult): result is JobResult {
-  return "jobId" in result;
-}
-
-/** A job that ran out of time keeps what it found; it only failed outright if it found nothing. */
-export function jobFailedEmpty(result: RunResult): boolean {
-  return isJob(result) && result.state === "failed" && resultCount(result) === 0;
-}
-
-export function resultCount(job: JobResult): number {
-  return (job.type === "map" ? job.urls : job.documents)?.length ?? 0;
-}
-
-const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? "" : "s"}`;
-
-function summarize(result: RunResult): string {
-  if (!isJob(result)) return result.data.metadata.title || "1 page";
-  if (jobFailedEmpty(result)) return result.error?.message ?? "Found nothing";
-  return plural(resultCount(result), result.type === "map" ? "URL" : "page");
 }

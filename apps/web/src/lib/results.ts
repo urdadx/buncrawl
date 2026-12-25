@@ -1,4 +1,4 @@
-import type { RunResult } from "@/lib/playground";
+import type { RunResult } from "@/lib/run-result";
 
 // Results are too big for localStorage, where the list of runs is, so they get a database of
 // their own. Everything here is best effort: with storage full or blocked, results last until

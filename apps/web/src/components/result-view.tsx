@@ -10,7 +10,7 @@ import remarkGfm from "remark-gfm";
 import { BrandingView } from "@/components/branding-view";
 import type { JobResult, PageDocument } from "@/lib/api";
 import { isFinished } from "@/lib/api";
-import { isJob, resultCount, type RunResult } from "@/lib/playground";
+import { isJob, resultCount, type RunResult } from "@/lib/run-result";
 import { card, tab, tabList } from "@/lib/site";
 
 // Pages come from anywhere on the web: links must not vouch for them or learn where they opened.
@@ -285,9 +285,35 @@ function excerpt(markdown: string): string {
     .slice(0, 400);
 }
 
+/** Why a job ended before it was complete. */
+function endedEarly(job: JobResult): string {
+  if (job.state === "cancelled") return "Stopped. This is what it had found.";
+  if (job.error?.code !== "DEADLINE_EXCEEDED") return job.error?.message ?? "The job failed.";
+  const found = resultCount(job) > 0 ? "; this is what it had found" : " before anything was found";
+  return `Time ran out${found}. The playground allows ${job.type === "map" ? 20 : 45} seconds.`;
+}
+
+function FailedPages({ items }: { items: JobResult["items"] }) {
+  if (items.length === 0) return null;
+  return (
+    <details className={cn(card, "px-4 py-3 text-[13px] leading-[18px] text-muted-foreground")}>
+      <summary className="cursor-pointer">
+        {items.length} {items.length === 1 ? "page" : "pages"} could not be read
+      </summary>
+      <ul className="mt-2 flex flex-col gap-2">
+        {items.map((item) => (
+          <li key={item.url} className="break-all">
+            {item.url}
+            {item.error && <span className="block text-label">{item.error.message}</span>}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function JobView({ job }: { job: JobResult }) {
   const count = resultCount(job);
-  const failed = job.items.filter((item) => item.state === "failed");
   const noun = job.type === "map" ? "URLs" : "Pages";
   return (
     <div className="flex flex-col gap-3">
@@ -296,11 +322,7 @@ function JobView({ job }: { job: JobResult }) {
       </p>
       {isFinished(job) && job.state !== "completed" && (
         <p className="rounded-[6px] bg-[#fef6e7] px-3 py-2 text-[13px] leading-[18px] text-[#7a4b00]">
-          {job.state === "cancelled"
-            ? "Stopped. This is what it had found."
-            : job.error?.code === "DEADLINE_EXCEEDED"
-              ? `Time ran out${count > 0 ? "; this is what it had found" : " before anything was found"}. The playground allows ${job.type === "map" ? 20 : 45} seconds.`
-              : (job.error?.message ?? "The job failed.")}
+          {endedEarly(job)}
         </p>
       )}
       {job.type === "map"
@@ -310,21 +332,7 @@ function JobView({ job }: { job: JobResult }) {
             </div>
           )
         : job.documents?.map((page) => <CrawledPage key={page.metadata.sourceURL} page={page} />)}
-      {failed.length > 0 && (
-        <details className={cn(card, "px-4 py-3 text-[13px] leading-[18px] text-muted-foreground")}>
-          <summary className="cursor-pointer">
-            {failed.length} {failed.length === 1 ? "page" : "pages"} could not be read
-          </summary>
-          <ul className="mt-2 flex flex-col gap-2">
-            {failed.map((item) => (
-              <li key={item.url} className="break-all">
-                {item.url}
-                {item.error && <span className="block text-label">{item.error.message}</span>}
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <FailedPages items={job.items.filter((item) => item.state === "failed")} />
     </div>
   );
 }

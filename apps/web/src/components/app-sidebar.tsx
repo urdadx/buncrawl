@@ -107,12 +107,14 @@ export function AppSidebar() {
                 <SidebarMenuItem key={link.label}>
                   <SidebarMenuButton
                     className={item}
-                    render={<a href={link.href} target="_blank" rel="noopener" />}
-                  >
-                    <link.icon />
-                    <span>{link.label}</span>
-                    <ArrowRightUp className="ml-auto size-4!" />
-                  </SidebarMenuButton>
+                    render={
+                      <a href={link.href} target="_blank" rel="noopener">
+                        <link.icon />
+                        <span>{link.label}</span>
+                        <ArrowRightUp className="ml-auto size-4!" />
+                      </a>
+                    }
+                  />
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>

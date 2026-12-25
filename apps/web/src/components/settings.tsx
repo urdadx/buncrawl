@@ -10,7 +10,7 @@ import { Segmented } from "@buncrawl/ui/components/query-box";
 import { Switch } from "@buncrawl/ui/components/switch";
 import { playgroundCaps, type QueryMode, type RenderMode } from "@buncrawl/ui/lib/playground";
 import { cn } from "@buncrawl/ui/lib/utils";
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 
 import { FormatPicker } from "@/components/format-picker";
 import { usePlayground } from "@/lib/playground";
@@ -92,8 +92,7 @@ function Stepper({
 }) {
   const id = useId();
   // What is being typed may be empty or out of range for a moment; it settles on blur.
-  const [text, setText] = useState(String(value));
-  useEffect(() => setText(String(value)), [value]);
+  const [draft, setDraft] = useState<string | null>(null);
   const clamp = (number: number) => Math.min(max, Math.max(min, Math.round(number)));
   const button =
     "h-full w-9 rounded-none border-0 bg-transparent text-foreground hover:bg-muted active:not-aria-[haspopup]:translate-y-0 disabled:opacity-30";
@@ -114,17 +113,16 @@ function Stepper({
         <Input
           id={id}
           inputMode="numeric"
-          value={text}
+          value={draft ?? value}
           onChange={(e) => {
             const digits = e.target.value.replace(/\D/g, "");
-            setText(digits);
+            setDraft(digits);
             const number = Number(digits);
             if (digits !== "" && number >= min && number <= max) onChange(number);
           }}
           onBlur={() => {
-            const settled = text === "" ? value : clamp(Number(text));
-            setText(String(settled));
-            onChange(settled);
+            if (draft) onChange(clamp(Number(draft)));
+            setDraft(null);
           }}
           className="h-full w-12 rounded-none border-y-0 border-x border-[#e5e7eb] px-0 text-center text-sm tabular-nums shadow-none focus-visible:border-[#e5e7eb] focus-visible:ring-0 md:text-sm"
         />

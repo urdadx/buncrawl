@@ -69,13 +69,14 @@ export function FormatPicker({
   value: PlaygroundFormat[];
   onChange: (formats: PlaygroundFormat[]) => void;
 }) {
+  const chosen = new Set(value);
   return (
     <div className="@container">
       <div role="group" aria-label="Outputs" className="grid grid-cols-2 gap-2 @md:grid-cols-4">
         {playgroundFormats.map((format) => {
-          const on = value.includes(format.id);
+          const on = chosen.has(format.id);
           // The API needs at least one format, so the last one stays on.
-          const last = on && value.length === 1;
+          const last = on && chosen.size === 1;
           return (
             <button
               key={format.id}
@@ -89,7 +90,7 @@ export function FormatPicker({
                 onChange(
                   playgroundFormats
                     .map((f) => f.id)
-                    .filter((id) => (id === format.id ? !on : value.includes(id))),
+                    .filter((id) => (id === format.id ? !on : chosen.has(id))),
                 );
               }}
               className="group min-w-0 cursor-pointer rounded-[6px] text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
