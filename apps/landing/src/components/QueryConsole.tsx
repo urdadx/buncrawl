@@ -23,7 +23,7 @@ export function QueryConsole() {
     const target = websiteUrl(url || EXAMPLE_URL);
     setError(target ? null : URL_ERROR);
     if (!target || !PLAYGROUND_URL) return;
-    const link = new URL(`/${mode}`, PLAYGROUND_URL);
+    const link = new URL(`${PLAYGROUND_URL}/${mode}`);
     link.searchParams.set("url", target);
     link.searchParams.set("options", JSON.stringify(options[mode]));
     link.searchParams.set("run", "true");

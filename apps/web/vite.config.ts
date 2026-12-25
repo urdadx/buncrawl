@@ -5,6 +5,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 export default defineConfig({
+  // The dashboard shares its address with the landing page; the server answers /playground/api.
+  base: "/playground/",
   server: {
     port: 3001,
   },

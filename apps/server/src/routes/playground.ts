@@ -5,7 +5,11 @@ import { endpoint } from "../http";
 import type { PlaygroundConfig } from "../playground/config";
 import { createPlaygroundHandlers } from "../playground/handlers";
 
-/** Public routes, registered only when BUNCRAWL_PLAYGROUND is on; see playground/handlers. */
+/**
+ * Public routes, registered only when BUNCRAWL_PLAYGROUND is on; see playground/handlers. They sit
+ * under /playground/api so one address can serve the dashboard at /playground and nothing else of
+ * the API.
+ */
 export function playgroundRoutes(db: Database, config: PlaygroundConfig) {
   const cache = createScrapeCache(db);
   const playground = createPlaygroundHandlers({
@@ -16,28 +20,31 @@ export function playgroundRoutes(db: Database, config: PlaygroundConfig) {
   });
   const open = { public: true };
   return {
-    "/playground/usage": endpoint((request, address) => playground.usage(request, address), open),
-    "/playground/session": endpoint(
+    "/playground/api/usage": endpoint(
+      (request, address) => playground.usage(request, address),
+      open,
+    ),
+    "/playground/api/session": endpoint(
       (request, address) => playground.session(request, address),
       open,
     ),
-    "/playground/scrape": endpoint(
+    "/playground/api/scrape": endpoint(
       (request, address) => playground.submit("scrape", request, address),
       open,
     ),
-    "/playground/map": endpoint(
+    "/playground/api/map": endpoint(
       (request, address) => playground.submit("map", request, address),
       open,
     ),
-    "/playground/map/:id": endpoint<"/playground/map/:id">(
+    "/playground/api/map/:id": endpoint<"/playground/api/map/:id">(
       (request, address) => playground.job("map", request, request.params.id, address),
       open,
     ),
-    "/playground/crawl": endpoint(
+    "/playground/api/crawl": endpoint(
       (request, address) => playground.submit("crawl", request, address),
       open,
     ),
-    "/playground/crawl/:id": endpoint<"/playground/crawl/:id">(
+    "/playground/api/crawl/:id": endpoint<"/playground/api/crawl/:id">(
       (request, address) => playground.job("crawl", request, request.params.id, address),
       open,
     ),

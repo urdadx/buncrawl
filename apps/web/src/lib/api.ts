@@ -120,7 +120,7 @@ export function requestBody<K extends PlaygroundKind>(
 async function call<T>(path: string, init: RequestInit): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${API}/playground${path}`, init);
+    response = await fetch(`${API}/playground/api${path}`, init);
   } catch (error) {
     if (init.signal?.aborted) throw error;
     throw new ApiError("UNREACHABLE", "Can't reach the Buncrawl server");

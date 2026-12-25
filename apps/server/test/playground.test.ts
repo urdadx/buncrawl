@@ -54,7 +54,7 @@ async function setup(
   ): Promise<{ status: number; body: Record<string, any>; headers: Headers }> => {
     const response = await playground.submit(
       kind,
-      new Request(`http://localhost/playground/${kind}`, {
+      new Request(`http://localhost/playground/api/${kind}`, {
         method: "POST",
         body: typeof body === "string" ? body : JSON.stringify(body),
       }),
@@ -185,7 +185,10 @@ describe("limits", () => {
   test("tells each visitor how many requests they have left today", async () => {
     const { playground, post } = await setup({ config: { dailyBudget: 12 } });
     const left = async (address: string) => {
-      const response = playground.usage(new Request("http://localhost/playground/usage"), address);
+      const response = playground.usage(
+        new Request("http://localhost/playground/api/usage"),
+        address,
+      );
       return ((await response.json()) as { remaining: unknown }).remaining;
     };
     // The shared budget of 12 allows fewer than the visitor's own limits.
@@ -201,7 +204,7 @@ describe("limits", () => {
     const { playground, post } = await setup();
     await post("map", { url: site(1) });
     const response = playground.usage(
-      new Request("http://localhost/playground/usage"),
+      new Request("http://localhost/playground/api/usage"),
       "203.0.114.1",
     );
     const body = (await response.json()) as { remaining: unknown; resetsAt: string };
@@ -316,7 +319,7 @@ describe("bot check", () => {
     address = "203.0.114.1",
   ) => {
     const response = await playground.session(
-      new Request("http://localhost/playground/session", {
+      new Request("http://localhost/playground/api/session", {
         method: "POST",
         body: JSON.stringify({ token }),
       }),
@@ -331,7 +334,7 @@ describe("bot check", () => {
   ) => {
     const response = await playground.submit(
       "scrape",
-      new Request("http://localhost/playground/scrape", {
+      new Request("http://localhost/playground/api/scrape", {
         method: "POST",
         headers: session ? { "x-playground-session": session } : {},
         body: JSON.stringify({ url: site(1) }),

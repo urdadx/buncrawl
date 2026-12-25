@@ -160,14 +160,23 @@ export function createPlaygroundHandlers(dependencies: PlaygroundDependencies) {
     try {
       const host = normalizeHost(validateUrl(url).hostname);
       const own = config.blockedHosts.some((name) => host === name || host.endsWith(`.${name}`));
-      if (own) return failure(400, "BLOCKED_DESTINATION", "The playground can't open this site");
+      if (own)
+        return failure(
+          400,
+          "BLOCKED_DESTINATION",
+          "The playground can't open its own sites; try another one",
+        );
       if (config.blockedIps.length === 0) return;
       const { addresses } = await resolveSafeUrl(url, {
         resolver: dependencies.resolver,
         signal,
       });
       if (addresses.some((address) => config.blockedIps.includes(address)))
-        return failure(400, "BLOCKED_DESTINATION", "The playground can't open this site");
+        return failure(
+          400,
+          "BLOCKED_DESTINATION",
+          "The playground can't open its own sites; try another one",
+        );
     } catch (error) {
       if (error instanceof UrlSafetyError)
         return error.code === "DNS_RESOLUTION_FAILED"
